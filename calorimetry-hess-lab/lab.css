@@ -632,12 +632,12 @@ input[data-state="bad"] {
 .table-part h3 { font-size: 1.1rem; margin: 0 0 6px; }
 .rows h4 { margin: 12px 0 4px; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-soft); }
 .row {
-  display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 2px 14px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2px 14px; align-items: center;
   padding: 6px 0; border-bottom: 1px solid var(--rule);
 }
 .row-label { line-height: 1.35; }
 .row-input { display: flex; align-items: center; gap: 6px; }
-.row-input input { width: 8.5rem; }
+.row-input input { width: 13rem; flex: 0 1 13rem; min-width: 0; }
 .row-input .unit { color: var(--ink-soft); font-size: 0.92rem; white-space: nowrap; }
 .row .msg { grid-column: 1 / -1; margin: 0; }
 .row .msg:empty { display: none; }
@@ -654,6 +654,7 @@ textarea.work { width: 100%; margin-top: 10px; font: inherit; padding: 8px; bord
 }
 @media (max-width: 640px) {
   .row { grid-template-columns: minmax(0, 1fr); }
+  .row-input input { flex: 1 1 auto; width: auto; max-width: 18rem; }
   .error-row { grid-template-columns: 1.4rem minmax(0, 1fr); }
   .error-row select { grid-column: 2; }
   .part-tab { flex: 1 1 100%; text-align: left; }

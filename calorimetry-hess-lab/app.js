@@ -157,7 +157,8 @@
     var row = el('div', { 'class': 'row ' + kind });
     var label = el('label', { 'for': f.id, 'class': 'row-label' }, f.label);
     var box = el('span', { 'class': 'row-input' });
-    var input = el('input', { type: 'text', id: f.id, inputmode: 'decimal', autocomplete: 'off', spellcheck: 'false', 'aria-describedby': 'msg-' + f.id });
+    // no inputmode="decimal": the iPhone's decimal keypad has no minus sign, and many answers are negative
+    var input = el('input', { type: 'text', id: f.id, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-describedby': 'msg-' + f.id });
     input.value = state.entries[f.id] || '';
     box.appendChild(input);
     box.appendChild(el('span', { 'class': 'unit' }, f.unit));

@@ -1366,7 +1366,7 @@
         var row = el('div', 'entry-row');
         var fid = id + '-' + f.key;
         var lab = el('label'); lab.htmlFor = fid; lab.innerHTML = f.label;
-        var inp = el('input'); inp.type = 'text'; inp.id = fid; inp.inputMode = 'decimal'; inp.autocomplete = 'off';
+        var inp = el('input'); inp.type = 'text'; inp.id = fid; inp.autocomplete = 'off';   // full keyboard: answers can be negative
         var unit = el('span', 'unit'); unit.innerHTML = f.unit || '';
         var msg = el('p', 'msg-inline');
         row.appendChild(lab); row.appendChild(inp); row.appendChild(unit); row.appendChild(msg);
