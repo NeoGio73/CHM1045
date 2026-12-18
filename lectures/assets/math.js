@@ -27,22 +27,26 @@
     const n = many ? w[1] : w[0];
     return p === '2' ? 'square ' + n : p === '3' ? 'cubic ' + n : n;
   }
-  const vis = s => esc(s).replace(/ × (?=10\^)/g, '&nbsp;×&nbsp;').replace(/\^([−-]?\d+)/g, '<sup>$1</sup>').replace(/_([A-Za-z0-9ℓ∞]+)/g, '<sub>$1</sub>').replace(/<\/sup> (?=[A-Za-zµ°])/g, '</sup>&nbsp;').replace(/(\d) (?=[A-Za-zµ°])/g, '$1&nbsp;').replace(/(\bg|mol|atoms?) (?=[A-Z][a-z]?(?![A-Za-z]))/g, '$1&nbsp;');
+  const RAISED = /\^(\d+[+−](?!\d)|[−-]?\d+|[+−])/g; // 10^−9, Fe^2+ and e^−
+  const vis = s => esc(s).replace(/ × (?=10\^)/g, '&nbsp;×&nbsp;').replace(RAISED, '<sup>$1</sup>').replace(/_([A-Za-z0-9ℓ∞]+)/g, '<sub>$1</sub>').replace(/<\/sup> (?=[A-Za-zµ°])/g, '</sup>&nbsp;').replace(/(\d) (?=[A-Za-zµ°])/g, '$1&nbsp;').replace(/(\bg|mol|atoms?) (?=[A-Z][a-z]?(?![A-Za-z]))/g, '$1&nbsp;');
   const keys = Object.keys(U).sort((a, b) => b.length - a.length).map(k => k.replace(/[\^]/g, '\\^') + '(?:\\^\\d)?').join('|');
   const Q = new RegExp('([\\d.,]*\\d)((?: × 10\\^[−-]?\\d+)?)( ?)((?:' + keys + ')(?:/(?:' + keys + '))?)(?![A-Za-z])', 'g');
   function say(s) {
     return String(s)
+      // electron configurations: 1s^2 is read "one s two". The mark \u0001 keeps "1 s" from being read as a second
+      .replace(/\[([A-Z][a-z])\]/g, (w, x) => (names[x] || x) + ' core ').replace(/(\d)([spdf])\^(\d+) ?(?=\d[spdf]\^)/g, '$1\u0001$2\u0001$3, ').replace(/(\d)([spdf])\^(\d+)/g, '$1\u0001$2\u0001$3')
+      .replace(/\be\^−/g, 'electron').replace(/\b([A-Z][a-z]?)\^(\d*)([+−])(?!\d)/g, (w, x, n, c) => (names[x] || x) + (n ? ' ' + n : '') + (c === '+' ? ' plus' : ' minus') + ' ion').replace(/\(g\)/g, ' gas').replace(/ → /g, ' gives ').replace(/Z_eff/g, 'Z effective')
       .replace(/([\d.,]*\d)((?: × 10\^[−-]?\d+)?) (g|mg|kg|mol|atoms?) ([A-Z][a-z]?)(?![A-Za-z])/g, (w, n, e, u, x) => names[x] ? n + e + ' ' + unit(u, n !== '1' || !!e) + ' of ' + names[x] : w)
       .replace(Q, (w, n, e, sp, u) => !sp && u === 's' ? w : n + e + ' ' + unit(u, n !== '1' || !!e)) // 2s without a space is an orbital, not two seconds
       .replace(new RegExp('(^|[\\s(])((?:' + keys + ')/(?:' + keys + ')|(?:cm|m|dm|mm|ft|in)\\^[23])(?![A-Za-z])', 'g'), (_, a, u) => a + unit(u, true))
       .replace(/_([A-Za-z0-9ℓ∞]+)/g, ' sub $1').replace(/λ/g, ' lambda ').replace(/ν/g, ' nu ').replace(/ψ/g, ' psi ').replace(/Δ/g, ' delta ').replace(/ℓ/g, 'l').replace(/π/g, ' pi ').replace(/½/g, ' one half ').replace(/∞/g, 'infinity').replace(/ ∝ /g, ' is proportional to ').replace(/ ≥ /g, ' is at least ').replace(/ ≠ /g, ' is not equal to ').replace(/·/g, ' ')
       .replace(/10\^[−-](\d+)/g, '10 to the minus $1').replace(/10\^(\d+)/g, '10 to the $1')
       .replace(/\^2/g, ' squared').replace(/\^3/g, ' cubed')
-      .replace(/(^|[\s(])[−-](?=\d)/g, '$1minus ')
+      .replace(/(^|[\s(])[−-](?=\d)/g, '$1minus ').replace(/(^|[\s(])\+(?=\d)/g, '$1plus ')
       .replace(/ × /g, ' times ').replace(/ ÷ /g, ' divided by ').replace(/ = /g, ' equals ').replace(/^= /, 'equals ').replace(/ ≈ /g, ' is about ')
-      .replace(/ \+ /g, ' plus ').replace(/ [−] /g, ' minus ').replace(/ > /g, ' is greater than ').replace(/ < /g, ' is less than ').replace(/(\S) {2,}(?=\S)/g, '$1 ').replace(/^ (?=(lambda|nu|psi|delta|one half))/, '');
+      .replace(/ \+ /g, ' plus ').replace(/ [−] /g, ' minus ').replace(/ > /g, ' is greater than ').replace(/ < /g, ' is less than ').replace(/σ/g, ' sigma ').replace(/\u0001/g, ' ').replace(/ core (?=[,.]|$)/g, ' core').replace(/(\S) {2,}(?=\S)/g, '$1 ').replace(/^ (?=(lambda|nu|psi|delta|one half))/, '');
   }
-  const N = s => /[\^×÷=−±<>λνψΔℓπ∝∞_]/.test(s) || s.search(Q) >= 0
+  const N = s => /[\^×÷=−±<>λνψΔσℓπ∝∞_]|\[[A-Z][a-z]\]/.test(s) || s.search(Q) >= 0
     ? '<span class="m"><span aria-hidden="true">' + vis(s) + '</span><span class="sr">' + esc(say(s)) + '</span></span>' : esc(s);
 
   // token: {t:'12', u:'in', x:1 (cancelled), c:1 (shown cubed, as in (2.54 cm)^3)}
@@ -69,7 +73,7 @@
   }
   /* a nuclear symbol such as carbon-14: mass number over atomic number, then the symbol */
   const nuc = (A, Z, X) => '<span class="m"><span class="nuc" aria-hidden="true"><span class="az"><span>' + A + '</span><span>' + (Z || '&nbsp;') + '</span></span>' + X + '</span><span class="sr">' + (names[X] || X) + (A === 'A' ? '' : '-' + A) + (Z && A !== 'A' ? ', atomic number ' + Z : '') + '</span></span>';
-  const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '−': '⁻', '-': '⁻' };
   /* a number to n significant figures, written "1.5 × 10^3" when plain digits would hide the count */
   function sig(v, n) {
     if (!isFinite(v)) return '';
@@ -77,7 +81,9 @@
     if (p.includes('e') || e < -3 || (n > 1 && e >= n)) { const [m, x] = v.toExponential(n - 1).split('e'); return (m + ' × 10^' + (+x)).replace(/-/g, '−'); }
     return (e >= 0 && e === n - 1 && /0$/.test(p) && !p.includes('.') ? p + '.' : p).replace(/-/g, '−');
   }
-  const uni = s => s.replace(/\^([−-]?\d+)/g, (_, d) => d.replace(/[−-]/, '⁻').replace(/\d/g, c => SUP[c]));
-  const api = { N, EQ, say, vis, unit, sig, esc, uni, U, names, nuc };
+  const uni = s => s.replace(RAISED, (_, d) => [...d].map(c => SUP[c]).join(''));
+  /* the same marks inside a drawing, as raised and lowered pieces of SVG text at font size z */
+  const pw = (s, z) => { let o = '', at = 0; for (const p of String(s).split(/(\^\d+[+−](?!\d)|\^[−-]?\d+|\^[+−]|_[A-Za-zℓ0-9]+)/)) { if (!p) continue; const k = p[0] === '^' ? -.36 * z : p[0] === '_' ? .22 * z : 0, d = k - at; at = k; o += d || k ? '<tspan dy="' + d + '"' + (k ? ' font-size="' + .68 * z + '"' : '') + '>' + (k ? p.slice(1) : p) + '</tspan>' : p; } return o; };
+  const api = { pw, N, EQ, say, vis, unit, sig, esc, uni, U, names, nuc };
   if (typeof module !== 'undefined') module.exports = api; else g.M = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,6 +1,6 @@
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..');
 const { esc } = require(R + '/assets/math.js');
-for (const ch of ['ch1', 'ch2', 'ch3']) {
+for (const ch of ['ch1', 'ch2', 'ch3', 'ch4']) {
 if (!fs.existsSync(path.join(__dirname, ch + '.js'))) continue;
 const { S, POLLS, hand, bolt, title, about, scripts } = require('./' + ch + '.js');
 const TAG = { note: '', vote: `<span class="tag">${hand}Vote</span>`, live: `<span class="tag">${bolt}Live lab</span>` };

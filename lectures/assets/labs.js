@@ -295,7 +295,7 @@
   };
   /* drawing helpers for the later chapters: text with ^ and _ for raised and lowered characters, a picture beside its controls, and a labeled slider */
   const R = 'role="img"', mn = s => String(s).replace(/-/g, '−');
-  const pw = (s, z) => { let o = '', at = 0; for (const p of String(s).split(/(\^[−-]?\d+|_[A-Za-zℓ0-9]+)/)) { if (!p) continue; const k = p[0] === '^' ? -.36 * z : p[0] === '_' ? .22 * z : 0, d = k - at; at = k; o += d || k ? '<tspan dy="' + d + '"' + (k ? ' font-size="' + .68 * z + '"' : '') + '>' + (k ? p.slice(1) : p) + '</tspan>' : p; } return o; };
+  const pw = M.pw;
   const tx = (x, y, s, z = 26, o = '') => '<text x="' + x + '" y="' + y + '" font-size="' + z + '" font-weight="600" fill="' + C.ink + '" ' + o + '>' + pw(s, z) + '</text>';
   const side = (root, svg, ctl, roomy) => { root.className = 'lab side' + (roomy ? ' roomy' : ''); root.innerHTML = '<div class="pic">' + svg + '</div><div class="ctl">' + ctl + out + '</div>'; };
   const SVG = (w, h) => '<svg viewBox="0 0 ' + w + ' ' + h + '" ' + R + '></svg>';

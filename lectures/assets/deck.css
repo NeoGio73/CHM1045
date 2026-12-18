@@ -114,7 +114,7 @@ button:hover{background:var(--mist)}
 button.go{background:var(--gold);color:var(--navy);border-color:var(--navy)}
 button.go:hover{background:#FFD62E}
 button[aria-pressed=true],button[aria-checked=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-button:disabled{color:#5A6880;border-color:#7C8798;background:#EEF1F5;cursor:default}
+button:disabled,button:disabled:hover{color:#5A6880;border-color:#7C8798;background:#EEF1F5;cursor:default}
 .read button{min-height:44px;padding-block:1rem}
 input[type=range]{width:100%;height:4.4rem;accent-color:var(--blue);margin:0;cursor:pointer}
 input[type=text],input[type=password],input[type=url]{font:400 2.8rem var(--sans);padding:1rem 1.4rem;border:.3rem solid var(--blue);border-radius:.8rem;width:100%;color:var(--ink);background:#fff}
@@ -237,9 +237,34 @@ dialog h2{font-size:4.2rem;margin-bottom:2rem}
 .key i{display:inline-block;width:3rem;height:2.3rem;border:.25rem solid var(--navy);border-radius:.5rem;vertical-align:-.4rem;margin-right:.8rem;background:#fff}
 .key .n{background:var(--gold)}.key .d{background:repeating-linear-gradient(-45deg,#BBD9F3 0 .6rem,#EAF3FB .6rem 1.2rem)}.key .u{border-style:dashed}
 .tally{font-size:2.5rem}.tally th,.tally td{padding:.45rem 1.2rem}
+ 
+/* orbital boxes to fill, laid out as an energy diagram: s on the left, p in the middle, d on the right */
+.orbs{display:flex;flex-direction:column;justify-content:center;gap:.9rem;width:100%;height:100%;padding:1rem 2rem 1rem 9rem;position:relative}
+.orbs::before{content:"Energy";position:absolute;left:1.6rem;top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font-weight:700;font-size:2.6rem}
+.orbs::after{content:"";position:absolute;left:6.2rem;top:2.4rem;bottom:2.4rem;width:.4rem;background:linear-gradient(var(--navy) 0 0) center/.4rem 100% no-repeat}
+.obr{display:flex;align-items:center;gap:.6rem}.obr b{min-width:5rem;text-align:right;padding-right:.8rem}
+.obr.p{margin-left:13.6rem}.obr.d{margin-left:43rem}
+.lab .obr button{width:7.2rem;padding:.2rem;border-width:.35rem;border-color:var(--navy);border-radius:.8rem;display:grid;place-items:center}
+.present .lab .obr button{min-height:0;height:6.6rem}
+.obr svg{width:5.4rem;height:5.4rem;display:block}
+/* blocks of the periodic table */
+.lab .pt .bs{background:var(--gold)}.lab .pt .bp{background:#BBD9F3}.lab .pt .bd{background:#fff}.lab .pt .bf{background:repeating-linear-gradient(-45deg,#FFF3BF 0 1rem,#fff 1rem 2rem)}
+.key .bs{background:var(--gold)}.key .bp{background:#BBD9F3}.key .bf{background:repeating-linear-gradient(-45deg,#FFE680 0 .6rem,#fff .6rem 1.2rem)}
+/* main group atoms drawn to scale */
+.szw{overflow-x:auto;width:100%;height:100%;position:relative}
+.szt{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:2.8rem repeat(6,minmax(0,1fr));gap:.2rem .4rem;height:100%;min-width:72rem;padding:.6rem 1rem}
+.szt .hd{font-size:2rem;font-weight:700;text-align:center;line-height:2.8rem}
+.lab .szt button{position:relative;padding:0;line-height:1.3;border:.2rem solid transparent;background:none;border-radius:.8rem;min-height:0;display:grid;place-items:center;font-size:2.7rem;color:var(--ink)}
+.read .lab .szt button{height:10.4rem}
+.lab .szt button[aria-pressed=false]{background:#fff;border-color:var(--line);color:var(--blue)}
+.lab .szt button[aria-pressed=true]{background:none;border-color:transparent;color:var(--ink)}
+.szt i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--sky);border:.2rem solid var(--navy)}
+.szt span{position:relative}.szt [aria-pressed=true] span{position:absolute;left:.5rem;top:-.2rem}.szt small{position:absolute;right:.4rem;bottom:-.1rem;font-size:2.1rem;font-weight:700}
+.opts{display:flex;gap:1rem;flex-wrap:wrap}
 
+@media (max-width:1250px){.read .obr.p,.read .obr.d{margin-left:0}}
 @media (max-width:1000px){.read .lab.side.roomy{grid-template-columns:minmax(0,1fr)}.read .ptx .info{position:static;width:auto;height:auto;padding:0;margin-bottom:1.4rem}.read .story{grid-template-columns:minmax(0,1fr);gap:1rem}.read .lab.side,.read .vgrid,.read .two,.read .three,.read .l6040,.read .l4060{grid-template-columns:minmax(0,1fr)}.read .four{grid-template-columns:repeat(2,minmax(0,1fr))}.read .bins{grid-auto-flow:row}}
-@media (max-width:640px){.read .ptx .info{grid-template-columns:minmax(0,1fr)}.read figure.wide{overflow-x:auto}.read figure.wide svg{width:60rem;min-width:620px}html.read{font-size:34%}.read main{padding:1rem 1rem 24rem}.read .slide{padding:3rem 2.4rem}.read h2{font-size:4.8rem}.read .cover h1{font-size:6.6rem}.read .four{grid-template-columns:minmax(0,1fr)}.read th,.read td{padding:1rem}.read .digits{font-size:8rem}.read .card1{padding:2rem;font-size:3.8rem}
+@media (max-width:640px){.read .orbs{padding:1.4rem 1rem}.read .orbs::before{content:"Highest energy at the top";position:static;writing-mode:horizontal-tb;transform:none}.read .orbs::after{display:none}.read .obr b{min-width:4.6rem}.read .lab .obr button{width:6.6rem}.read .ptx .info{grid-template-columns:minmax(0,1fr)}.read figure.wide{overflow-x:auto}.read figure.wide svg{width:60rem;min-width:620px}html.read{font-size:34%}.read main{padding:1rem 1rem 24rem}.read .slide{padding:3rem 2.4rem}.read h2{font-size:4.8rem}.read .cover h1{font-size:6.6rem}.read .four{grid-template-columns:minmax(0,1fr)}.read th,.read td{padding:1rem}.read .digits{font-size:8rem}.read .card1{padding:2rem;font-size:3.8rem}
   .read .choices li,.read .choices li.res{grid-template-columns:6.4rem minmax(0,1fr)}.read .choices .ct,.read .choices .bars{grid-column:2;text-align:left}.read .board{grid-template-columns:repeat(2,minmax(0,1fr))}.read .cover .ttl{padding-right:1rem}.read .ans,.read .tk{white-space:normal}.read .tag{justify-self:start}.read .box{padding:2.4rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
