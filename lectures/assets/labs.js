@@ -18,7 +18,7 @@
   /* ================= cover: a crystal melts, then boils ================= */
   Labs.cover = root => {
     const W = 1920, H = 1080, x = canvas(root, W, H), m = new MD(150, 48, 27, .1, .02), S = 40, b = $('button', root.closest('.slide')); m.lattice(15);
-    const draw = () => { x.clearRect(0, 0, W, H); for (let i = 0; i < m.n; i++) { x.beginPath(); x.arc(m.x[i] * S, m.y[i] * S, 19, 0, 7); x.fillStyle = i % 9 === 0 ? C.gold : C.sky; x.fill(); } };
+    const draw = () => { x.clearRect(0, 0, W, H); for (let i = 0; i < m.n; i++) { const a = m.x[i] * S, b = m.y[i] * S, clear = innerWidth > 1000 ? Math.max((a - 1210) / 90, (440 - b) / 90) : 1; /* fade out before the title */ if (clear <= 0) continue; x.globalAlpha = Math.min(1, clear); x.beginPath(); x.arc(a, b, 19, 0, 7); x.fillStyle = i % 9 === 0 ? C.gold : C.sky; x.fill(); } x.globalAlpha = 1; };
     for (let i = 0; i < m.n; i++) { m.x[i] += 13; m.y[i] -= 12.5; } m.force();
     let t = 0; const l = loop(dt => { t += dt; m.T = t < .6 ? .1 : t < 2 ? .5 : 2.2; m.step(9, .008, t < 2 ? .6 : 1.4); draw(); if (t > 4.8) stop(); });
     const stop = () => { l.off(); b.textContent = t > 4.8 ? 'Play motion again' : 'Play motion'; };

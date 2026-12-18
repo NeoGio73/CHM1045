@@ -11,6 +11,7 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Chapter 1: Chemistry, the Science of Change</title>
 <meta name="description" content="Interactive lecture slides for General Chemistry I, Chapter 1: measurement, uncertainty, units, and the classification and properties of matter.">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/deck.css">
 </head>
 <body data-deck="ch1" data-title="Chapter 1: Chemistry, the Science of Change" data-kind="cover">
