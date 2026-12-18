@@ -1,6 +1,6 @@
 # CHM 1045: General Chemistry I
 
-Interactive study guides, practice games, an in-class worksheet, and a virtual lab for a college-level General Chemistry I course. Everything runs in a web browser, with nothing to install and no account to create.
+Interactive lecture slides, study guides, practice games, an in-class worksheet, and a virtual lab for a college-level General Chemistry I course. Everything runs in a web browser, with nothing to install and no account to create.
 
 **Students:** these activities are linked from the course in Canvas, and that is the best place to open them, because Canvas shows where each one fits in the week. The list below is here if you want to come back and practice.
 
@@ -10,6 +10,7 @@ Listed in roughly the order the course covers them.
 
 | Topic | Activity | Type |
 | --- | --- | --- |
+| Measurement, units, and matter (Ch. 1) | [Chemistry: The Science of Change](https://neogio73.github.io/CHM1045/lectures/ch1/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch1/?view=read) | Interactive lecture slides |
 | Naming compounds and writing formulas | [Names & Formulas Lab](https://neogio73.github.io/CHM1045/names-formulas-lab.html) | Guided activity |
 | Naming compounds and writing formulas | [Hoth Run](https://neogio73.github.io/CHM1045/hoth-run.html) | Game |
 | Moles, molar mass, and Avogadro's number | [Moles and Molar Mass Study Guide](https://neogio73.github.io/CHM1045/mole-and-molar-mass-study-guide.html) | Study guide |

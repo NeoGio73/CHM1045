@@ -1,0 +1,41 @@
+# Interactive lecture slides
+
+Web slides for General Chemistry I, with live labs and anonymous in-class voting built in. They run in any browser, with nothing to install.
+
+| Chapter | Slides | Reading view |
+| --- | --- | --- |
+| 1. Chemistry: The Science of Change | [Present](https://neogio73.github.io/CHM1045/lectures/ch1/) | [Read](https://neogio73.github.io/CHM1045/lectures/ch1/?view=read) |
+
+Students vote at [neogio73.github.io/CHM1045/vote](https://neogio73.github.io/CHM1045/vote/).
+
+## Running a class
+
+- **Move:** a clicker, the arrow keys, or Page Up and Page Down. Next reveals one step at a time.
+- **Colors:** white slides are for notes, gold slides are votes, blue slides are live labs.
+- **Votes:** the split stays hidden until you press Next or Show results. Press Vote again after students talk to a neighbor, and both votes are shown together. Without phones, press Count hands.
+- **Notes** opens a second window with teaching notes and answers. **Print** gives one slide to a page, with room to write.
+
+## Turning on phone votes (once)
+
+Votes pass through a free Google Firebase Realtime Database. The free plan allows 100 phones at a time.
+
+1. Go to [console.firebase.google.com](https://console.firebase.google.com), sign in with a Google account, and create a project. Google Analytics is not needed.
+2. Open **Realtime Database** and choose **Create database**. Pick a United States location and start in **locked mode**.
+3. Open the **Rules** tab. Replace everything there with the contents of [`firebase-rules.json`](firebase-rules.json).
+4. In the rules, change `PUT-YOUR-PRESENTER-KEY-HERE` to a password of your own, then choose **Publish**. Keep this key private. It must never be saved in this repository.
+5. Copy the database address from the **Data** tab. It looks like `https://your-project-default-rtdb.firebaseio.com`. Put it in [`config.js`](config.js) as `db`. The address is not a secret.
+6. In the slides, choose **Voting setup**, type the presenter key, and choose **Save and test**.
+
+Each classroom computer needs step 6 once. Or bookmark `.../lectures/ch1/#key=YOURKEY` in your own browser: opening it stores the key and removes it from the address bar.
+
+## What a vote contains
+
+A random ID made by the phone and a number from 1 to 4. No name, email, account or grade. The database rules refuse anything else, refuse votes after voting closes, and let only the presenter key change the question.
+
+## Accessibility
+
+Built to WCAG 2.1 Level AA. See [the accessibility page](https://neogio73.github.io/CHM1045/lectures/accessibility.html) for what was tested and what was not.
+
+## Credits
+
+Follows the order and terms of Chapter 1 of Burdge and Overby, *Chemistry: Atoms First*, 5th edition (McGraw Hill). The text, examples, drawings and simulations here are original. Fonts: Open Sans and Merriweather (SIL Open Font License). QR codes: qrcode-generator by Kazuhiko Arase (MIT License).
