@@ -5,6 +5,7 @@ Web slides for General Chemistry I, with live labs and anonymous in-class voting
 | Chapter | Slides | Reading view |
 | --- | --- | --- |
 | 1. Chemistry: The Science of Change | [Present](https://neogio73.github.io/CHM1045/lectures/ch1/) | [Read](https://neogio73.github.io/CHM1045/lectures/ch1/?view=read) |
+| 2. Atoms and the Periodic Table | [Present](https://neogio73.github.io/CHM1045/lectures/ch2/) | [Read](https://neogio73.github.io/CHM1045/lectures/ch2/?view=read) |
 
 Students vote at [neogio73.github.io/CHM1045/vote](https://neogio73.github.io/CHM1045/vote/).
 
@@ -28,6 +29,10 @@ Votes pass through a free Google Firebase Realtime Database. The free plan allow
 
 Each classroom computer needs step 6 once. Or bookmark `.../lectures/ch1/#key=YOURKEY` in your own browser: opening it stores the key and removes it from the address bar.
 
+## Editing the slides
+
+The pages are built from `source/ch1.js` and `source/ch2.js`. After an edit, run `node lectures/source/build.js`.
+
 ## What a vote contains
 
 A random ID made by the phone and a number from 1 to 4. No name, email, account or grade. The database rules refuse anything else, refuse votes after voting closes, and let only the presenter key change the question.
@@ -38,4 +43,4 @@ Built to WCAG 2.1 Level AA. See [the accessibility page](https://neogio73.github
 
 ## Credits
 
-Follows the order and terms of Chapter 1 of Burdge and Overby, *Chemistry: Atoms First*, 5th edition (McGraw Hill). The text, examples, drawings and simulations here are original. Fonts: Open Sans and Merriweather (SIL Open Font License). QR codes: qrcode-generator by Kazuhiko Arase (MIT License).
+Follows the order and terms of Chapters 1 and 2 of Burdge and Overby, *Chemistry: Atoms First*, 5th edition (McGraw Hill). The text, examples, drawings and simulations here are original. Fonts: Open Sans and Merriweather (SIL Open Font License). QR codes: qrcode-generator by Kazuhiko Arase (MIT License). Isotope data: the mendeleev package by Lukasz Mentel (MIT License). Average atomic masses follow the table in the textbook.

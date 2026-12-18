@@ -11,21 +11,25 @@
     L: ['liter', 'liters'], qt: ['quart', 'quarts'], mL: ['milliliter', 'milliliters'], 'µL': ['microliter', 'microliters'],
     s: ['second', 'seconds'], min: ['minute', 'minutes'], h: ['hour', 'hours'],
     K: ['kelvin', 'kelvins'], '°C': ['degree Celsius', 'degrees Celsius'], '°F': ['degree Fahrenheit', 'degrees Fahrenheit'],
-    drops: ['drop', 'drops'], drop: ['drop', 'drops'], pennies: ['penny', 'pennies'], mol: ['mole', 'moles'], J: ['joule', 'joules']
+    drops: ['drop', 'drops'], drop: ['drop', 'drops'], pennies: ['penny', 'pennies'], mol: ['mole', 'moles'], J: ['joule', 'joules'], atoms: ['atom', 'atoms'], atom: ['atom', 'atoms'], amu: ['atomic mass unit', 'atomic mass units'],
+    C: ['coulomb', 'coulombs'], V: ['volt', 'volts'], mT: ['millitesla', 'millitesla'], fm: ['femtometer', 'femtometers']
   };
+  const names = {}; // element names by symbol, filled in by elements.js
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   function unit(u, many) {
     if (!u) return '';
+    const el = /^(g|mg|kg|mol|atoms?) ([A-Z][a-z]?)$/.exec(u); if (el && names[el[2]]) return unit(el[1], many) + ' of ' + names[el[2]];
     if (u.includes('/')) { const [a, b] = u.split('/'); return unit(a, true) + ' per ' + unit(b, false); }
     const [b, p] = u.split('^'), w = U[b]; if (!w) return b;
     const n = many ? w[1] : w[0];
     return p === '2' ? 'square ' + n : p === '3' ? 'cubic ' + n : n;
   }
-  const vis = s => esc(s).replace(/\^([−-]?\d+)/g, '<sup>$1</sup>').replace(/(\d) (?=[A-Za-zµ°])/g, '$1&nbsp;');
+  const vis = s => esc(s).replace(/ × (?=10\^)/g, '&nbsp;×&nbsp;').replace(/\^([−-]?\d+)/g, '<sup>$1</sup>').replace(/(\d) (?=[A-Za-zµ°])/g, '$1&nbsp;').replace(/(\bg|mol|atoms?) (?=[A-Z][a-z]?(?![A-Za-z]))/g, '$1&nbsp;');
   const keys = Object.keys(U).sort((a, b) => b.length - a.length).map(k => k + '(?:\\^\\d)?').join('|');
   const Q = new RegExp('([\\d.,]*\\d)((?: × 10\\^[−-]?\\d+)?) ?((?:' + keys + ')(?:/(?:' + keys + '))?)(?![A-Za-z])', 'g');
   function say(s) {
     return String(s)
+      .replace(/([\d.,]*\d)((?: × 10\^[−-]?\d+)?) (g|mg|kg|mol|atoms?) ([A-Z][a-z]?)(?![A-Za-z])/g, (w, n, e, u, x) => names[x] ? n + e + ' ' + unit(u, n !== '1' || !!e) + ' of ' + names[x] : w)
       .replace(Q, (_, n, e, u) => n + e + ' ' + unit(u, n !== '1' || !!e))
       .replace(new RegExp('(^|[\\s(])((?:' + keys + ')/(?:' + keys + ')|(?:cm|m|dm|mm|ft|in)\\^[23])(?![A-Za-z])', 'g'), (_, a, u) => a + unit(u, true))
       .replace(/10\^[−-](\d+)/g, '10 to the minus $1').replace(/10\^(\d+)/g, '10 to the $1')
@@ -43,7 +47,7 @@
     const b = '<span class="t">' + vis(k.t || '') + '</span>' + (k.t && u ? ' ' : '') + u;
     return '<span class="tk">' + (k.c ? '(' + b + ')<sup>3</sup>' : b) + '</span>';
   };
-  const sayTok = k => k.c ? 'open parenthesis ' + k.t + ' ' + unit(k.u, k.t !== '1') + ' close parenthesis cubed' : ((k.t || '') + ' ' + unit(k.u, k.t !== '1')).trim();
+  const sayTok = k => k.c ? 'open parenthesis ' + say(k.t) + ' ' + unit(k.u, k.t !== '1') + ' close parenthesis cubed' : (say(k.t || '') + ' ' + unit(k.u, k.t !== '1')).trim();
   function EQ(parts, o = {}) {
     let v = '', a = []; const cut = [];
     for (const p of parts) {
@@ -57,6 +61,8 @@
     }
     return '<div class="eq' + (o.cls ? ' ' + o.cls : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + '><span class="eqv" aria-hidden="true">' + v + '</span><span class="sr">' + esc(a.join(' ') + '.' + (cut.length ? ' Units that cancel: ' + cut.join(', ') + '.' : '')) + '</span></div>';
   }
+  /* a nuclear symbol such as carbon-14: mass number over atomic number, then the symbol */
+  const nuc = (A, Z, X) => '<span class="m"><span class="nuc" aria-hidden="true"><span class="az"><span>' + A + '</span><span>' + (Z || '&nbsp;') + '</span></span>' + X + '</span><span class="sr">' + (names[X] || X) + (A === 'A' ? '' : '-' + A) + (Z && A !== 'A' ? ', atomic number ' + Z : '') + '</span></span>';
   const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
   /* a number to n significant figures, written "1.5 × 10^3" when plain digits would hide the count */
   function sig(v, n) {
@@ -66,6 +72,6 @@
     return (e >= 0 && e === n - 1 && /0$/.test(p) && !p.includes('.') ? p + '.' : p).replace(/-/g, '−');
   }
   const uni = s => s.replace(/\^([−-]?\d+)/g, (_, d) => d.replace(/[−-]/, '⁻').replace(/\d/g, c => SUP[c]));
-  const api = { N, EQ, say, vis, unit, sig, esc, uni, U };
+  const api = { N, EQ, say, vis, unit, sig, esc, uni, U, names, nuc };
   if (typeof module !== 'undefined') module.exports = api; else g.M = api;
 })(typeof window !== 'undefined' ? window : globalThis);

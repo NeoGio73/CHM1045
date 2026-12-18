@@ -1,23 +1,5 @@
-// Chapter 1 content. To rebuild ch1/index.html after an edit: node lectures/source/build.js
-const M = require('../assets/math.js'), { N, EQ, esc } = M;
-const C = { blue: '#003087', navy: '#001B4E', gold: '#F1C400', sky: '#6CACE4', pale: '#BBD9F3', mist: '#EAF3FB', pen: '#B3261E', ink: '#13223D', line: '#7C93B3' };
-// inline markup: {math}, **bold**
-const t = s => s.split(/(\{[^}]+\}|\*\*[^*]+\*\*)/).map(p => p[0] === '{' && p.endsWith('}') ? N(p.slice(1, -1)) : p.startsWith('**') ? '<b>' + t(p.slice(2, -2)) + '</b>' : esc(p)).join('');
-const wide = (l, st = '') => `<figure class="wide" tabindex="0" role="group" aria-label="${l}"${st ? ` style="${st}"` : ''}>`;
-const p = (s, c = '') => `<p${c ? ` class="${c}"` : ''}>${t(s)}</p>`;
-const pts = a => `<ul class="pts">${a.map(x => `<li>${t(x)}</li>`).join('')}</ul>`;
-const steps = a => `<ul class="pts">${a.map(x => `<li class="step">${t(x)}</li>`).join('')}</ul>`;
-const box = (h, b, c = '') => `<div class="box ${c}">${h ? `<h3>${t(h)}</h3>` : ''}${b}</div>`;
-const svg = (w, h, label, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${body}</svg>`;
-const tx = (x, y, s, sz = 30, o = '') => `<text x="${x}" y="${y}" font-size="${sz}" fill="${C.ink}" ${o}>${esc(s)}</text>`;
-const table = (cap, head, rows, o = {}) => `<div class="scroll" tabindex="0" role="region" aria-label="${esc(cap)}"><table><caption${o.hide ? ' class="sr"' : ''}>${t(cap)}</caption><thead><tr>${head.map(h => `<th scope="col">${t(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr${r.hi ? ' class="hi"' : ''}>${(r.c || r).map((c, i) => i ? `<td>${o.reveal && i >= o.reveal ? `<span class="${i === o.reveal ? 'step' : 'mate'}">${t(c)}</span>` : t(c)}</td>` : `<th scope="row">${t(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-const cut = (id, say) => `<span class="step" data-cut="${id}" data-say="${esc(say || 'The matching units cancel.')}"></span>`;
-const hand = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21h4V10H3v11zm6 0h4V3H9v18zm6 0h4v-8h-4v8z"/></svg>', bolt = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>';
-
-const S = [], POLLS = {}, LG = new Set('how matter method jenner orbiter volume pause mass temp ex-ln2 density ex-ring exact rules calc ex-gas factor ex-wave cubed ex-drip states'.split(' '));
-const slide = (id, sec, title, body, o = {}) => S.push({ id, sec, title, body, kind: o.kind || 'note', notes: o.notes || '', poll: o.poll, lg: LG.has(id) });
-const live = (id, sec, title, lead, lab, notes, extra = '') => slide(id, sec, title, `${p(lead, 'lead')}<div data-lab="${lab}" ${extra}></div>`, { kind: 'live', notes });
-const vote = (id, sec, title, q) => { POLLS[id] = { q: title, c: q.c, a: q.a, why: q.why }; slide('vote-' + id, sec, title, `${q.lead ? p(q.lead, 'lead') : ''}<div class="vgrid"><ol class="choices">${q.c.map((c, i) => `<li><span class="no" aria-hidden="true">${i + 1}</span><span class="tx">${N(c)}</span><div class="bars"></div><span class="ct"></span></li>`).join('')}</ol><div class="join only-present" role="group" aria-label="Voting controls"></div></div><div class="only-read"><button type="button">Show the answer</button></div><p class="why" hidden>${q.a ? `<b>Answer: ${q.a}.</b> ` : ''}${t(q.why)}</p>`, { kind: 'vote', poll: id, notes: q.notes }); };
+// Chapter 1 content. To rebuild the pages after an edit: node lectures/source/build.js
+const { N, EQ, esc, C, t, wide, p, pts, steps, box, svg, tx, table, cut, cutInline, hand, bolt, S, POLLS, slide, live, vote } = require('./kit.js')('how matter method jenner orbiter volume pause mass temp ex-ln2 density ex-ring exact rules calc ex-gas factor ex-wave cubed ex-drip states');
 
 /* ---------------------------------------------------------------- opening */
 S.push({ id: 'cover', kind: 'cover', title: 'Chemistry: The Science of Change', notes: 'The picture is a live simulation: a crystal melts, then boils. It stops by itself after five seconds. Ask: what changed, and what stayed the same? (The arrangement changed. The particles did not.) That question is the whole chapter.',
@@ -274,5 +256,7 @@ ${table('Practice in Burdge and Overby, Chapter 1', ['Skill', 'Worked Examples',
 <div class="box blue">${p('**Exit question:** which is the better clue to what a metal is, its mass or its density? Say why, in one sentence.')}</div>`,
   { notes: 'Exit answer: density, because it is intensive. These slides, with every lab, open in any browser in a reading view, so students can go back through them at home.' });
 
-function cutInline(id, say) { return cut(id, say); }
-module.exports = { S, POLLS, hand, bolt };
+module.exports = {
+  title: 'Chapter 1: Chemistry, the Science of Change', S, POLLS, hand, bolt, scripts: ['math', 'qrcode', 'md', 'live', 'labs', 'deck'],
+  about: 'Interactive lecture slides for General Chemistry I, Chapter 1: measurement, uncertainty, units, and the classification and properties of matter.'
+};

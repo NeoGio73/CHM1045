@@ -8,12 +8,17 @@
   const shuffle = a => { a = [...a]; for (let i = a.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const press = (bs, on) => bs.forEach(b => b.setAttribute('aria-pressed', b === on));
   const out = '<p class="out" role="status"></p>';
+  /* a numbered procedure: each step holds its own controls, and its number turns green when the step is done */
+  const proc = items => '<ol class="proc" role="list">' + items.map((h, i) => '<li><span class="pn" aria-hidden="true">' + (i + 1) + '</span><div class="pb"><span class="sr">Step ' + (i + 1) + '<span class="pd"></span>. </span>' + h + '</div></li>').join('') + '</ol>';
+  const ticks = root => { const li = $$('.proc > li', root); return (i, on = true) => { if (!li[i]) return; li[i].classList.toggle('done', on); $('.pd', li[i]).textContent = on ? ', done' : ''; }; };
   const T = (x, y, s, o = '') => '<text x="' + x + '" y="' + y + '" font-size="26" font-weight="600" fill="' + C.ink + '" ' + o + '>' + s + '</text>';
   function canvas(root, w, h) {
     const c = $('canvas', root), d = Math.min(2, window.devicePixelRatio || 1); c.width = w * d; c.height = h * d; c.style.aspectRatio = w + '/' + h;
     const x = c.getContext('2d'); x.scale(d, d); return x;
   }
   const loop = fn => { let id = 0, t0; const f = t => { id = requestAnimationFrame(f); fn(Math.min(.05, (t - (t0 || t)) / 1000)); t0 = t; }; return { on() { if (!id) { t0 = 0; id = requestAnimationFrame(f); } }, off() { cancelAnimationFrame(id); id = 0; }, get live() { return !!id; } }; };
+
+  Labs.sets = { chain: {}, board: {} }; // other chapters add their own problems here
 
   /* ================= cover: a crystal melts, then boils ================= */
   Labs.cover = root => {
@@ -189,10 +194,10 @@
   };
 
   /* ================= unit chain: dimensional analysis you build ================= */
-  Labs.chain = root => {
+  Labs.chain = (root, o0 = {}) => {
     // a factor is [[number text, value, unit], [number text, value, unit], cubed?]
     const F = (a, av, au, b, bv, bu, c) => ({ s: [[a, c ? av ** 3 : av, au], [b, c ? bv ** 3 : bv, bu]], c });
-    const PR = [
+    const PR = o0.set ? Labs.sets.chain[o0.set](F) : [
       { q: 'A finger-stick test needs 120. µL of blood. How many liters is that?', s: [['120.', 120, 'µL']], w: 'L', sf: 3, f: [F('1', 1, 'L', '1000', 1000, 'mL'), F('1', 1, 'mL', '1000', 1000, 'µL'), F('1', 1, 'L', '1.057', 1.057, 'qt')] },
       { q: 'You walk 1.5 mi to class. How many kilometers is that?', s: [['1.5', 1.5, 'mi']], w: 'km', sf: 2, f: [F('1', 1, 'mi', '5280', 5280, 'ft'), F('1', 1, 'ft', '12', 12, 'in'), F('1', 1, 'in', '2.54', 2.54, 'cm'), F('1', 1, 'm', '100', 100, 'cm'), F('1', 1, 'km', '1000', 1000, 'm')] },
       { q: 'You drive I-4 at 65 mi/h. How fast is that in meters per second?', s: [['65', 65, 'mi'], ['1', 1, 'h']], w: 'm/s', sf: 2, f: [F('1', 1, 'mi', '1.609', 1.609, 'km'), F('1', 1, 'km', '1000', 1000, 'm'), F('1', 1, 'h', '60', 60, 'min'), F('1', 1, 'min', '60', 60, 's')] },
@@ -258,6 +263,7 @@
       { n: 'Extensive or intensive property', bins: [['Extensive', 'depends on how much you have'], ['Intensive', 'same for any amount']], c: [
       ['Mass', 0, 'Two coins have twice the mass of one.'], ['Density', 1, 'A drop of water and a pool of water have the same density.'], ['Volume', 0, 'Volumes add up.'], ['Boiling point', 1, 'A cup and a pot of pure water boil at the same temperature.'], ['Color', 1, 'A copper coin and a copper roof start out the same color.'], ['Heat given off when a fuel burns completely', 0, 'Burn twice as much, and you get twice the heat.'], ['Melting point', 1, 'Any amount of ice melts at 0 °C.'], ['Length of a copper wire', 0, 'More wire, more length.']] }]
   };
+  Labs.decks = DECK;
   Labs.sort = (root, o0) => {
     const R = DECK[o0.deck]; let r = 0, i = 0, list = [], right = 0, locked = false;
     root.className = 'lab'; root.style.gridTemplateRows = 'auto auto 1fr auto';
@@ -274,9 +280,9 @@
   };
 
   /* ================= team review board ================= */
-  Labs.showdown = root => {
-    const Q = [['Measuring', [['What is the SI base unit of mass?', 'The kilogram, kg'], ['Convert 25 °C to kelvins.', '25 °C + 273 = 298 K'], ['A 10.0 g sample fills 4.00 cm^3. What is its density?', '10.0 g ÷ 4.00 cm^3 = 2.50 g/cm^3'], ['One day it is −40 °C. What is that in degrees Fahrenheit?', '−40 °F. The two scales cross at that temperature.']]], ['Sig figs', [['How many significant figures are in 0.0205 g?', 'Three: 2, 0 and 5'], ['4.50 cm × 2.0 cm', '9.0 cm^2 (two significant figures)'], ['25.50 mL + 3.2 mL', '28.7 mL (one decimal place)'], ['(8.25 g − 8.05 g) ÷ 2.00 mL', '0.10 g/mL. The subtraction leaves 0.20 g, with only two significant figures.']]], ['Units', [['How many millimeters are in 2.5 cm?', '25 mm'], ['Which conversion factor turns centimeters into inches?', '1 in over 2.54 cm'], ['How many seconds are in 3.0 h?', '1.1 × 10^4 s (two significant figures)'], ['How many square centimeters are in 1 m^2?', '1 × 10^4 cm^2. Square the 100 as well as the unit.']]], ['Matter', [['In which state are particles close together but free to move past one another?', 'Liquid'], ['Filtered black coffee: which kind of matter?', 'A homogeneous mixture'], ['Which method separates salt water and keeps both the salt and the water?', 'Distillation'], ['A 40.0 g ring is 92.5% silver by mass, and the rest is copper. How many grams of copper?', '40.0 g × 0.075 = 3.0 g of copper']]], ['Properties', [['Rusting: physical or chemical change?', 'Chemical change'], ['Boiling point: extensive or intensive?', 'Intensive'], ['What do we call a brief statement of a reliable pattern that does not explain why?', 'A law'], ['A metal bar is cut into two unequal pieces. Name one property they share and one they do not.', 'Same density (or melting point, or color). Different mass (or volume).']]]];
-    const key = 'ch1.showdown'; let S = { used: {}, b: 0, g: 0 }; try { S = JSON.parse(sessionStorage.getItem(key)) || S; } catch { }
+  Labs.showdown = (root, o0 = {}) => {
+    const Q = o0.set ? Labs.sets.board[o0.set] : [['Measuring', [['What is the SI base unit of mass?', 'The kilogram, kg'], ['Convert 25 °C to kelvins.', '25 °C + 273 = 298 K'], ['A 10.0 g sample fills 4.00 cm^3. What is its density?', '10.0 g ÷ 4.00 cm^3 = 2.50 g/cm^3'], ['One day it is −40 °C. What is that in degrees Fahrenheit?', '−40 °F. The two scales cross at that temperature.']]], ['Sig figs', [['How many significant figures are in 0.0205 g?', 'Three: 2, 0 and 5'], ['4.50 cm × 2.0 cm', '9.0 cm^2 (two significant figures)'], ['25.50 mL + 3.2 mL', '28.7 mL (one decimal place)'], ['(8.25 g − 8.05 g) ÷ 2.00 mL', '0.10 g/mL. The subtraction leaves 0.20 g, with only two significant figures.']]], ['Units', [['How many millimeters are in 2.5 cm?', '25 mm'], ['Which conversion factor turns centimeters into inches?', '1 in over 2.54 cm'], ['How many seconds are in 3.0 h?', '1.1 × 10^4 s (two significant figures)'], ['How many square centimeters are in 1 m^2?', '1 × 10^4 cm^2. Square the 100 as well as the unit.']]], ['Matter', [['In which state are particles close together but free to move past one another?', 'Liquid'], ['Filtered black coffee: which kind of matter?', 'A homogeneous mixture'], ['Which method separates salt water and keeps both the salt and the water?', 'Distillation'], ['A 40.0 g ring is 92.5% silver by mass, and the rest is copper. How many grams of copper?', '40.0 g × 0.075 = 3.0 g of copper']]], ['Properties', [['Rusting: physical or chemical change?', 'Chemical change'], ['Boiling point: extensive or intensive?', 'Intensive'], ['What do we call a brief statement of a reliable pattern that does not explain why?', 'A law'], ['A metal bar is cut into two unequal pieces. Name one property they share and one they do not.', 'Same density (or melting point, or color). Different mass (or volume).']]]];
+    const key = (o0.set || 'ch1') + '.showdown'; let S = { used: {}, b: 0, g: 0 }; try { S = JSON.parse(sessionStorage.getItem(key)) || S; } catch { }
     root.className = 'lab'; root.style.gridTemplateRows = 'auto 1fr';
     root.innerHTML = '<div class="row" style="justify-content:space-between"><div class="score">Team Blue <output data-s="b"></output><button type="button" data-m="b" aria-label="−100 points for Team Blue">−100</button></div><button type="button" data-z>New game</button><div class="score">Team Gold <output data-s="g"></output><button type="button" data-m="g" aria-label="−100 points for Team Gold">−100</button></div></div><div class="area"></div>';
     const A = $('.area', root), save = () => { try { sessionStorage.setItem(key, JSON.stringify(S)); } catch { } ['b', 'g'].forEach(t => $('[data-s="' + t + '"]', root).textContent = S[t]); };
@@ -287,4 +293,5 @@
     }
     $$('[data-m]', root).forEach(b => b.onclick = () => { S[b.dataset.m] -= 100; save(); }); $('[data-z]', root).onclick = () => { S = { used: {}, b: 0, g: 0 }; board(); }; board(); return {};
   };
+  window.LabKit = { M, N, $, $$, calm, C, shuffle, press, out, canvas, loop, proc, ticks };
 })();

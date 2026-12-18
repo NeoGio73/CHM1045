@@ -1,5 +1,8 @@
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..');
-const { S, POLLS, hand, bolt } = require('./ch1.js'), { esc } = require(R + '/assets/math.js');
+const { esc } = require(R + '/assets/math.js');
+for (const ch of ['ch1', 'ch2']) {
+if (!fs.existsSync(path.join(__dirname, ch + '.js'))) continue;
+const { S, POLLS, hand, bolt, title, about, scripts } = require('./' + ch + '.js');
 const TAG = { note: '', vote: `<span class="tag">${hand}Vote</span>`, live: `<span class="tag">${bolt}Live lab</span>` };
 const sec = S.map(s => s.kind === 'cover'
   ? `<section class="slide cover" id="${s.id}" data-kind="cover" aria-labelledby="h-${s.id}">\n${s.body}\n<template class="notes"><p>${esc(s.notes)}</p></template>\n</section>`
@@ -9,12 +12,12 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter 1: Chemistry, the Science of Change</title>
-<meta name="description" content="Interactive lecture slides for General Chemistry I, Chapter 1: measurement, uncertainty, units, and the classification and properties of matter.">
+<title>${title}</title>
+<meta name="description" content="${about}">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/deck.css">
 </head>
-<body data-deck="ch1" data-title="Chapter 1: Chemistry, the Science of Change" data-kind="cover">
+<body data-deck="${ch}" data-title="${title}" data-kind="cover">
 <a class="skip" href="#main">Skip to the slide</a>
 <header class="bar" role="banner"><nav aria-label="Slides" style="display:contents">
 <button type="button" id="prev" class="only-present">Previous</button>
@@ -49,14 +52,10 @@ ${sec}
 
 <script type="application/json" id="polls">${JSON.stringify(POLLS).replace(/</g, '\\u003c')}</script>
 <script src="../config.js"></script>
-<script src="../assets/math.js"></script>
-<script src="../assets/qrcode.js"></script>
-<script src="../assets/md.js"></script>
-<script src="../assets/live.js"></script>
-<script src="../assets/labs.js"></script>
-<script src="../assets/deck.js"></script>
+${scripts.map(s => `<script src="../assets/${s}.js"></script>`).join('\n')}
 </body>
 </html>
 `;
-fs.mkdirSync(R + '/ch1', { recursive: true }); fs.writeFileSync(R + '/ch1/index.html', html);
-console.log(S.length, 'slides', (html.length / 1024).toFixed(0) + ' KB', 'kinds', JSON.stringify(S.reduce((a, s) => (a[s.kind] = (a[s.kind] || 0) + 1, a), {})));
+fs.mkdirSync(R + '/' + ch, { recursive: true }); fs.writeFileSync(R + '/' + ch + '/index.html', html);
+console.log(ch, S.length, 'slides', (html.length / 1024).toFixed(0) + ' KB', 'kinds', JSON.stringify(S.reduce((a, s) => (a[s.kind] = (a[s.kind] || 0) + 1, a), {})));
+}

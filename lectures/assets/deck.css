@@ -86,7 +86,7 @@ th,td{text-align:left;padding:1.25rem 2rem;border-bottom:.2rem solid var(--hair)
 thead th{background:var(--blue);color:#fff;font-weight:700}
 tbody th{font-weight:700;color:var(--blue)}
 tr.hi td,tr.hi th{background:#FFF3BF}
-.scroll{overflow-x:auto;position:relative}
+.scroll{overflow-x:auto;position:relative}.present .slide>.scroll{flex:none}
 .m{position:relative}
 
 /* larger type on slides with room to spare, for the back row */
@@ -104,6 +104,7 @@ tr.hi td,tr.hi th{background:#FFF3BF}
 .present .eq.wait .u.x::after{scale:0 1}
 .ans{font-weight:700;color:var(--navy);background:var(--gold);padding:.8rem 2rem;border-radius:1.2rem;white-space:nowrap}
 .ans .op{font-weight:400}
+.box.blue .eq{color:#fff}.eq.sm+.eq.sm,.out .eq+.eq{margin-top:.9rem}
 .eq.sm{font-size:3.4rem}.eq.xs{font-size:2.7rem;margin-top:.8rem}.eq.xs .eqv{gap:.6rem 1rem}
 
 /* ---- buttons and inputs ---- */
@@ -182,7 +183,7 @@ dialog h2{font-size:4.2rem;margin-bottom:2rem}
 .lab h3{font-size:3rem}
 .lab label,.lab legend{font-weight:700;color:var(--blue)}
 .lab button{font-size:2.6rem;min-height:5.2rem;padding:.5rem 1.5rem}
-.out{background:#FFF3BF;border-radius:1.2rem;padding:1.4rem 2rem;min-height:6.6rem}
+.out{flex:none;background:#FFF3BF;border-radius:1.2rem;padding:1.4rem 2rem;min-height:6.6rem}
 .out:empty{visibility:hidden}
 .val{font:900 4.6rem/1.15 var(--head);color:var(--blue)}
 .digits{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:.8rem;font:900 12rem/1 var(--head);color:var(--ink)}
@@ -205,8 +206,39 @@ dialog h2{font-size:4.2rem;margin-bottom:2rem}
 .score{display:flex;gap:2rem;align-items:center;font-size:2.8rem;font-weight:700}
 .score output{font:900 5rem/1 var(--head);min-width:12rem;text-align:right}
 
-@media (max-width:1000px){.read .story{grid-template-columns:minmax(0,1fr);gap:1rem}.read .lab.side,.read .vgrid,.read .two,.read .three,.read .l6040,.read .l4060{grid-template-columns:minmax(0,1fr)}.read .four{grid-template-columns:repeat(2,minmax(0,1fr))}.read .bins{grid-auto-flow:row}}
-@media (max-width:640px){.read figure.wide{overflow-x:auto}.read figure.wide svg{width:60rem;min-width:620px}html.read{font-size:34%}.read main{padding:1rem 1rem 24rem}.read .slide{padding:3rem 2.4rem}.read h2{font-size:4.8rem}.read .cover h1{font-size:6.6rem}.read .four{grid-template-columns:minmax(0,1fr)}.read th,.read td{padding:1rem}.read .digits{font-size:8rem}.read .card1{padding:2rem;font-size:3.8rem}
+/* numbered procedures inside a lab: an outlined number turns solid green when its step is done */
+.lab .proc{list-style:none;display:flex;flex-direction:column;gap:1.5rem}
+.proc>li{display:grid;grid-template-columns:4.8rem minmax(0,1fr);gap:1.5rem;align-items:start}
+.pn{width:4.8rem;height:4.8rem;border-radius:50%;border:.35rem solid var(--blue);background:#fff;color:var(--blue);font:900 2.5rem/4.1rem var(--head);text-align:center}
+.done>.pn{background:#1B6E3C;border-color:#1B6E3C;color:#fff}
+.pb{display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.lab.side.roomy{grid-template-columns:minmax(0,1fr) 66rem}
+/* nuclear symbols: mass number over atomic number, in front of the element */
+.nuc{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;line-height:1.1}
+.az{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.68em;line-height:1.04;margin-right:.1em}
+/* stepper: minus, number, plus */
+.stp{display:grid;grid-template-columns:minmax(0,1fr) 5.6rem 6.4rem 5.6rem;gap:.9rem;align-items:center}
+.lab .stp button{padding:0;font-size:3.6rem}.stp output{font:900 3.8rem/1 var(--head);text-align:center;color:var(--blue)}
+/* periodic table */
+.ptw{overflow-x:auto;position:relative;min-height:0}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,5.7rem) 3.3rem repeat(2,5.7rem);gap:.4rem;min-width:150rem}
+.lab .pt button{min-height:0;padding:.3rem .5rem;border-width:.25rem;border-radius:.7rem;border-color:var(--navy);display:flex;align-items:flex-start;gap:.5rem;font-size:3.1rem;line-height:1.5;color:var(--navy);background:#fff;overflow:hidden}
+.pt button small{font-size:1.7rem;font-weight:600;line-height:1.2}
+.lab .pt .n{background:var(--gold)}.lab .pt .d{background:repeating-linear-gradient(-45deg,#BBD9F3 0 1rem,#EAF3FB 1rem 2rem)}.lab .pt .u{border-style:dashed}
+.lab .pt button.dim{background:#F4F6F9;color:#5A6880;border-color:#C2CBD8}
+.lab .pt button.hit{outline:.5rem solid var(--navy);outline-offset:-.2rem}
+.lab .pt button:focus-visible{outline:.6rem solid #000;outline-offset:.1rem;z-index:2}
+.ptx{position:relative;min-height:0;min-width:0}
+.ptx .info{position:absolute;z-index:1;left:11.111%;width:55.556%;top:0;height:17.5rem;padding:0 1rem;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:1.4rem;min-width:0}
+.ptx .card{background:var(--mist);border-radius:1.2rem;padding:1rem 1.6rem;display:flex;align-items:center;gap:1.8rem;font-size:2.3rem;line-height:1.32}
+.ptx .out{font-size:2.5rem;line-height:1.35;padding:1.2rem 1.6rem}
+.key{grid-column:3/19;grid-row:8;display:flex;gap:2.8rem;font-size:2.3rem;align-items:center}
+.key i{display:inline-block;width:3rem;height:2.3rem;border:.25rem solid var(--navy);border-radius:.5rem;vertical-align:-.4rem;margin-right:.8rem;background:#fff}
+.key .n{background:var(--gold)}.key .d{background:repeating-linear-gradient(-45deg,#BBD9F3 0 .6rem,#EAF3FB .6rem 1.2rem)}.key .u{border-style:dashed}
+.tally{font-size:2.5rem}.tally th,.tally td{padding:.45rem 1.2rem}
+
+@media (max-width:1000px){.read .lab.side.roomy{grid-template-columns:minmax(0,1fr)}.read .ptx .info{position:static;width:auto;height:auto;padding:0;margin-bottom:1.4rem}.read .story{grid-template-columns:minmax(0,1fr);gap:1rem}.read .lab.side,.read .vgrid,.read .two,.read .three,.read .l6040,.read .l4060{grid-template-columns:minmax(0,1fr)}.read .four{grid-template-columns:repeat(2,minmax(0,1fr))}.read .bins{grid-auto-flow:row}}
+@media (max-width:640px){.read .ptx .info{grid-template-columns:minmax(0,1fr)}.read figure.wide{overflow-x:auto}.read figure.wide svg{width:60rem;min-width:620px}html.read{font-size:34%}.read main{padding:1rem 1rem 24rem}.read .slide{padding:3rem 2.4rem}.read h2{font-size:4.8rem}.read .cover h1{font-size:6.6rem}.read .four{grid-template-columns:minmax(0,1fr)}.read th,.read td{padding:1rem}.read .digits{font-size:8rem}.read .card1{padding:2rem;font-size:3.8rem}
   .read .choices li,.read .choices li.res{grid-template-columns:6.4rem minmax(0,1fr)}.read .choices .ct,.read .choices .bars{grid-column:2;text-align:left}.read .board{grid-template-columns:repeat(2,minmax(0,1fr))}.read .cover .ttl{padding-right:1rem}.read .ans,.read .tk{white-space:normal}.read .tag{justify-self:start}.read .box{padding:2.4rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
