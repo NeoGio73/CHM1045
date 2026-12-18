@@ -110,8 +110,8 @@
   Labs.foil = root => {
     const W = 1120, H = 640, AT = []; [[500, 64], [500, 192], [500, 320], [500, 448], [500, 576], [620, 0], [620, 128], [620, 256], [620, 384], [620, 512], [620, 640]].forEach(a => AT.push(a)); const RA = 62;
     let model = 'plum', P = [], T = null, t = 0; const done = {};
-    side(root, '<canvas ' + R + '></canvas>', proc(['<p>Plum pudding: charge spread out.</p><button type="button" class="go" data-f="plum">Fire 200 α particles</button>',
-      '<p>Nuclear atom: charge in a tiny center.</p><button type="button" class="go" data-f="nuc">Fire 200 α particles</button>',
+    side(root, '<canvas ' + R + '></canvas>', proc(['<p>Plum pudding: charge spread out.</p><button type="button" class="go" data-f="plum" aria-label="Fire 200 α particles at plum pudding">Fire 200 α particles</button>',
+      '<p>Nuclear atom: charge in a tiny center.</p><button type="button" class="go" data-f="nuc" aria-label="Fire 200 α particles at nuclear atoms">Fire 200 α particles</button>',
       '<p>A few real α particles came back. Which fits?</p><div class="row"><button type="button" data-a="plum">Plum pudding</button><button type="button" data-a="nuc">Nuclear atom</button></div>']) + '<div class="scroll" tabindex="0" role="region" aria-label="Count of alpha particles"><table class="tally"><caption class="sr">Where 200 alpha particles went</caption><thead><tr><th scope="col">α particles</th><th scope="col">Plum pudding</th><th scope="col">Nuclear</th></tr></thead><tbody>' + ['Straight on', 'Bent', 'Bounced back'].map((n, i) => '<tr><th scope="row">' + n + '</th><td data-t="plum' + i + '">–</td><td data-t="nuc' + i + '">–</td></tr>').join('') + '</tbody></table></div>', 1);
     const x = canvas(root, W, H), cv = $('canvas', root), o = $('.out', root), tick = ticks(root);
     const kk = 1.5; // half the closest head-on approach, in picture units (nuclei drawn far too large)
