@@ -12,6 +12,7 @@ Listed in roughly the order the course covers them.
 | --- | --- | --- |
 | Measurement, units, and matter (Ch. 1) | [Chemistry: The Science of Change](https://neogio73.github.io/CHM1045/lectures/ch1/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch1/?view=read) | Interactive lecture slides |
 | Atoms, isotopes, the periodic table, and the mole (Ch. 2) | [Atoms and the Periodic Table](https://neogio73.github.io/CHM1045/lectures/ch2/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch2/?view=read) | Interactive lecture slides |
+| Light, the Bohr atom, quantum numbers, and orbitals (Ch. 3) | [Quantum Theory and the Electronic Structure of Atoms](https://neogio73.github.io/CHM1045/lectures/ch3/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch3/?view=read) | Interactive lecture slides |
 | Naming compounds and writing formulas | [Names & Formulas Lab](https://neogio73.github.io/CHM1045/names-formulas-lab.html) | Guided activity |
 | Naming compounds and writing formulas | [Hoth Run](https://neogio73.github.io/CHM1045/hoth-run.html) | Game |
 | Moles, molar mass, and Avogadro's number | [Moles and Molar Mass Study Guide](https://neogio73.github.io/CHM1045/mole-and-molar-mass-study-guide.html) | Study guide |

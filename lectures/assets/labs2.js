@@ -2,12 +2,7 @@
    every picture has a text description that changes with it, and all motion stops by itself within five seconds. */
 (() => {
   const { M, N, $, $$, calm, C, shuffle, press, out, canvas, loop, proc, ticks } = window.LabKit, Labs = window.Labs, EL = window.EL;
-  const R = 'role="img"', mn = s => String(s).replace(/-/g, '−'), EQ = M.EQ;
-  const pw = (s, z) => String(s).replace(/\^([−-]?\d+)([^^]*)/g, (_, d, r) => '<tspan dy="' + -.36 * z + '" font-size="' + .68 * z + '">' + d + '</tspan>' + (r ? '<tspan dy="' + .36 * z + '">' + r + '</tspan>' : ''));
-  const tx = (x, y, s, z = 26, o = '') => '<text x="' + x + '" y="' + y + '" font-size="' + z + '" font-weight="600" fill="' + C.ink + '" ' + o + '>' + pw(s, z) + '</text>';
-  const side = (root, svg, ctl, roomy) => { root.className = 'lab side' + (roomy ? ' roomy' : ''); root.innerHTML = '<div class="pic">' + svg + '</div><div class="ctl">' + ctl + out + '</div>'; };
-  const SVG = (w, h) => '<svg viewBox="0 0 ' + w + ' ' + h + '" ' + R + '></svg>';
-  const range = (id, label, lo, hi, st, v) => '<label for="' + id + '">' + label + ': <span id="' + id + 'v"></span></label><input id="' + id + '" type="range" min="' + lo + '" max="' + hi + '" step="' + st + '" value="' + v + '">';
+  const { R, mn, pw, tx, side, SVG, range } = window.LabKit, EQ = M.EQ;
   const Sym = (A, Z, X) => M.nuc(A, Z, X);
 
   /* ================= cover: an electron cloud fills in around a nucleus ================= */
@@ -259,7 +254,7 @@
     { q: 'A gold ring has a mass of 5.00 g. How many gold atoms are in it?', s: [['5.00', 5, 'g Au']], w: 'atoms Au', sf: 3, f: [NA('Au'), MM('Au')] },
     { q: 'A spool of wire holds 3.01 × 10^24 copper atoms. What is its mass in grams?', s: [['3.01 × 10^24', 3.01e24, 'atoms Cu']], w: 'g Cu', sf: 3, f: [NA('Cu'), MM('Cu')] },
     { q: 'An iron tablet contains 18.0 mg of iron. How many iron atoms is that?', s: [['18.0', 18, 'mg Fe']], w: 'atoms Fe', sf: 3, f: [NA('Fe'), F('1', 1, 'g Fe', '1000', 1000, 'mg Fe'), MM('Fe')] }]; };
-  Labs.decks.who = [{ n: '', bins: [['Thomson', 'cathode rays, 1897'], ['Millikan', 'oil drops'], ['Rutherford', 'gold foil'], ['Chadwick', 'the neutron, 1932']], c: [
+  Labs.decks.who = [{ n: '', proper: 1, bins: [['Thomson', 'cathode rays, 1897'], ['Millikan', 'oil drops'], ['Rutherford', 'gold foil'], ['Chadwick', 'the neutron, 1932']], c: [
     ['The particles in every cathode ray are the same, whatever the metal.', 0, 'Changing the cathode changed nothing, so these particles are in all atoms.'], ['Every charge is a whole-number multiple of −1.6022 × 10^−19 C.', 1, 'Whole multiples mean that charge comes in single units, one per electron.'], ['Most of the atom is empty space.', 2, 'Most α particles went straight through the foil.'], ['Helium weighs four times as much as hydrogen, not twice, because of a neutral particle.', 3, 'Two protons and two neutrons give helium a mass of about 4.'], ['The electron carries −1.76 × 10^8 C on every gram.', 0, 'He measured the ratio of charge to mass, but neither one alone.'], ['A tiny, dense center holds nearly all of the atom’s mass.', 2, 'Only a heavy, positive center could throw α particles backward.'], ['With the charge known, the mass of one electron is 9.10 × 10^−28 g.', 1, 'His charge, divided by Thomson’s ratio, gives the mass.'], ['A particle with no charge and slightly more mass than a proton.', 3, 'That is the neutron. With no charge, it was the hardest of the three to detect.']] }];
   Labs.decks.kind = [{ n: '', bins: [['Metal', 'conducts heat and electricity well'], ['Metalloid', 'in between'], ['Nonmetal', 'conducts poorly']], c: [
     ['Tungsten, W', 0, 'Group 6. The wire in an old-style light bulb: it conducts, and its melting point is very high.'], ['Silicon, Si', 1, 'On the stair-step line. Its in-between conduction is what makes computer chips possible.'], ['Phosphorus, P', 2, 'Period 3, to the right of silicon.'], ['Calcium, Ca', 0, 'An alkaline earth metal. In bone it is part of a compound, but the element is a shiny metal.'], ['Argon, Ar', 2, 'A noble gas.'], ['Arsenic, As', 1, 'It sits on the line, below phosphorus.'], ['Tin, Sn', 0, 'Same group as carbon, but three rows lower.'], ['Bromine, Br', 2, 'A halogen, and one of only two elements that are liquid at 25 °C.'], ['Mercury, Hg', 0, 'The other liquid, and a metal all the same.'], ['Boron, B', 1, 'The top of the stair-step line.']] }];

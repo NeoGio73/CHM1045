@@ -12,42 +12,47 @@
     s: ['second', 'seconds'], min: ['minute', 'minutes'], h: ['hour', 'hours'],
     K: ['kelvin', 'kelvins'], '°C': ['degree Celsius', 'degrees Celsius'], '°F': ['degree Fahrenheit', 'degrees Fahrenheit'],
     drops: ['drop', 'drops'], drop: ['drop', 'drops'], pennies: ['penny', 'pennies'], mol: ['mole', 'moles'], J: ['joule', 'joules'], atoms: ['atom', 'atoms'], atom: ['atom', 'atoms'], amu: ['atomic mass unit', 'atomic mass units'],
-    C: ['coulomb', 'coulombs'], V: ['volt', 'volts'], mT: ['millitesla', 'millitesla'], fm: ['femtometer', 'femtometers']
+    C: ['coulomb', 'coulombs'], V: ['volt', 'volts'], mT: ['millitesla', 'millitesla'], fm: ['femtometer', 'femtometers'],
+    kJ: ['kilojoule', 'kilojoules'], eV: ['electron volt', 'electron volts'], fs: ['femtosecond', 'femtoseconds'], Hz: ['hertz', 'hertz'], photon: ['photon', 'photons'], photons: ['photon', 'photons'],
+    'J·s': ['joule second', 'joule seconds'], 'kg·m^2/s^2': ['kilogram meter squared per second squared', 'kilogram meters squared per second squared'], 'kg·m^2/s': ['kilogram meter squared per second', 'kilogram meters squared per second'], 'kg·m/s': ['kilogram meter per second', 'kilogram meters per second'], 's^−1': ['per second', 'per second'], 'm^−1': ['per meter', 'per meter']
   };
   const names = {}; // element names by symbol, filled in by elements.js
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   function unit(u, many) {
     if (!u) return '';
+    if (U[u]) return U[u][many ? 1 : 0];
     const el = /^(g|mg|kg|mol|atoms?) ([A-Z][a-z]?)$/.exec(u); if (el && names[el[2]]) return unit(el[1], many) + ' of ' + names[el[2]];
     if (u.includes('/')) { const [a, b] = u.split('/'); return unit(a, true) + ' per ' + unit(b, false); }
     const [b, p] = u.split('^'), w = U[b]; if (!w) return b;
     const n = many ? w[1] : w[0];
     return p === '2' ? 'square ' + n : p === '3' ? 'cubic ' + n : n;
   }
-  const vis = s => esc(s).replace(/ × (?=10\^)/g, '&nbsp;×&nbsp;').replace(/\^([−-]?\d+)/g, '<sup>$1</sup>').replace(/(\d) (?=[A-Za-zµ°])/g, '$1&nbsp;').replace(/(\bg|mol|atoms?) (?=[A-Z][a-z]?(?![A-Za-z]))/g, '$1&nbsp;');
-  const keys = Object.keys(U).sort((a, b) => b.length - a.length).map(k => k + '(?:\\^\\d)?').join('|');
-  const Q = new RegExp('([\\d.,]*\\d)((?: × 10\\^[−-]?\\d+)?) ?((?:' + keys + ')(?:/(?:' + keys + '))?)(?![A-Za-z])', 'g');
+  const vis = s => esc(s).replace(/ × (?=10\^)/g, '&nbsp;×&nbsp;').replace(/\^([−-]?\d+)/g, '<sup>$1</sup>').replace(/_([A-Za-z0-9ℓ∞]+)/g, '<sub>$1</sub>').replace(/<\/sup> (?=[A-Za-zµ°])/g, '</sup>&nbsp;').replace(/(\d) (?=[A-Za-zµ°])/g, '$1&nbsp;').replace(/(\bg|mol|atoms?) (?=[A-Z][a-z]?(?![A-Za-z]))/g, '$1&nbsp;');
+  const keys = Object.keys(U).sort((a, b) => b.length - a.length).map(k => k.replace(/[\^]/g, '\\^') + '(?:\\^\\d)?').join('|');
+  const Q = new RegExp('([\\d.,]*\\d)((?: × 10\\^[−-]?\\d+)?)( ?)((?:' + keys + ')(?:/(?:' + keys + '))?)(?![A-Za-z])', 'g');
   function say(s) {
     return String(s)
       .replace(/([\d.,]*\d)((?: × 10\^[−-]?\d+)?) (g|mg|kg|mol|atoms?) ([A-Z][a-z]?)(?![A-Za-z])/g, (w, n, e, u, x) => names[x] ? n + e + ' ' + unit(u, n !== '1' || !!e) + ' of ' + names[x] : w)
-      .replace(Q, (_, n, e, u) => n + e + ' ' + unit(u, n !== '1' || !!e))
+      .replace(Q, (w, n, e, sp, u) => !sp && u === 's' ? w : n + e + ' ' + unit(u, n !== '1' || !!e)) // 2s without a space is an orbital, not two seconds
       .replace(new RegExp('(^|[\\s(])((?:' + keys + ')/(?:' + keys + ')|(?:cm|m|dm|mm|ft|in)\\^[23])(?![A-Za-z])', 'g'), (_, a, u) => a + unit(u, true))
+      .replace(/_([A-Za-z0-9ℓ∞]+)/g, ' sub $1').replace(/λ/g, ' lambda ').replace(/ν/g, ' nu ').replace(/ψ/g, ' psi ').replace(/Δ/g, ' delta ').replace(/ℓ/g, 'l').replace(/π/g, ' pi ').replace(/½/g, ' one half ').replace(/∞/g, 'infinity').replace(/ ∝ /g, ' is proportional to ').replace(/ ≥ /g, ' is at least ').replace(/ ≠ /g, ' is not equal to ').replace(/·/g, ' ')
       .replace(/10\^[−-](\d+)/g, '10 to the minus $1').replace(/10\^(\d+)/g, '10 to the $1')
       .replace(/\^2/g, ' squared').replace(/\^3/g, ' cubed')
       .replace(/(^|[\s(])[−-](?=\d)/g, '$1minus ')
       .replace(/ × /g, ' times ').replace(/ ÷ /g, ' divided by ').replace(/ = /g, ' equals ').replace(/^= /, 'equals ').replace(/ ≈ /g, ' is about ')
-      .replace(/ \+ /g, ' plus ').replace(/ [−] /g, ' minus ').replace(/ > /g, ' is greater than ').replace(/ < /g, ' is less than ');
+      .replace(/ \+ /g, ' plus ').replace(/ [−] /g, ' minus ').replace(/ > /g, ' is greater than ').replace(/ < /g, ' is less than ').replace(/(\S) {2,}(?=\S)/g, '$1 ').replace(/^ (?=(lambda|nu|psi|delta|one half))/, '');
   }
-  const N = s => /[\^×÷=−±<>]/.test(s) || s.search(Q) >= 0
+  const N = s => /[\^×÷=−±<>λνψΔℓπ∝∞_]/.test(s) || s.search(Q) >= 0
     ? '<span class="m"><span aria-hidden="true">' + vis(s) + '</span><span class="sr">' + esc(say(s)) + '</span></span>' : esc(s);
 
   // token: {t:'12', u:'in', x:1 (cancelled), c:1 (shown cubed, as in (2.54 cm)^3)}
   const tok = k => {
-    const u = k.u ? '<span class="u' + (k.x ? ' x' : '') + '">' + vis(k.u) + '</span>' : '';
+    // us: several units joined by dots, each of which can cancel on its own, as in [['J'], ['s', 1]]
+    const u = k.us ? k.us.map(([u, x]) => '<span class="u' + (x ? ' x' : '') + '">' + vis(u) + '</span>').join(' · ') : k.u ? '<span class="u' + (k.x ? ' x' : '') + '">' + vis(k.u) + '</span>' : '';
     const b = '<span class="t">' + vis(k.t || '') + '</span>' + (k.t && u ? ' ' : '') + u;
     return '<span class="tk">' + (k.c ? '(' + b + ')<sup>3</sup>' : b) + '</span>';
   };
-  const sayTok = k => k.c ? 'open parenthesis ' + say(k.t) + ' ' + unit(k.u, k.t !== '1') + ' close parenthesis cubed' : (say(k.t || '') + ' ' + unit(k.u, k.t !== '1')).trim();
+  const sayTok = k => k.us ? (say(k.t || '') + ' ' + k.us.map(([u], i, a) => unit(u, i === a.length - 1 && k.t !== '1')).join(' ')).trim() : k.c ? 'open parenthesis ' + say(k.t) + ' ' + unit(k.u, k.t !== '1') + ' close parenthesis cubed' : (say(k.t || '') + ' ' + unit(k.u, k.t !== '1')).trim();
   function EQ(parts, o = {}) {
     let v = '', a = []; const cut = [];
     for (const p of parts) {
@@ -55,9 +60,10 @@
       if (p.n) {
         v += '<span class="fr"><span class="nu">' + p.n.map(tok).join('') + '</span><span class="de">' + p.d.map(tok).join('') + '</span></span>';
         a.push('the fraction ' + p.n.map(sayTok).join(' times ') + ' over ' + p.d.map(sayTok).join(' times '));
+        [...p.n, ...p.d].forEach(k => (k.us || []).forEach(([u, x]) => x && !cut.includes(unit(u, true)) && cut.push(unit(u, true))));
         [...p.n, ...p.d].forEach(k => k.x && !cut.includes(unit(k.u, true)) && cut.push(unit(k.u, true)));
       } else if (p.ans) { v += '<span class="ans' + (o.step ? ' step' : '') + '"><span class="op">=</span> ' + vis(p.ans) + '</span>'; a.push('equals ' + say(p.ans)); }
-      else { v += tok(p); a.push(sayTok(p)); if (p.x && !cut.includes(unit(p.u, true))) cut.push(unit(p.u, true)); }
+      else { v += tok(p); a.push(sayTok(p)); (p.us || []).forEach(([u, x]) => x && !cut.includes(unit(u, true)) && cut.push(unit(u, true))); if (p.x && !cut.includes(unit(p.u, true))) cut.push(unit(p.u, true)); }
     }
     return '<div class="eq' + (o.cls ? ' ' + o.cls : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + '><span class="eqv" aria-hidden="true">' + v + '</span><span class="sr">' + esc(a.join(' ') + '.' + (cut.length ? ' Units that cancel: ' + cut.join(', ') + '.' : '')) + '</span></div>';
   }

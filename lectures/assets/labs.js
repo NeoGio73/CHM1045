@@ -272,7 +272,7 @@
     function show(f) {
       const D = R[r]; locked = false; $('.prog', root).textContent = 'Card ' + (i + 1) + ' of ' + list.length; card.innerHTML = N(list[i][0]); o.textContent = ''; nx.disabled = true; nx.textContent = i === list.length - 1 ? 'Start again' : 'Next card';
       bins.innerHTML = D.bins.map(([b, s], k) => '<button type="button" data-k="' + k + '"><span>' + b + '</span><small>' + s + '</small></button>').join('');
-      $$('button', bins).forEach(b => b.onclick = () => { if (locked) return; const k = +b.dataset.k, ok = k === list[i][1]; if (ok) { locked = true; press($$('button', bins), b); nx.disabled = false; o.innerHTML = '<b>Yes: ' + D.bins[k][0].toLowerCase() + '.</b> ' + N(list[i][2]); } else o.innerHTML = '<b>Not ' + D.bins[k][0].toLowerCase() + '.</b> Look again. What makes the others different?'; });
+      $$('button', bins).forEach(b => b.onclick = () => { if (locked) return; const k = +b.dataset.k, ok = k === list[i][1]; if (ok) { locked = true; press($$('button', bins), b); nx.disabled = false; o.innerHTML = '<b>Yes: ' + (D.proper ? D.bins[k][0] : D.bins[k][0].toLowerCase()) + '.</b> ' + N(list[i][2]); } else o.innerHTML = '<b>Not ' + (D.proper ? D.bins[k][0] : D.bins[k][0].toLowerCase()) + '.</b> Look again. What makes the others different?'; });
       if (f) card.focus({ preventScroll: true });
     }
     const start = k => { r = k; i = 0; list = shuffle(R[r].c); press($$('[data-r]', root), $('[data-r="' + k + '"]', root)); show(); };
@@ -293,5 +293,12 @@
     }
     $$('[data-m]', root).forEach(b => b.onclick = () => { S[b.dataset.m] -= 100; save(); }); $('[data-z]', root).onclick = () => { S = { used: {}, b: 0, g: 0 }; board(); }; board(); return {};
   };
-  window.LabKit = { M, N, $, $$, calm, C, shuffle, press, out, canvas, loop, proc, ticks };
+  /* drawing helpers for the later chapters: text with ^ and _ for raised and lowered characters, a picture beside its controls, and a labeled slider */
+  const R = 'role="img"', mn = s => String(s).replace(/-/g, '−');
+  const pw = (s, z) => { let o = '', at = 0; for (const p of String(s).split(/(\^[−-]?\d+|_[A-Za-zℓ0-9]+)/)) { if (!p) continue; const k = p[0] === '^' ? -.36 * z : p[0] === '_' ? .22 * z : 0, d = k - at; at = k; o += d || k ? '<tspan dy="' + d + '"' + (k ? ' font-size="' + .68 * z + '"' : '') + '>' + (k ? p.slice(1) : p) + '</tspan>' : p; } return o; };
+  const tx = (x, y, s, z = 26, o = '') => '<text x="' + x + '" y="' + y + '" font-size="' + z + '" font-weight="600" fill="' + C.ink + '" ' + o + '>' + pw(s, z) + '</text>';
+  const side = (root, svg, ctl, roomy) => { root.className = 'lab side' + (roomy ? ' roomy' : ''); root.innerHTML = '<div class="pic">' + svg + '</div><div class="ctl">' + ctl + out + '</div>'; };
+  const SVG = (w, h) => '<svg viewBox="0 0 ' + w + ' ' + h + '" ' + R + '></svg>';
+  const range = (id, label, lo, hi, st, v) => '<label for="' + id + '">' + label + ': <span id="' + id + 'v"></span></label><input id="' + id + '" type="range" min="' + lo + '" max="' + hi + '" step="' + st + '" value="' + v + '">';
+  window.LabKit = { R, mn, pw, tx, side, SVG, range, M, N, $, $$, calm, C, shuffle, press, out, canvas, loop, proc, ticks };
 })();
