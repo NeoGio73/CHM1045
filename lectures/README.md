@@ -16,6 +16,7 @@ Students vote at [neogio73.github.io/CHM1045/vote](https://neogio73.github.io/CH
 - **Move:** a clicker, the arrow keys, or Page Up and Page Down. Next reveals one step at a time.
 - **Colors:** white slides are for notes, gold slides are votes, blue slides are live labs.
 - **Votes:** the split stays hidden until you press Next or Show results. Press Vote again after students talk to a neighbor, and both votes are shown together. Without phones, press Count hands.
+- **Class code:** opening the slides makes a new code, so every class starts from zero votes. Refreshing the page keeps the code. If the slides stay open between two classes, choose **Voting setup**, then **New class code**.
 - **Notes** opens a second window with teaching notes and answers. **Print** gives one slide to a page, with room to write.
 
 ## Turning on phone votes (once)
