@@ -28,8 +28,26 @@ Listed in roughly the order the course covers them.
 | Thermochemistry (Ch. 10) | [Heat of Fusion](https://neogio73.github.io/CHM1045/heat-of-fusion/) | Game (3D, WebGL) |
 | Atomic spectra and the Bohr model | [The Atomic Spectrum of Hydrogen](https://neogio73.github.io/CHM1045/hydrogen-spectrum-lab/), with its [prelab review](https://neogio73.github.io/CHM1045/hydrogen-spectrum-lab/prelab/) | Virtual lab |
 | Chemical bonding, Lewis structures, and formal charge (Ch. 6) | [Escape from Lewis Manor](https://neogio73.github.io/CHM1045/lewis-manor/) | Game (Halloween) |
+| Molecular shape, polarity, intermolecular forces, and bonding theories (Ch. 7) | [Chapter 7: Molecular Geometry, Intermolecular Forces, and Bonding Theories](https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/) | Open textbook chapter (draft, under review) |
 | Molecular shape (VSEPR) | [VSEPR Geometry Explorer](https://neogio73.github.io/CHM1045/vsepr-geometry-explorer.html) | Reference table (3D) |
 | Molecular shape (VSEPR) | [VSEPR Test Chambers](https://neogio73.github.io/CHM1045/vsepr-chamber-06/?chamber=menu) | Game |
+
+## Open textbook chapter
+
+[Chapter 7](https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/) is a pilot chapter, written new for this course, that covers molecular geometry, polarity, intermolecular forces, valence bond theory, hybridization, multiple bonds, molecular orbital theory, and delocalized bonding. It is a draft under review.
+
+- **Each of its eight sections** has a short reading in two styles (textbook and plain language), examples by interest, a live figure with numbered steps, a worked example, practice with a new problem each time, and a check question. The chapter also has slides, a conversation to listen to, a mind map, and a quiz. It prints with an answer key.
+- **Nothing is graded or sent anywhere.** The page keeps only the reading choices, in the student's own browser.
+- **It is one file** with its fonts and figures inside, so a downloaded copy works without internet.
+- **To place one section in Canvas,** embed the address with the section's number, from 1 to 8. For Section 7.3:
+
+```html
+<iframe src="https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/?part=3" width="100%" height="900" style="border:0" title="Section 7.3: Intermolecular forces"></iframe>
+```
+
+To rebuild the page after an edit in its `source` folder, run `python3 open-text/ch07-shape-and-bonding/source/build.py` (needs `fonttools` and `brotli`). To record its narration, see `open-text/narrate.py`.
+
+The chapter's text and figures are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), and its code under the MIT License. No text or figures are copied from any textbook.
 
 ## Study guides
 
