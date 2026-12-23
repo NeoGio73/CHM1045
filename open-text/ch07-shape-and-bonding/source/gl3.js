@@ -31,12 +31,16 @@ var GL3 = (function () {
   Mesh.prototype.cone = function (a, b, r, col) { var L = len(sub(b, a)); this.turn(a, sub(b, a), function (t) { return [L * t, r * (1 - t)]; }, 6, col); return this.turn(a, sub(b, a), function (t) { return [0, r * t]; }, 1, col); };
   Mesh.prototype.drop = function (o, d, L, W, col) { return this.turn(o, d, function (t) { return [L * t, W * Math.sin(Math.PI * Math.pow(t, 1.45))]; }, 26, col); };
   Mesh.prototype.dashes = function (a, b, r, col) { var d = sub(b, a), n = Math.max(3, Math.round(len(d) / 0.3)); if (n % 2 === 0) n++; for (var s = 0; s < n; s += 2) this.stick(add(a, d, s / n), add(a, d, (s + 1) / n), r, col); return this; };
-  // chemist's dipole arrow: crossed tail at the positive end, head at the negative end
-  Mesh.prototype.dipole = function (a, b, r, col) {
-    var d = sub(b, a), L = len(d), u = unit(d), hd = Math.min(0.42, L * 0.38), neck = add(a, u, L - hd), c = add(a, u, 0.16), e = perp(u), g = cross(u, e);
-    this.stick(a, neck, r, col).cone(neck, b, r * 3, col);
-    return this.stick(add(c, e, -r * 3.6), add(c, e, r * 3.6), r * 0.9, col).stick(add(c, g, -r * 3.6), add(c, g, r * 3.6), r * 0.9, col);
-  };
+  // chemist's dipole arrow: crossed tail at the positive end, head at the negative end. Arrows are listed in s.arr and drawn
+  // fresh for every view, so that the crossbar always looks like a straight bar and never like a ring or a dot.
+  function arrows(s, view, d) {
+    var m = new Mesh(), eye = add(s.O || [0, 0, 0], view.r.slice(6, 9), d);
+    s.arr.forEach(function (w) {
+      var r = w.r, v = sub(w.b, w.a), L = len(v), u = unit(v), neck = add(w.a, u, L - Math.min(r * 6.5, L * 0.36)), p = add(w.a, u, r * 2.8), e = cross(u, sub(eye, p)), l = r * 3.3, k = r * 0.95; e = len(e) < 1e-3 ? perp(u) : unit(e);
+      m.stick(w.a, neck, r, w.col).cone(neck, w.b, r * 3, w.col).turn(add(p, e, -l), e, function (t) { return t < 0.05 ? [0, k * t / 0.05] : t > 0.95 ? [2 * l, k * (1 - t) / 0.05] : [2 * l * (t - 0.05) / 0.9, k]; }, 20, w.col);
+    });
+    return m;
+  }
   Mesh.prototype.arc = function (o, a, b, r, w, col) {
     a = unit(a); b = unit(b); var th = Math.acos(Math.max(-1, Math.min(1, dot(a, b)))), e = th > 3.1 ? perp(a) : unit(sub(b, mul(a, dot(a, b)))), n = 22, prev = null;
     for (var k = 0; k <= n; k++) { var t = th * k / n, q = add(add(o, a, r * Math.cos(t)), e, r * Math.sin(t)); if (prev) this.stick(prev, q, w, col); prev = q; }
@@ -86,11 +90,12 @@ var GL3 = (function () {
   function camera(s, view, w, h) { var asp = w / h, d = s.R * F / Math.min(1, asp) / view.zoom * 1.04 + s.R * 0.25; return { d: d, asp: asp }; }
   function free(s) { if (!gl || !s) return; [s.op].concat(s.tr.map(function (t) { return t.m; })).forEach(function (m) { if (m && m.b) { gl.deleteBuffer(m.b.v); gl.deleteBuffer(m.b.i); m.b = null; } }); }
   function draw(s, view, ctx, w, h, dpr) {
-    init(); if (!gl) return false;
+    init(); if (!gl) return false; if (s.live) s.live(view);   // let a scene follow the view before it is drawn
     var W = Math.round(w * dpr), H = Math.round(h * dpr), c = camera(s, view, w, h); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     var r = view.r; gl.uniformMatrix3fv(U.R, false, [r[0], r[3], r[6], r[1], r[4], r[7], r[2], r[5], r[8]]); gl.uniform3fv(U.O, s.O || [0, 0, 0]); gl.uniform4f(U.V, c.d, F, c.asp, c.d + s.R * 3);
     gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.uniform1f(U.a, 1); if (s.op.i.length) put(s.op);
+    if (s.arr && s.arr.length) { var am = arrows(s, view, c.d); put(am); gl.deleteBuffer(am.b.v); gl.deleteBuffer(am.b.i); }
     if (s.tr.length) { gl.enable(gl.BLEND); gl.enable(gl.CULL_FACE); gl.depthMask(false); [gl.FRONT, gl.BACK].forEach(function (f) { gl.cullFace(f); s.tr.forEach(function (t) { gl.uniform1f(U.a, t.a); put(t.m); }); }); gl.depthMask(true); }
     ctx.clearRect(0, 0, W, H); ctx.drawImage(cv, 0, 0); return true;
   }

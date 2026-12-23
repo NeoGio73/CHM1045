@@ -1,18 +1,19 @@
-"""Record a chapter's narration with Fish Audio.
+"""Record a chapter's narration with Fish Audio, one page at a time or all of them.
 
 Usage (on a computer with the Fish Audio API key in the FISH_API_KEY environment variable):
-    python open-text/narrate.py ch07-shape-and-bonding
+    python open-text/narrate.py ch07-shape-and-bonding                              every page
+    python open-text/narrate.py ch07-shape-and-bonding 7-3-intermolecular-forces    one page
     python open-text/ch07-shape-and-bonding/source/build.py
 
 What it does
-  * Reads the chapter's slides and Listen conversation from source/content.json.
+  * Reads each page's slides and Listen conversation from the chapter's source/content.json.
   * Professor lines and slide narration use the instructor's own trained voice ("Wise Professor",
     found by title among the account's own voices). Student lines use a licensed Fish Audio library
     voice ("Luminous Expressive Female", found by title). Set PROF_VOICE_ID or STUDENT_VOICE_ID to
     use a different voice.
-  * Writes one MP3 per clip into <chapter>/audio/ and records the text of each in audio/manifest.json,
-    so a later run only re-records clips whose text changed. The page plays a clip only when its
-    recording matches the current text; otherwise the device's built-in voice reads it.
+  * Writes one MP3 per clip into <chapter>/<page>/audio/ and records the text of each in
+    audio/manifest.json, so a later run only re-records clips whose text changed. The page plays a
+    clip only when its recording matches the current text; otherwise the device's voice reads it.
 
 Standard library only, so it runs on Windows, macOS or Linux with no installs.
 """
@@ -52,22 +53,30 @@ def find_voice(key, title, own):
     return exact[0]["_id"]
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit("Usage: python open-text/narrate.py <chapter folder>, for example ch07-shape-and-bonding")
+    if len(sys.argv) not in (2, 3):
+        sys.exit("Usage: python open-text/narrate.py <chapter folder> [page folder]")
     key = os.environ.get("FISH_API_KEY")
     if not key:
         sys.exit("Set the FISH_API_KEY environment variable to your Fish Audio API key first.")
     chap = ROOT / sys.argv[1]
-    content = json.loads((chap / "source" / "content.json").read_text(encoding="utf-8"))
-    audio = chap / "audio"; audio.mkdir(exist_ok=True)
-    man_path = audio / "manifest.json"
-    manifest = json.loads(man_path.read_text()) if man_path.exists() else {}
+    pages = json.loads((chap / "source" / "content.json").read_text(encoding="utf-8"))["pages"]
+    if len(sys.argv) == 3:
+        pages = [p for p in pages if p["slug"] == sys.argv[2]] or sys.exit(f"No page named {sys.argv[2]} in this chapter.")
     voices = {
         "prof": os.environ.get("PROF_VOICE_ID") or find_voice(key, "Wise Professor", own=True),
         "student": os.environ.get("STUDENT_VOICE_ID") or find_voice(key, "Luminous Expressive Female", own=False),
     }
-    todo = [c for c in clips(content) if manifest.get(c["id"], {}).get("hash") != text_hash(c["text"]) or not (audio / f"{c['id']}.mp3").exists()]
-    print(f"{len(todo)} clip(s) to record, {len(clips(content)) - len(todo)} already up to date.")
+    for page in pages:
+        record(key, voices, page, chap / page["slug"] / "audio")
+    print("Done. Now rebuild the chapter, then commit and push.")
+
+def record(key, voices, page, audio):
+    audio.mkdir(parents=True, exist_ok=True)
+    man_path = audio / "manifest.json"
+    manifest = json.loads(man_path.read_text(encoding="utf-8")) if man_path.exists() else {}
+    save = lambda: man_path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
+    todo = [c for c in clips(page) if manifest.get(c["id"], {}).get("hash") != text_hash(c["text"]) or not (audio / f"{c['id']}.mp3").exists()]
+    print(f"{page['slug']}: {len(todo)} clip(s) to record, {len(clips(page)) - len(todo)} already up to date.")
     for c in todo:
         body = {"text": c["text"], "reference_id": voices[c["role"]], "format": "mp3",
                 "mp3_bitrate": 64, "normalize": True, "latency": "normal", "language": "en"}
@@ -80,14 +89,13 @@ def main():
                 print(f"  {c['id']}: {e}; retrying"); time.sleep(3)
         (audio / f"{c['id']}.mp3").write_bytes(mp3)
         manifest[c["id"]] = {"hash": text_hash(c["text"]), "role": c["role"], "voice": voices[c["role"]], "text": c["text"]}
-        man_path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
+        save()
         print(f"  {c['id']} ({c['role']}): {len(mp3) / 1024:.0f} KB")
-    keep = {c["id"] for c in clips(content)}
-    for f in audio.glob("*.mp3"):          # clips that no longer exist in the chapter
+    keep = {c["id"] for c in clips(page)}
+    for f in audio.glob("*.mp3"):          # clips that no longer exist on the page
         if f.stem not in keep:
             f.unlink(); manifest.pop(f.stem, None)
-    man_path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
-    print("Done. Now rebuild the chapter, then commit and push.")
+    save()
 
 if __name__ == "__main__":
     main()

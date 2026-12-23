@@ -34,18 +34,26 @@ Listed in roughly the order the course covers them.
 
 ## Open textbook chapter
 
-[Chapter 7](https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/) is a pilot chapter, written new for this course, that covers molecular geometry, polarity, intermolecular forces, valence bond theory, hybridization, multiple bonds, molecular orbital theory, and delocalized bonding. It is a draft under review.
+[Chapter 7](https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/) is a pilot chapter, written new for this course. It is a draft under review. The chapter is split into four pages:
 
-- **Each of its eight sections** has a short reading in two styles (textbook and plain language), examples by interest, a live figure with numbered steps, a worked example, practice with a new problem each time, and a check question. The chapter also has slides, a conversation to listen to, a mind map, and a quiz. It prints with an answer key.
-- **Nothing is graded or sent anywhere.** The page keeps only the reading choices, in the student's own browser.
-- **It is one file** with its fonts and figures inside, so a downloaded copy works without internet.
-- **To place one section in Canvas,** embed the address with the section's number, from 1 to 8. For Section 7.3:
+| Page | Sections |
+| --- | --- |
+| [Shape and Polarity](https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/7-1-shape-and-polarity/) | 7.1 Molecular geometry, 7.2 Polarity |
+| [Intermolecular Forces](https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/7-3-intermolecular-forces/) | 7.3 Intermolecular forces |
+| [Valence Bond Theory and Hybrid Orbitals](https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/7-4-hybrid-orbitals/) | 7.4 Valence bond theory, 7.5 Hybridization, 7.6 Multiple bonds |
+| [Molecular Orbitals and Delocalized Bonding](https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/7-7-molecular-orbitals/) | 7.7 Molecular orbitals, 7.8 Delocalized bonding |
+
+- **Each section** has a short reading in two styles (textbook and plain language), examples by interest, a live figure with numbered steps, a worked example, practice with a new problem each time, and a check question.
+- **Each page** also has slides, a conversation to listen to, a mind map, and an eight-question quiz. It prints with an answer key.
+- **Nothing is graded or sent anywhere.** The pages keep only the reading choices, in the student's own browser.
+- **Each page is one file** with its fonts and figures inside, so a downloaded copy works without internet.
+- **To place a page in Canvas,** embed its address. To show only one section, add `?part=` and its number, from 1 to 8. For Section 7.3:
 
 ```html
-<iframe src="https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/?part=3" width="100%" height="900" style="border:0" title="Section 7.3: Intermolecular forces"></iframe>
+<iframe src="https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/7-3-intermolecular-forces/?part=3" width="100%" height="900" style="border:0" title="Section 7.3: Intermolecular forces"></iframe>
 ```
 
-To rebuild the page after an edit in its `source` folder, run `python3 open-text/ch07-shape-and-bonding/source/build.py` (needs `fonttools` and `brotli`). To record its narration, see `open-text/narrate.py`.
+To rebuild the pages after an edit in the `source` folder, run `python3 open-text/ch07-shape-and-bonding/source/build.py` (needs `fonttools` and `brotli`). To record the narration, see `open-text/narrate.py`.
 
 The chapter's text and figures are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), and its code under the MIT License. No text or figures are copied from any textbook.
 

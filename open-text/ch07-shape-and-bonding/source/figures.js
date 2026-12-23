@@ -125,21 +125,48 @@ var Figures = (function () {
   }
 
   // ==================================================== 7.2 polarity
+  var VDW = { H: 1.2, B: 1.92, C: 1.7, N: 1.55, O: 1.52, F: 1.47, Cl: 1.75 };
   var POL = {
-    CO2: { nm: "carbon dioxide", mu: 0, ar: [[0, 1], [0, 2]], ry: 0, rx: -10, why: "The two C=O dipoles are equal and opposite, so they cancel.", ord: 2 },
+    CO2: { part: 0.6, nm: "carbon dioxide", mu: 0, ar: [[0, 1], [0, 2]], why: "The two C=O dipoles are equal and opposite, so they cancel.", ord: 2 },
     H2O: { nm: "water", mu: 1.85, ar: [[1, 0], [2, 0]], why: "Both O–H dipoles point partly toward oxygen, so they add." },
-    BF3: { nm: "boron trifluoride", mu: 0, ar: [[1, 0], [1, 2], [1, 3]], why: "Three equal dipoles, 120° apart in one plane, cancel." },
-    NH3: { nm: "ammonia", mu: 1.48, ar: [[1, 0], [2, 0], [3, 0]], why: "All three N–H dipoles point toward nitrogen, which has a lone pair on the other side. They add." },
-    CCl4: { nm: "carbon tetrachloride", mu: 0, ar: [[0, 1], [0, 2], [0, 3], [0, 4]], why: "Four equal dipoles point to the corners of a tetrahedron and cancel." },
-    CHCl3: { nm: "chloroform", mu: 1.04, ar: [[0, 2], [0, 3], [0, 4]], why: "The H atom breaks the balance. The three C–Cl dipoles add up to a net dipole that points away from H." },
+    BF3: { pin: 1, nm: "boron trifluoride", mu: 0, ar: [[1, 0], [1, 2], [1, 3]], why: "Three equal dipoles, 120° apart in one plane, cancel." },
+    NH3: { az: 84, tip: 21, nm: "ammonia", mu: 1.48, ar: [[1, 0], [2, 0], [3, 0]], why: "All three N–H dipoles point toward nitrogen, which has a lone pair on the other side. They add." },
+    CCl4: { pin: 1, part: 0.52, az: 42, tip: 6, nm: "carbon tetrachloride", mu: 0, ar: [[0, 1], [0, 2], [0, 3], [0, 4]], why: "Four equal dipoles point to the corners of a tetrahedron and cancel." },
+    CHCl3: { part: 0.52, az: 84, tip: 28, nm: "chloroform", mu: 1.04, ar: [[0, 2], [0, 3], [0, 4]], why: "The H atom breaks the balance. The three C–Cl dipoles add up to a net dipole that points away from H." },
     cisDCE: { nm: "cis-1,2-dichloroethylene", mu: 1.90, ar: [[0, 2], [1, 3]], why: "Both C–Cl dipoles point to the same side of the molecule, so they add.", dbl: [0, 1] },
     transDCE: { nm: "trans-1,2-dichloroethylene", mu: 0, ar: [[0, 2], [1, 3]], why: "The two C–Cl dipoles point in opposite directions, so they cancel.", dbl: [0, 1] }
   };
   function frame(atoms, x, y) {   // turn a molecule so that direction x lies along the screen's x axis and y points up
     var ex = G.unit(x), ez = G.unit(G.cross(ex, y)), ey = G.cross(ez, ex); return [ex[0], ex[1], ex[2], ey[0], ey[1], ey[2], ez[0], ez[1], ez[2]];
   }
+  // Keep every bond-dipole arrow beside its own bond, on a side where, as seen in view V, it touches no atom, no other bond,
+  // and no other arrow. A pose is one [turn around the bond in degrees, distance from the bond] per arrow.
+  function arrowRoom(A, B, ar, rad, pin, part) {   // pin: put every arrow on the same turn-wise side of its bond, like a pinwheel; otherwise above it where possible
+    var at = function (i) { return A[i].slice(1); }, mix = function (a, b, t) { return G.add(G.mul(a, 1 - t), b, t); }, OK = 0.14, HS = [0.4, 0.5, 0.6, 0.75, 0.9];
+    var geo = ar.map(function (a) { var p = at(a[0]), d = G.sub(at(a[1]), p), L = G.len(d), u = G.unit(d), e = G.perp(u), l = Math.min(1.1, L * (part || 0.8)); return { u: u, e: e, g: G.cross(u, e), l: l, o: G.add(p, u, (L + rad[A[a[0]][0]] - rad[A[a[1]][0]]) / 2 - l / 2), d: d }; });
+    function ends(i, q) { var z = geo[i], x = G.add(G.add(z.o, z.e, q[1] * Math.cos(q[0] * Rd)), z.g, q[1] * Math.sin(q[0] * Rd)); return [x, G.add(x, z.u, z.l)]; }
+    function gap(a, b, c, d) { var m = 1e9; for (var i = 0; i <= 8; i++) for (var j = 0; j <= 8; j++) m = Math.min(m, G.len(G.sub(mix(a, b, i / 8), mix(c, d, j / 8)))); return m; }
+    function look(V) {   // everything measured in view V
+      var flat = function (p) { return [G.dot(V.slice(0, 3), p), G.dot(V.slice(3, 6), p), 0]; }, atoms = A.map(function (q) { return [q.slice(1), flat(q.slice(1)), rad[q[0]] + 0.13]; }), bonds = B.map(function (b) { return [atoms[b[0]][1], atoms[b[1]][1]]; });
+      function one(i, q) { var w = ends(i, q), c = w.map(flat), m = 1e9; atoms.forEach(function (z) { m = Math.min(m, gap(c[0], c[1], z[1], z[1]) - z[2], gap(w[0], w[1], z[0], z[0]) - z[2]); }); bonds.forEach(function (b) { m = Math.min(m, gap(c[0], c[1], b[0], b[1]) - 0.24); }); return { q: q, c: c, m: m }; }
+      return { one: one, flat: flat, two: function (a, b) { return gap(a.c[0], a.c[1], b.c[0], b.c[1]) - 0.32; } };
+    }
+    function clear(V, pose) { var k = look(V), w = pose.map(function (q, i) { return k.one(i, q); }), m = 1e9; w.forEach(function (a, i) { m = Math.min(m, a.m); for (var j = 0; j < i; j++) m = Math.min(m, k.two(w[j], a)); }); return m; }
+    function best(V, from) {   // a gap counts only up to OK (clear enough); past that, the neater side wins
+      var k = look(V), pair = {}, top = -1e9, out = null, n = geo.length, opts = geo.map(function (z, i) {
+        var o = [], fb = k.flat(z.d), fl = Math.max(0.2, G.len(fb)); for (var t = 0; t < 360; t += 10) HS.forEach(function (h) { var a = k.one(i, [t, h]), fw = G.sub(a.c[0], k.flat(z.o)); a.n = (pin ? (fb[0] * fw[1] - fb[1] * fw[0]) / fl : fw[1]) - 1.5 * h + (from ? 0.4 * Math.cos((t - from[i][0]) * Rd) : 0); o.push(a); }); return o; });
+      function two(i, x, j, y) { var id = i + "," + x + "," + j + "," + y; return pair[id] === undefined ? (pair[id] = k.two(opts[i][x], opts[j][y])) : pair[id]; }
+      function worth(pick, i, x) { var o = opts[i][x], m = Math.min(OK, o.m); for (var j = 0; j < n; j++) if (j !== i) m = Math.min(m, i < j ? two(i, x, j, pick[j]) : two(j, pick[j], i, x)); return m * 10 + 0.5 * o.n; }
+      for (var st = 0; st < 6; st++) {
+        var pick = opts.map(function (o) { var b = 0, f = function (z) { return Math.min(OK, z.m) * 10 + 0.5 * z.n; }; o.forEach(function (q, j) { if (f(q) > f(o[b])) b = j; }); return (b + st * 30) % o.length; });
+        for (var r = 0; r < 4; r++) for (var i = 0; i < n; i++) { var t = -1e9, w = pick[i]; for (var j = 0; j < opts[i].length; j++) { if (opts[i][j].m < -0.12) continue; var v = worth(pick, i, j); if (v > t + 1e-9) { t = v; w = j; } } pick[i] = w; }
+        var lo = 1e9, sum = 0; pick.forEach(function (x, i) { var c = worth(pick, i, x); lo = Math.min(lo, c); sum += c; }); if (lo + sum > top + 1e-9) { top = lo + sum; out = pick.slice(); } }
+      return out.map(function (x, i) { return opts[i][x].q; });
+    }
+    return { ends: ends, clear: clear, best: best };
+  }
   function polar() {
-    var S = shell("7.2", "Do the bond dipoles cancel?", "Each orange arrow is one bond dipole. The blue arrow is their total."), st = new Stage("3D model"), k = "CO2", bd = true, net = true, map = false, seen = {};
+    var S = shell("7.2", "Do the bond dipoles cancel?", "Each orange arrow is one bond dipole. The blue arrow is their total."), st = new Stage("3D model"), k = "CO2", bd = true, net = true, map = false, seen = {}, kept = null;
     var todo = steps(["Look at <b>CO₂</b>. Which way does each arrow point?", "Choose <b>H₂O</b>. Why is there a blue arrow now?", "Compare <b>CCl₄</b> with <b>CHCl₃</b>.", "Compare the <b>cis</b> and <b>trans</b> forms of C₂H₂Cl₂."]);
     var c = choices("Molecule", [["CO2", "CO₂"], ["H2O", "H₂O"], ["BF3", "BF₃"], ["NH3", "NH₃"], ["CCl4", "CCl₄"], ["CHCl3", "CHCl₃"], ["cisDCE", "<i>cis</i>-C₂H₂Cl₂"], ["transDCE", "<i>trans</i>-C₂H₂Cl₂"]], function (v) { k = v; show(true); });
     var tr = el("div", "togs"); tr.setAttribute("role", "group"); tr.setAttribute("aria-label", "What to show"); tr.appendChild(toggle("Bond dipoles", function (v) { bd = v; show(); }, true)); tr.appendChild(toggle("Total", function (v) { net = v; show(); }, true)); tr.appendChild(toggle("Charge map", function (v) { map = v; show(); }, false));
@@ -149,17 +176,36 @@ var Figures = (function () {
       var at = function (i) { return A[i].slice(1); }, d = function (i, j) { return G.sub(at(j), at(i)); };
       if (k === "CO2") return frame(A, d(2, 1), [0, 1, 0.02]); if (k === "H2O") return frame(A, d(1, 2), G.sub(at(0), G.mul(G.add(at(1), at(2)), 0.5)));
       if (k === "BF3") return frame(A, d(2, 3), d(2, 0)); if (k === "NH3") { var up = G.sub(at(0), G.mul(G.add(G.add(at(1), at(2)), at(3)), 1 / 3)); return frame(A, G.perp(up), up); }
-      if (k === "CCl4") return frame(A, G.perp(d(0, 1)), d(0, 1)); if (k === "CHCl3") return frame(A, G.perp(d(0, 1)), d(0, 1)); return frame(A, d(1, 0), k === "cisDCE" ? G.sub(G.mul(G.add(at(2), at(3)), 0.5), G.mul(G.add(at(0), at(1)), 0.5)) : G.cross(G.cross(d(1, 0), d(0, 2)), d(1, 0)));
+      if (k === "CCl4") return frame(A, d(1, 2), G.add(G.unit(d(0, 1)), G.unit(d(0, 2)))); if (k === "CHCl3") return frame(A, G.perp(d(0, 1)), d(0, 1)); return frame(A, d(1, 0), k === "cisDCE" ? G.sub(G.mul(G.add(at(2), at(3)), 0.5), G.mul(G.add(at(0), at(1)), 0.5)) : G.cross(G.cross(d(1, 0), d(0, 2)), d(1, 0)));
     }
     function show(fresh) {
-      var q = POL[k], A = D.surf.mol[k].atoms, s = G.scene(2.4), M = orient(q, A), cen = [0, 0, 0]; c.set(k); A.forEach(function (a) { cen = G.add(cen, a.slice(1), 1 / A.length); }); s.O = cen; s.R = Math.max.apply(null, A.map(function (a) { return G.len(G.sub(a.slice(1), cen)); })) + 1.25;
-      molecule(s, A, near(A).map(function (b) { var dd = (q.ord === 2) || (q.dbl && q.dbl.indexOf(b[0]) >= 0 && q.dbl.indexOf(b[1]) >= 0); return [b[0], b[1], dd ? 2 : 1]; }), map ? 0.8 : 1);
-      var zv = [M[6], M[7], M[8]], tot = [0, 0, 0];
-      q.ar.forEach(function (a) { var p = A[a[0]].slice(1), r = A[a[1]].slice(1), d = G.sub(r, p), o = G.cross(d, zv); tot = G.add(tot, G.unit(d)); if (!bd) return; if (G.len(o) < 0.35 * G.len(d)) o = G.cross(d, [M[3], M[4], M[5]]); o = G.unit(o); var sd = G.dot(o, G.sub(G.mul(G.add(p, r), 0.5), cen)); if (Math.abs(sd) < 0.05) sd = G.dot(o, [M[3], M[4], M[5]]); if (sd < 0) o = G.mul(o, -1); s.op.dipole(G.add(G.add(p, d, 0.12), o, 0.46), G.add(G.add(p, d, 0.98), o, 0.46), 0.045, ARROW); });
-      if (net && q.mu) { var u = G.unit(tot), side = G.unit(G.cross(u, zv)), L = 1.0 + 0.5 * q.mu, off = s.R - 0.85; if (k === "cisDCE" || k === "H2O") off = s.R - 0.6; if (k === "NH3" || k === "CHCl3") off = s.R - 0.3; s.op.dipole(G.add(G.add(cen, u, -L / 2), side, off), G.add(G.add(cen, u, L / 2), side, off), 0.075, NAVY); }
-      if (map) { s.R += 0.75; s.tr.push({ m: G.surface(D.surf.mol[k].s, G.potential(0.06)), a: 0.62 }); } km.hidden = !map;
+      var q = POL[k], A = D.surf.mol[k].atoms, s = G.scene(2.4), V = G.mm(G.rot("x", (q.tip || 0) * Rd), G.mm(G.rot("y", (q.az || 0) * Rd), orient(q, A))), cen = [0, 0, 0], B = near(A), tot = [0, 0, 0]; c.set(k);
+      A.forEach(function (a) { cen = G.add(cen, a.slice(1), 1 / A.length); });
+      molecule(s, A, B.map(function (b) { var dd = (q.ord === 2) || (q.dbl && q.dbl.indexOf(b[0]) >= 0 && q.dbl.indexOf(b[1]) >= 0); return [b[0], b[1], dd ? 2 : 1]; }), map ? 0.8 : 1);
+      var room = arrowRoom(A, B, q.ar, RAD, q.pin, q.part), home = room.best(V), pose = fresh || !kept ? home : kept, busy = null, turned = null, L = 0.9 + 0.5 * q.mu, u;
+      q.ar.forEach(function (a) { tot = G.add(tot, G.unit(G.sub(A[a[1]].slice(1), A[a[0]].slice(1)))); }); u = G.unit(tot);
+      // the total always stands to the right of the molecule, whichever way the molecule is turned
+      function lay(r) {
+        var right = r.slice(0, 3), lo = 1e9, hi = -1e9, see = function (p, d) { var x = G.dot(G.sub(p, cen), right); lo = Math.min(lo, x - d); hi = Math.max(hi, x + d); }, W = pose.map(function (p, i) { return room.ends(i, p); }), O = cen, T = null;
+        A.forEach(function (a) { see(a.slice(1), map ? VDW[a[0]] + 0.25 : RAD[a[0]]); }); W.forEach(function (w) { see(w[0], 0.15); see(w[1], 0.15); });
+        if (q.mu) { var x = hi + (map ? 0.35 : 0.5), n0 = G.add(G.add(cen, right, x), u, -L / 2); T = [n0, G.add(n0, u, L)]; O = G.add(cen, right, (lo + x + 0.25) / 2); }
+        return { W: W, T: T, O: O };
+      }
+      function size(r) { var z = lay(r), m = 0, put = function (p, d) { var f = G.sub(p, z.O), a = Math.max(Math.abs(G.dot(r.slice(0, 3), f)), Math.abs(G.dot(r.slice(3, 6), f))) + d; m = Math.max(m, a * (1 + Math.max(0, G.dot(r.slice(6, 9), f)) / 14)); }; A.forEach(function (a) { put(a.slice(1), map ? VDW[a[0]] + 0.2 : RAD[a[0]] + 0.1); }); z.W.concat(z.T ? [z.T] : []).forEach(function (w) { put(w[0], 0.2); put(w[1], 0.1); }); return m; }
+      s.R = size(V); for (var rx = -90; rx <= 90; rx += 30) for (var ry = 0; ry < 360; ry += 30) s.R = Math.max(s.R, size(G.mm(G.rot("x", rx * Rd), G.mm(G.rot("y", ry * Rd), V))));   // room for every view, so nothing is cut off
+      s.live = function (view) {
+        var z = lay(view.r), id = view.r.map(function (x) { return x.toFixed(3); }).join(); s.O = z.O; s.arr = bd ? z.W.map(function (w) { return { a: w[0], b: w[1], r: 0.046, col: ARROW }; }) : []; if (net && z.T) s.arr.push({ a: z.T[0], b: z.T[1], r: 0.075, col: NAVY });
+        if (turned !== null && id !== turned && bd) { clearTimeout(busy); busy = setTimeout(settle, 150); } turned = id;
+      };
+      function settle() {   // after a turn, swing any crowded arrow around its bond to the open side
+        if (st.scene !== s) return; var r = st.v.r, atHome = r.every(function (x, i) { return Math.abs(x - V[i]) < 1e-3; }), was = pose, now = room.clear(r, pose), to = home, n = calm ? 1 : 16, f = 0;
+        if (!atHome) { if (now > 0.03) return; to = room.best(r, pose); if (room.clear(r, to) < now + 0.03) return; } if (to === was) return; kept = to;
+        var go = was.map(function (p, i) { var d = ((to[i][0] - p[0]) % 360 + 540) % 360 - 180; return [d, to[i][1] - p[1]]; });
+        (function step() { if (st.scene !== s) return; var t = ++f / n, e = t * t * (3 - 2 * t); pose = f < n ? was.map(function (p, i) { return [p[0] + go[i][0] * e, p[1] + go[i][1] * e]; }) : to; st.draw(); if (f < n) requestAnimationFrame(step); })();
+      }
+      if (map) s.tr.push({ m: G.surface(D.surf.mol[k].s, G.potential(0.06)), a: 0.62 }); km.hidden = !map;
       A.forEach(function (a) { s.labels.push({ p: a.slice(1), t: a[0], c: "at" + (/^(H|F|S|Cl)$/.test(a[0]) ? " dk" : "") }); });
-      if (fresh) { st.v0 = { r: G.mm(G.rot("x", (k === "NH3" || k === "CCl4" || k === "CHCl3" ? 14 : 0) * Rd), G.mm(G.rot("y", (k === "NH3" || k === "CCl4" || k === "CHCl3" ? 24 : 0) * Rd), M)), zoom: 1 }; st.v = { r: st.v0.r.slice(), zoom: 1 }; }
+      if (fresh) { kept = null; st.v0 = { r: V, zoom: 1 }; st.v = { r: V.slice(), zoom: 1 }; }
       var po = q.mu > 0; st.set(s, "3D model of " + q.nm + " with " + q.ar.length + " bond dipoles. " + (po ? "They add up to a total dipole of " + q.mu + " debyes." : "They cancel, so there is no total dipole."));
       rd.innerHTML = '<p class="big"><b>' + (po ? "Polar" : "Nonpolar") + "</b>, dipole moment " + (po ? q.mu.toFixed(2) : "0") + " D</p><p>" + q.why + "</p>";
       seen[k] = 1; todo.done(0); if (k === "H2O") todo.done(1); if (seen.CCl4 && seen.CHCl3) todo.done(2); if (seen.cisDCE && seen.transDCE) todo.done(3);
@@ -375,5 +421,5 @@ var Figures = (function () {
     show();
     S.cap("Benzene and its π orbitals were computed with B3LYP, from John Picione's <i>Organic Chemistry Live Figures</i>."); return S.f;
   }
-  return { levelNames: function (sp) { return levels(sp).map(function (l) { return ORB[l][0]; }).join(", "); }, shapes: shapes, polar: polar, imf: imf, vb: vb, hybrid: hybrid, multi: multi, mo: mo, deloc: deloc, fm: fm, ft: ft, steps: steps, tally: tally, fill: fill, SP: SP, sname: sname, el: el, btn: btn, COL: COL, D: D };
+  return { arrowRoom: arrowRoom, near: near, RAD: RAD, levelNames: function (sp) { return levels(sp).map(function (l) { return ORB[l][0]; }).join(", "); }, shapes: shapes, polar: polar, imf: imf, vb: vb, hybrid: hybrid, multi: multi, mo: mo, deloc: deloc, fm: fm, ft: ft, steps: steps, tally: tally, fill: fill, SP: SP, sname: sname, el: el, btn: btn, COL: COL, D: D };
 })();

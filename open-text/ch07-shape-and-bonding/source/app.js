@@ -1,8 +1,10 @@
 (function () {
   "use strict";
   var L = JSON.parse(document.getElementById("lesson").textContent), F = Figures, el = F.el, btn = F.btn, $ = function (i) { return document.getElementById(i); }, all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var one = (location.search.match(/[?&]part=([1-8])(&|$)/) || [])[1], KEY = "chm1045-open-text";
-  $("kick").textContent = L.course; $("title").textContent = L.chapter + ": " + L.title;
+  var one = (location.search.match(/[?&]part=([1-8])(&|$)/) || [])[1], KEY = "chm1045-open-text", G = L.page, BASE = location.protocol === "file:" ? "https://neogio73.github.io/CHM1045/open-text/ch07-shape-and-bonding/" : "../";
+  function home(n) { return L.pages.filter(function (g) { return g.parts.indexOf("p" + n) >= 0; })[0]; }   // the page that holds section 7.n
+  $("kick").textContent = L.course + " · " + L.chapter + ", Section" + (/–/.test(G.sections) ? "s " : " ") + G.sections; $("title").textContent = G.title; $("lede").textContent = G.lede;
+  (function () { var k = L.pages.map(function (g) { return g.slug; }).indexOf(G.slug), a = L.pages[k - 1], b = L.pages[k + 1], h = function (g, t, c) { return g ? '<a class="' + c + '" href="' + BASE + g.slug + '/">' + t + g.sections + " " + g.short + "</a>" : "<span></span>"; }; $("booktop").innerHTML = '<a class="all" href="' + BASE + '">Chapter 7 contents</a>' + h(a, "Previous: ", "pv") + h(b, "Next: ", "nx"); $("bookend").innerHTML = h(a, "Previous: ", "btn ghost") + h(b, "Next: ", "btn"); })();
   var prefs = { interest: "book", level: "book" }; try { var sv = JSON.parse(localStorage.getItem(KEY) || "{}"); if (L.interests.some(function (x) { return x.id === sv.interest; })) prefs.interest = sv.interest; if (sv.level === "plain") prefs.level = "plain"; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {} }
   L.interests.forEach(function (it) { var b = btn("chip", it.id === "book" ? "None" : it.label, function () { prefs.interest = it.id; save(); text(); }); b.setAttribute("data-interest", it.id); $("interests").appendChild(b); });
@@ -12,7 +14,7 @@
   var tabs = all('[role="tab"]'), stop = function () {};
   function mode(m, focus) { stop(); tabs.forEach(function (t) { var on = t.id === "tab-" + m; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; $(t.getAttribute("aria-controls")).hidden = !on; if (on && focus) t.focus(); }); try { var u = new URL(location.href); if (m === "read") u.searchParams.delete("tab"); else u.searchParams.set("tab", m); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {} }
   tabs.forEach(function (t, i) { t.addEventListener("click", function () { mode(t.id.slice(4)); }); t.addEventListener("keydown", function (e) { var k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (k == null) return; e.preventDefault(); mode(tabs[(k + tabs.length) % tabs.length].id.slice(4), true); }); });
-  function go(id) { if (one) { location.search = "?part=" + id.slice(1); return; } mode("read"); var t = $(id), h = t.querySelector("h2"); h.tabIndex = -1; t.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
+  function go(id) { if (!$(id)) { location.href = BASE + home(id.slice(1)).slug + "/?part=" + id.slice(1); return; } mode("read"); var t = $(id), h = t.querySelector("h2"); h.tabIndex = -1; t.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); }
 
   // ---- worked examples: one step at a time ----
   function calc(c) {   // full dimensional analysis; units on top and on the bottom are struck through in pairs
@@ -31,13 +33,13 @@
     c.options.forEach(function (o) { var x = btn("opt", o.t, function () { all(".opt", g).forEach(function (y) { y.classList.remove("right", "wrong"); }); x.classList.add(o.ok ? "right" : "wrong"); fb.className = "fb " + (o.ok ? "ok" : "no"); fb.innerHTML = "<b>" + (o.ok ? "Correct." : "Not yet.") + "</b> " + o.fb; }); g.appendChild(x); }); b.appendChild(g); b.appendChild(fb); return b;
   }
   var TT = { shape: "find the shape", polar: "polar or nonpolar?", imf: "forces and boiling points", overlap: "describe the bond", hybrid: "name the hybrid orbitals", sigmapi: "count σ and π bonds", bondorder: "bond order and magnetism", deloc: "delocalized electrons" };
-  var slots = [];
+  var slots = []; if (L.parts.length < 2) $("toc").parentNode.hidden = true;
   L.parts.forEach(function (p, i) {
     var li = el("li"), a = el("a", null, "<b>" + p.section + "</b><span>" + p.short + "</span>"); a.href = "#" + p.id; a.addEventListener("click", function (e) { e.preventDefault(); go(p.id); }); li.appendChild(a); $("toc").appendChild(li);
-    if (one && Number(one) !== i + 1) return;
+    if (one && p.id !== "p" + one) return;
     var s = el("section", "part"), h = el("h2", null, '<span class="n">' + p.section + "</span>" + p.title), pr = el("div", "prose"), ex = el("div"); s.id = p.id; h.id = p.id + "h"; s.setAttribute("aria-labelledby", h.id); s.appendChild(h); s.appendChild(pr); s.appendChild(ex); slots.push([p, pr, ex]);
     p.visual.forEach(function (v) { var k = v.split(":"); s.appendChild(k[0] === "fig" ? F[k[1]]() : k[0] === "worked" ? worked(p.worked) : Drills.drill(k[1], TT[k[1]])); }); s.appendChild(check(p.check));
-    if (one) { var nv = el("nav", "nextpart"); nv.setAttribute("aria-label", "Sections"); [[i, "Back: "], [i + 2, "Next: "]].forEach(function (q) { var o = L.parts[q[0] - 1]; if (!o) { nv.appendChild(el("span")); return; } var l = el("a", "btn ghost", q[1] + o.section + " " + o.short); l.href = "?part=" + q[0]; nv.appendChild(l); }); s.appendChild(nv); }
+    if (one) { var nv = el("nav", "nextpart"); nv.setAttribute("aria-label", "Sections"); [[Number(one) - 1, "Back: "], [Number(one) + 1, "Next: "]].forEach(function (q) { var o = L.index[q[0] - 1]; if (!o) { nv.appendChild(el("span")); return; } var l = el("a", "btn ghost", q[1] + o[0] + " " + o[1]); l.href = BASE + home(q[0]).slug + "/?part=" + q[0]; nv.appendChild(l); }); s.appendChild(nv); }
     $("parts").appendChild(s);
   });
   function text() {
@@ -91,10 +93,10 @@
       li.appendChild(p); li.appendChild(g); li.appendChild(fb); h.appendChild(li); }); score();
   }
   $("qreset").addEventListener("click", function () { quiz(); $("score").scrollIntoView({ block: "nearest" }); });
-  $("printquiz").innerHTML = "<h2>Chapter 7 quiz</h2><ol>" + L.quiz.map(function (q) { return "<li>" + q.q + "<br>" + q.options.map(function (o, j) { return "ABCD"[j] + ". " + o; }).join("<br>") + "</li>"; }).join("") + '</ol><div class="key2"><h2>Answer key</h2><ol>' + L.quiz.map(function (q) { return "<li><b>" + "ABCD"[q.a] + ".</b> " + q.why + "</li>"; }).join("") + "</ol></div>";
+  $("printquiz").innerHTML = "<h2>Quiz: " + G.title + "</h2><ol>" + L.quiz.map(function (q) { return "<li>" + q.q + "<br>" + q.options.map(function (o, j) { return "ABCD"[j] + ". " + o; }).join("<br>") + "</li>"; }).join("") + '</ol><div class="key2"><h2>Answer key</h2><ol>' + L.quiz.map(function (q) { return "<li><b>" + "ABCD"[q.a] + ".</b> " + q.why + "</li>"; }).join("") + "</ol></div>";
   $("printbtn").addEventListener("click", function () { window.print(); }); if (location.protocol === "file:") $("dl").hidden = true;
 
-  text(); slide(); quiz(); var t0 = (location.search.match(/[?&]tab=(read|slides|listen|map|quiz)/) || [])[1]; mode(one ? "read" : t0 || "read"); if (!one && /^#p[1-8]$/.test(location.hash)) go(location.hash.slice(1));
+  text(); slide(); quiz(); var t0 = (location.search.match(/[?&]tab=(read|slides|listen|map|quiz)/) || [])[1]; mode(one ? "read" : t0 || "read"); if (!one && /^#p[1-8]$/.test(location.hash) && $(location.hash.slice(1))) go(location.hash.slice(1));
   // when this page is inside a course page, tell that page how tall it is
   if (window.parent !== window && window.ResizeObserver) { var lh = 0; new ResizeObserver(function () { var h = Math.ceil(document.body.getBoundingClientRect().height); if (h !== lh) { lh = h; window.parent.postMessage({ type: "live-figure-height", height: h }, "*"); window.parent.postMessage(JSON.stringify({ subject: "lti.frameResize", height: h + 10 }), "*"); } }).observe(document.body); }
 })();

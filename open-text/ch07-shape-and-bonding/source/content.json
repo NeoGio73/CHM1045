@@ -32,6 +32,1052 @@
    "label": "Cars and racing"
   }
  ],
+ "pages": [
+  {
+   "slug": "7-1-shape-and-polarity",
+   "title": "Shape and Polarity",
+   "sections": "7.1–7.2",
+   "short": "Shape and polarity",
+   "parts": [
+    "p1",
+    "p2"
+   ],
+   "lede": "Carbon dioxide and water both have three atoms. Why is one molecule straight and the other bent, and why does it matter?",
+   "slides": [
+    {
+     "title": "From flat drawings to shapes",
+     "body": "Electron domains around a central atom {{repel|push away}} each other. A double bond counts as {{1|one}} domain. A lone pair counts as {{1|one}} domain.",
+     "say": "A Lewis structure is flat, but molecules are not. The VSEPR model says that groups of electrons around a central atom repel each other and spread out. Each lone pair is one group, and each bond is one group, even if it is a double or triple bond."
+    },
+    {
+     "title": "Five starting shapes",
+     "body": "2 domains: {{linear}}, 180°. 3 domains: {{trigonal planar}}, 120°. 4 domains: {{tetrahedral}}, 109.5°. 5 domains: trigonal {{bipyramidal}}. 6 domains: {{octahedral}}.",
+     "say": "The number of domains gives you the starting shape. Two is linear. Three is trigonal planar. Four is tetrahedral. Five is trigonal bipyramidal. Six is octahedral."
+    },
+    {
+     "title": "Lone pairs change the name",
+     "body": "With four domains: CH₄ is tetrahedral, NH₃ is trigonal {{pyramidal}}, and H₂O is {{bent}}. Lone pairs make the bond angles {{smaller|shrink|less}}.",
+     "say": "Lone pairs push on the atoms, but we leave them out of the name. Methane is tetrahedral. Ammonia has one lone pair, so it is trigonal pyramidal. Water has two, so it is bent. Lone pairs take up more room than bonds, so the bond angles get smaller."
+    },
+    {
+     "title": "Five and six domains",
+     "body": "With five domains, lone pairs take the {{equatorial}} positions. XeF₄ has six domains and two lone pairs, so it is square {{planar}}.",
+     "say": "With five domains, there are two kinds of positions. Lone pairs take the equatorial ones, around the middle, because there is more room there. With six domains, two lone pairs sit on opposite sides. That leaves the four fluorines in xenon tetrafluoride in a flat square."
+    },
+    {
+     "title": "Polar or nonpolar?",
+     "body": "CO₂ is {{nonpolar}} because its bond dipoles {{cancel}}. H₂O is {{polar}} because it is bent.",
+     "say": "Polar bonds do not always make a polar molecule. In carbon dioxide, two equal dipoles point in opposite directions and cancel. In water, the molecule is bent, so the dipoles add."
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "T",
+     "text": "Here's a question to start. Carbon dioxide and water both have three atoms. One is a straight line and one is bent. How would you know which is which?"
+    },
+    {
+     "who": "S",
+     "text": "I'd look at the Lewis structures, but they both look straight when I draw them."
+    },
+    {
+     "who": "T",
+     "text": "Exactly the problem. A Lewis structure is flat. You need one more step: count the electron domains on the central atom."
+    },
+    {
+     "who": "S",
+     "text": "For carbon dioxide, carbon has two double bonds. So four domains, because two double bonds is four bonds."
+    },
+    {
+     "who": "T",
+     "text": "That's the most common mistake in the chapter. A double bond is one domain, because all four of its electrons sit in the same place. So how many?"
+    },
+    {
+     "who": "S",
+     "text": "Two. So it's linear."
+    },
+    {
+     "who": "T",
+     "text": "Right. Now water. Oxygen has two bonds and two lone pairs."
+    },
+    {
+     "who": "S",
+     "text": "Four domains, so it's tetrahedral."
+    },
+    {
+     "who": "T",
+     "text": "The electron-domain geometry is tetrahedral. But what shape do the atoms make?"
+    },
+    {
+     "who": "S",
+     "text": "There are only two hydrogens, so bent. I see, the lone pairs push, but they're not in the name."
+    },
+    {
+     "who": "T",
+     "text": "Perfect. And because lone pairs push harder than bonds do, the angle in water is 104.5 degrees, not 109.5."
+    },
+    {
+     "who": "S",
+     "text": "Okay. So how do I tell if a molecule is polar?"
+    },
+    {
+     "who": "T",
+     "text": "Think of tug-of-war. In carbon dioxide, two equal pulls point in opposite directions. In water, they point partly the same way."
+    },
+    {
+     "who": "S",
+     "text": "So they cancel in carbon dioxide, and they add up in water. Carbon dioxide is nonpolar and water is polar."
+    },
+    {
+     "who": "T",
+     "text": "You've got it. Polar bonds are not enough. The shape decides."
+    }
+   ],
+   "mindmap": {
+    "label": "Shape and polarity",
+    "part": "p1",
+    "children": [
+     {
+      "label": "Find the shape",
+      "part": "p1",
+      "children": [
+       {
+        "label": "Count electron domains",
+        "part": "p1"
+       },
+       {
+        "label": "A double bond is one domain",
+        "part": "p1"
+       },
+       {
+        "label": "Name only the atoms",
+        "part": "p1"
+       }
+      ]
+     },
+     {
+      "label": "Fix the angle",
+      "part": "p1",
+      "children": [
+       {
+        "label": "Start from the ideal angle",
+        "part": "p1"
+       },
+       {
+        "label": "Lone pairs shrink it",
+        "part": "p1"
+       },
+       {
+        "label": "Five domains: lone pairs go equatorial",
+        "part": "p1"
+       }
+      ]
+     },
+     {
+      "label": "Decide if it is polar",
+      "part": "p2",
+      "children": [
+       {
+        "label": "Bond dipoles add like arrows",
+        "part": "p2"
+       },
+       {
+        "label": "Same atoms, balanced shape: nonpolar",
+        "part": "p2"
+       },
+       {
+        "label": "Lone pairs usually make it polar",
+        "part": "p2"
+       }
+      ]
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "q": "How many electron domains are around the carbon atom in HCN (H–C≡N)?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "why": "The single bond is one domain and the triple bond is one domain. Carbon has no lone pairs.",
+     "part": "p1"
+    },
+    {
+     "q": "What is the molecular geometry of NF₃?",
+     "options": [
+      "Trigonal planar",
+      "Tetrahedral",
+      "T-shaped",
+      "Trigonal pyramidal"
+     ],
+     "a": 3,
+     "why": "Nitrogen has three bonds and one lone pair. The four domains are tetrahedral, and the three F atoms with N make a pyramid.",
+     "part": "p1"
+    },
+    {
+     "q": "Which has the smallest bond angle?",
+     "options": [
+      "CH₄",
+      "NH₃",
+      "H₂O",
+      "BF₃"
+     ],
+     "a": 2,
+     "why": "H₂O has two lone pairs squeezing its bonds, so its angle is 104.5°. NH₃ is 106.7°, CH₄ is 109.5°, and BF₃ is 120°.",
+     "part": "p1"
+    },
+    {
+     "q": "Sulfur in SF₄ has four bonds and one lone pair. Where does the lone pair go?",
+     "options": [
+      "In an axial position",
+      "In an equatorial position",
+      "In either one, because they are alike",
+      "Between two fluorine atoms"
+     ],
+     "a": 1,
+     "why": "An equatorial position has only two neighbors at 90°. An axial position has three, so it is more crowded.",
+     "part": "p1"
+    },
+    {
+     "q": "Xenon in XeF₄ has four bonds and two lone pairs. What is the molecular geometry?",
+     "options": [
+      "Tetrahedral",
+      "Square planar",
+      "Seesaw",
+      "Octahedral"
+     ],
+     "a": 1,
+     "why": "Six domains are octahedral. The two lone pairs sit across from each other, which leaves the four F atoms in a flat square.",
+     "part": "p1"
+    },
+    {
+     "q": "Which molecule has polar bonds but is nonpolar?",
+     "options": [
+      "H₂O",
+      "NH₃",
+      "CCl₄",
+      "CHCl₃"
+     ],
+     "a": 2,
+     "why": "The four C–Cl dipoles in CCl₄ point to the corners of a tetrahedron and cancel.",
+     "part": "p2"
+    },
+    {
+     "q": "Which of these molecules is polar?",
+     "options": [
+      "SO₂",
+      "CO₂",
+      "BF₃",
+      "SF₆"
+     ],
+     "a": 0,
+     "why": "SO₂ is bent, because sulfur has a lone pair, so its bond dipoles add. The other three are balanced shapes with identical outer atoms.",
+     "part": "p2"
+    },
+    {
+     "q": "C₂H₂Cl₂ can have one Cl on each carbon, on the same side (cis) or on opposite sides (trans). Which statement is correct?",
+     "options": [
+      "Both are polar.",
+      "The cis form is polar and the trans form is not.",
+      "The trans form is polar and the cis form is not.",
+      "Neither is polar."
+     ],
+     "a": 1,
+     "why": "In the trans form, the two C–Cl dipoles point in opposite directions and cancel. In the cis form, they add.",
+     "part": "p2"
+    }
+   ]
+  },
+  {
+   "slug": "7-3-intermolecular-forces",
+   "title": "Intermolecular Forces",
+   "sections": "7.3",
+   "short": "Intermolecular forces",
+   "parts": [
+    "p3"
+   ],
+   "lede": "Why is water a liquid at room temperature when carbon dioxide, a heavier molecule, is a gas?",
+   "slides": [
+    {
+     "title": "Between molecules, not inside them",
+     "body": "Boiling water separates the {{molecules|molecule}} from each other. The O–H {{bonds|bond}} inside them do not break.",
+     "say": "Intermolecular forces are attractions between molecules. When water boils, the molecules separate from each other. The bonds inside each molecule do not break. Steam is still H two O."
+    },
+    {
+     "title": "Dispersion forces",
+     "body": "{{Every|each|all}} molecule has dispersion forces. They get stronger with more {{electrons|electron}}, so at room temperature I₂ is a {{solid}} and F₂ is a gas.",
+     "say": "Dispersion forces act between all molecules. For an instant, the electrons crowd to one side, and that brief dipole attracts the molecule next door. More electrons means a stronger force. That is why iodine is a solid at room temperature and fluorine is a gas."
+    },
+    {
+     "title": "Dipole–dipole forces",
+     "body": "These act between {{polar}} molecules. The positive end of one lines up with the {{negative}} end of the next.",
+     "say": "Dipole-dipole forces act between polar molecules. The positive end of one molecule lines up near the negative end of the next. Polar molecules have dispersion forces too, so the two add together."
+    },
+    {
+     "title": "Hydrogen bonds",
+     "body": "The H must be on N, {{O|oxygen}}, or {{F|fluorine}}. CH₄ cannot hydrogen bond, because its H atoms are on {{carbon|C}}.",
+     "say": "A hydrogen bond needs two things. One molecule must have a hydrogen attached to nitrogen, oxygen, or fluorine. The other must have a lone pair on nitrogen, oxygen, or fluorine. Methane has hydrogens, but they are on carbon, so it cannot hydrogen bond."
+    },
+    {
+     "title": "Ranking boiling points",
+     "body": "For molecules of similar size, look for {{hydrogen}} bonding first, then for {{polarity|polar|dipoles}}. If one molecule is much bigger, its {{dispersion}} forces may win.",
+     "say": "Stronger attractions mean a higher boiling point. When molecules are about the same size, look for hydrogen bonding first, and then polarity. When one molecule is much bigger, compare the number of electrons, because its dispersion forces may be stronger than everything else."
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "T",
+     "text": "Carbon dioxide weighs 44 grams per mole. Water weighs only 18. But water is the liquid at room temperature. Why?"
+    },
+    {
+     "who": "S",
+     "text": "I'd have guessed the heavier one would be the liquid."
+    },
+    {
+     "who": "T",
+     "text": "That's a fair guess, and for nonpolar molecules it often works. What do you know about the shapes?"
+    },
+    {
+     "who": "S",
+     "text": "Carbon dioxide is linear and nonpolar. Water is bent and polar."
+    },
+    {
+     "who": "T",
+     "text": "So water molecules attract each other through their dipoles. And water does even better than that, because it has hydrogen on oxygen."
+    },
+    {
+     "who": "S",
+     "text": "So it can hydrogen bond."
+    },
+    {
+     "who": "T",
+     "text": "Yes. Now a trick question. When water boils, do the hydrogen bonds break, or the bonds between hydrogen and oxygen?"
+    },
+    {
+     "who": "S",
+     "text": "The bonds to oxygen? No, wait. It's still water when it's steam."
+    },
+    {
+     "who": "T",
+     "text": "Good catch. Only the attractions between molecules break. If the bonds to oxygen broke, you'd have a kettle full of hydrogen gas."
+    },
+    {
+     "who": "S",
+     "text": "What about methane? It has four hydrogens. Does it hydrogen bond?"
+    },
+    {
+     "who": "T",
+     "text": "No. Its hydrogens are on carbon. They have to be on nitrogen, oxygen, or fluorine."
+    },
+    {
+     "who": "S",
+     "text": "So methane only has dispersion forces, and it boils at minus 162 degrees Celsius."
+    },
+    {
+     "who": "T",
+     "text": "Right. But don't look down on dispersion forces. Iodine is nonpolar, and it's a solid at room temperature."
+    },
+    {
+     "who": "S",
+     "text": "Because it has so many electrons."
+    },
+    {
+     "who": "T",
+     "text": "Exactly. So check the size first. If the molecules are about the same size, look for hydrogen bonding, and then for polarity."
+    }
+   ],
+   "mindmap": {
+    "label": "Intermolecular forces",
+    "part": "p3",
+    "children": [
+     {
+      "label": "The four forces",
+      "part": "p3",
+      "children": [
+       {
+        "label": "Dispersion: every molecule",
+        "part": "p3"
+       },
+       {
+        "label": "Dipole–dipole: polar molecules",
+        "part": "p3"
+       },
+       {
+        "label": "Hydrogen bond: H on N, O, or F",
+        "part": "p3"
+       },
+       {
+        "label": "Ion–dipole: ions in water",
+        "part": "p3"
+       }
+      ]
+     },
+     {
+      "label": "What makes them stronger",
+      "part": "p3",
+      "children": [
+       {
+        "label": "More electrons",
+        "part": "p3"
+       },
+       {
+        "label": "Longer shape, more contact",
+        "part": "p3"
+       },
+       {
+        "label": "Larger dipole",
+        "part": "p3"
+       }
+      ]
+     },
+     {
+      "label": "Common mistakes",
+      "part": "p3",
+      "children": [
+       {
+        "label": "Boiling does not break O–H bonds",
+        "part": "p3"
+       },
+       {
+        "label": "CH₄ does not hydrogen bond",
+        "part": "p3"
+       },
+       {
+        "label": "Big nonpolar molecules can win",
+        "part": "p3"
+       }
+      ]
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "q": "What is overcome when liquid water boils?",
+     "options": [
+      "The O–H bonds inside each molecule",
+      "The attractions between water molecules",
+      "Both the O–H bonds and the attractions between molecules",
+      "The attraction between the nucleus and the electrons of oxygen"
+     ],
+     "a": 1,
+     "why": "Steam is still H₂O. Only the attractions between molecules are overcome.",
+     "part": "p3"
+    },
+    {
+     "q": "Which forces act between CO₂ molecules?",
+     "options": [
+      "Dispersion only",
+      "Dispersion and dipole–dipole",
+      "Dispersion, dipole–dipole, and hydrogen bonding",
+      "Ion–dipole"
+     ],
+     "a": 0,
+     "why": "CO₂ is linear and its bond dipoles cancel, so it is nonpolar.",
+     "part": "p3"
+    },
+    {
+     "q": "What is the strongest intermolecular force between CH₃OH molecules?",
+     "options": [
+      "Dispersion",
+      "Dipole–dipole, without hydrogen bonding",
+      "Hydrogen bonding",
+      "Ion–dipole"
+     ],
+     "a": 2,
+     "why": "CH₃OH has an H on oxygen, and oxygen has lone pairs, so the molecules hydrogen bond.",
+     "part": "p3"
+    },
+    {
+     "q": "Which substance can form hydrogen bonds between its own molecules?",
+     "options": [
+      "CH₃F",
+      "HCl",
+      "H₂CO",
+      "NH₃"
+     ],
+     "a": 3,
+     "why": "NH₃ has H on N and a lone pair on N. In CH₃F and H₂CO the H atoms are on carbon, and in HCl the H is on chlorine.",
+     "part": "p3"
+    },
+    {
+     "q": "Why does I₂ have a higher boiling point than Cl₂?",
+     "options": [
+      "I₂ is polar.",
+      "I₂ forms hydrogen bonds.",
+      "The I–I bond is stronger than the Cl–Cl bond.",
+      "I₂ has more electrons, so its dispersion forces are stronger."
+     ],
+     "a": 3,
+     "why": "Both are nonpolar. I₂ has 106 electrons and Cl₂ has 34, so I₂ is more polarizable. Boiling does not break the bonds inside the molecules.",
+     "part": "p3"
+    },
+    {
+     "q": "Which has the highest boiling point?",
+     "options": [
+      "CH₄",
+      "SiH₄",
+      "GeH₄",
+      "SnH₄"
+     ],
+     "a": 3,
+     "why": "All four are nonpolar, so only dispersion forces act. SnH₄ has the most electrons.",
+     "part": "p3"
+    },
+    {
+     "q": "Pentane and neopentane are both C₅H₁₂. Pentane is a long chain and boils at 36 °C. Neopentane is compact and boils at 10 °C. Why?",
+     "options": [
+      "Pentane molecules touch along more of their length, so their dispersion forces are stronger.",
+      "Pentane has more electrons.",
+      "Pentane forms hydrogen bonds.",
+      "Neopentane is polar."
+     ],
+     "a": 0,
+     "why": "They have the same number of electrons, and both have only dispersion forces. A long shape gives more contact between molecules.",
+     "part": "p3"
+    },
+    {
+     "q": "When NaCl dissolves, what holds water molecules around each Na⁺ ion?",
+     "options": [
+      "Hydrogen bonds",
+      "Dispersion forces only",
+      "Ion–dipole forces",
+      "Covalent bonds"
+     ],
+     "a": 2,
+     "why": "The partly negative oxygen side of each water molecule faces the positive ion.",
+     "part": "p3"
+    }
+   ]
+  },
+  {
+   "slug": "7-4-hybrid-orbitals",
+   "title": "Valence Bond Theory and Hybrid Orbitals",
+   "sections": "7.4–7.6",
+   "short": "Hybrid orbitals",
+   "parts": [
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "lede": "What is a bond made of, and how does carbon make four of them when it has only two unpaired electrons?",
+   "slides": [
+    {
+     "title": "Why bonds form",
+     "body": "In valence bond theory, two orbitals {{overlap}} and share two electrons with {{opposite}} spins. For H₂ the energy is lowest at {{74}} pm.",
+     "say": "In valence bond theory, a bond forms when an orbital on one atom overlaps an orbital on another, and the two share a pair of electrons with opposite spins. For hydrogen, the energy is lowest when the nuclei are 74 picometers apart. That is the bond length."
+    },
+    {
+     "title": "Carbon's four bonds",
+     "body": "Carbon has only {{2|two}} unpaired electrons. Promote one, then mix one s and three p orbitals to make four {{sp3|sp³}} orbitals, {{109.5}}° apart.",
+     "say": "Carbon has only two unpaired electrons, but it makes four bonds. First, one electron moves up from the 2 s orbital to the empty 2 p orbital. Then one s and three p orbitals mix to make four identical s p three orbitals. They point to the corners of a tetrahedron, 109.5 degrees apart."
+    },
+    {
+     "title": "Hybrid orbitals",
+     "body": "2 domains: {{sp}}. 3 domains: {{sp2|sp²}}. 4 domains: {{sp3|sp³}}. You get back as many orbitals as you {{mix|mixed}}.",
+     "say": "To explain shapes like methane's, we mix atomic orbitals into hybrid orbitals. Count the electron domains. Two domains is s p. Three is s p two. Four is s p three. However many orbitals you mix, you get that many back."
+    },
+    {
+     "title": "Sigma and pi",
+     "body": "A single bond is 1 {{σ|sigma}}. A double bond is 1 σ and {{1|one}} π. A triple bond is 1 σ and {{2|two}} π.",
+     "say": "A sigma bond is end-to-end overlap. A pi bond is side-by-side overlap of two p orbitals. The first bond between two atoms is always sigma. Any extra bonds are pi. A pi bond cannot twist without breaking."
+    },
+    {
+     "title": "Double bonds cannot twist",
+     "body": "Twisting a double bond breaks the {{π|pi}} bond. That is why the cis and {{trans}} forms of C₂H₂Cl₂ are two different compounds.",
+     "say": "A single bond can turn freely, because turning it does not change the overlap. A double bond cannot. Turning one end pulls the two p orbitals out of line and breaks the pi bond. That is why cis and trans forms are two different compounds."
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "T",
+     "text": "When we draw a bond, we draw a line. What do you think that line stands for?"
+    },
+    {
+     "who": "S",
+     "text": "Two shared electrons?"
+    },
+    {
+     "who": "T",
+     "text": "Yes. Valence bond theory adds where they are. An orbital on one atom overlaps an orbital on the other, and the pair of electrons sits in the overlap."
+    },
+    {
+     "who": "S",
+     "text": "And why is the bond a certain length?"
+    },
+    {
+     "who": "T",
+     "text": "Because that's where the energy is lowest. Too far apart, and the atoms barely attract. Too close, and the two nuclei repel. For hydrogen, the best distance is 74 picometers."
+    },
+    {
+     "who": "S",
+     "text": "Okay, that makes sense. But hybridization, honestly, feels made up."
+    },
+    {
+     "who": "T",
+     "text": "It's a model. Look at carbon. It has two unpaired electrons, but it makes four identical bonds. Simple overlap can't explain that."
+    },
+    {
+     "who": "S",
+     "text": "So we mix the orbitals. One s and three p make four of something new."
+    },
+    {
+     "who": "T",
+     "text": "Four s p three orbitals. You always get back as many as you mix. So how do you know which kind an atom uses?"
+    },
+    {
+     "who": "S",
+     "text": "Count the electron domains again? Four domains, s p three?"
+    },
+    {
+     "who": "T",
+     "text": "That's all there is to it. Three domains is s p two, and two domains is s p. Lone pairs count too."
+    },
+    {
+     "who": "S",
+     "text": "What happens to the p orbitals that didn't get mixed?"
+    },
+    {
+     "who": "T",
+     "text": "They make pi bonds. They overlap side by side, above and below the line between the atoms."
+    },
+    {
+     "who": "S",
+     "text": "So a double bond is one sigma and one pi, and a triple bond is one sigma and two pi."
+    },
+    {
+     "who": "T",
+     "text": "Perfect. And since twisting would break the pi bond, a double bond holds its shape."
+    }
+   ],
+   "mindmap": {
+    "label": "Valence bond theory and hybrid orbitals",
+    "part": "p4",
+    "children": [
+     {
+      "label": "Why bonds form",
+      "part": "p4",
+      "children": [
+       {
+        "label": "Orbitals overlap",
+        "part": "p4"
+       },
+       {
+        "label": "Two electrons, opposite spins",
+        "part": "p4"
+       },
+       {
+        "label": "Lowest energy = bond length",
+        "part": "p4"
+       }
+      ]
+     },
+     {
+      "label": "Hybrid orbitals",
+      "part": "p5",
+      "children": [
+       {
+        "label": "Domains = orbitals mixed",
+        "part": "p5"
+       },
+       {
+        "label": "sp: 180°, sp²: 120°, sp³: 109.5°",
+        "part": "p5"
+       },
+       {
+        "label": "Use VSEPR first",
+        "part": "p5"
+       }
+      ]
+     },
+     {
+      "label": "σ and π bonds",
+      "part": "p6",
+      "children": [
+       {
+        "label": "σ: end to end",
+        "part": "p6"
+       },
+       {
+        "label": "π: side by side, from unmixed p",
+        "part": "p6"
+       },
+       {
+        "label": "π bonds cannot twist",
+        "part": "p6"
+       }
+      ]
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "q": "On the energy curve for two H atoms, what does the lowest point tell you?",
+     "options": [
+      "The bond length",
+      "The size of an H atom",
+      "The number of electrons",
+      "The dipole moment"
+     ],
+     "a": 0,
+     "why": "The atoms settle at the distance where the energy is lowest, 74 pm. That is the bond length.",
+     "part": "p4"
+    },
+    {
+     "q": "Which orbitals overlap to form the bond in HF?",
+     "options": [
+      "1s of H and 2s of F",
+      "1s of H and 2p of F",
+      "2s of H and 2p of F",
+      "1s of H and 1s of F"
+     ],
+     "a": 1,
+     "why": "F is [He]2s²2p⁵, so its half-filled orbital is a 2p. The one electron of H is in 1s.",
+     "part": "p4"
+    },
+    {
+     "q": "When one s orbital and three p orbitals are mixed, how many hybrid orbitals form?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 3,
+     "why": "You always get back as many orbitals as you mix.",
+     "part": "p5"
+    },
+    {
+     "q": "What is the hybridization of the central atom in SO₂ (two bonds and one lone pair on S)?",
+     "options": [
+      "sp",
+      "sp²",
+      "sp³",
+      "sp³d"
+     ],
+     "a": 1,
+     "why": "Three electron domains need three hybrid orbitals: one s and two p.",
+     "part": "p5"
+    },
+    {
+     "q": "What is the hybridization of carbon in CO₂?",
+     "options": [
+      "sp",
+      "sp²",
+      "sp³",
+      "It is not hybridized."
+     ],
+     "a": 0,
+     "why": "Each double bond is one domain, so carbon has two domains and uses two sp orbitals.",
+     "part": "p5"
+    },
+    {
+     "q": "How many σ bonds and π bonds are in propene, CH₃–CH=CH₂?",
+     "options": [
+      "8 σ and 1 π",
+      "7 σ and 2 π",
+      "9 σ and 0 π",
+      "6 σ and 1 π"
+     ],
+     "a": 0,
+     "why": "There are six C–H bonds and two carbon–carbon connections, so 8 σ. The double bond adds 1 π.",
+     "part": "p6"
+    },
+    {
+     "q": "How are the two π bonds in N₂ formed?",
+     "options": [
+      "By overlap of sp orbitals end to end",
+      "By side-by-side overlap of p orbitals that were not mixed",
+      "By overlap of two s orbitals",
+      "By overlap of an s orbital and a p orbital"
+     ],
+     "a": 1,
+     "why": "Each N is sp, so it has two unmixed p orbitals. They overlap side by side with the matching ones on the other N.",
+     "part": "p6"
+    },
+    {
+     "q": "Why can't one end of ethylene, C₂H₄, spin freely compared with the other end?",
+     "options": [
+      "The C–H bonds are too short.",
+      "Turning it would break the overlap that makes the π bond.",
+      "Ethylene is polar.",
+      "The σ bond cannot turn."
+     ],
+     "a": 1,
+     "why": "The two p orbitals have to stay parallel to overlap. A σ bond alone could turn.",
+     "part": "p6"
+    }
+   ]
+  },
+  {
+   "slug": "7-7-molecular-orbitals",
+   "title": "Molecular Orbitals and Delocalized Bonding",
+   "sections": "7.7–7.8",
+   "short": "Molecular orbitals",
+   "parts": [
+    "p7",
+    "p8"
+   ],
+   "lede": "Liquid oxygen sticks to a magnet, but its Lewis structure says it shouldn't. What is the drawing missing?",
+   "slides": [
+    {
+     "title": "Molecular orbitals",
+     "body": "Two atomic orbitals make one {{bonding}} and one {{antibonding}} orbital. An antibonding orbital has a {{node}} between the nuclei.",
+     "say": "In molecular orbital theory, orbitals belong to the whole molecule. Two atomic orbitals combine to make two molecular orbitals. The bonding one is lower in energy and holds the atoms together. The antibonding one is higher in energy and has a node between the nuclei."
+    },
+    {
+     "title": "Filling the orbitals",
+     "body": "Fill the {{lowest}} energy first, with at most {{2|two}} electrons in each orbital. When two orbitals have the same energy, put one electron in {{each}} before pairing.",
+     "say": "Molecular orbitals fill the same way atomic orbitals do. Start with the lowest energy. Put at most two electrons in each orbital. When two orbitals have the same energy, put one electron in each before you pair any."
+    },
+    {
+     "title": "Bond order",
+     "body": "Bond order = (bonding − antibonding) ÷ {{2|two}}. For O₂, (8 − 4) ÷ 2 = {{2|two}}, with {{2|two}} unpaired electrons.",
+     "say": "Bond order is the number of bonding electrons minus the number of antibonding electrons, divided by two. Oxygen has eight bonding and four antibonding valence electrons, so its bond order is two. Two of its electrons are unpaired, and that is why liquid oxygen sticks to a magnet."
+    },
+    {
+     "title": "Delocalized electrons",
+     "body": "In O₃, 3 bonds are shared by 2 places, so the average bond order is {{1.5}}. In benzene, the {{π|pi}} electrons spread around the whole ring.",
+     "say": "When one Lewis structure is not enough, the electrons are delocalized. In ozone, three bonds are shared by two places, so each has a bond order of one and a half. In benzene, the pi electrons spread around the whole ring, and all six carbon-carbon bonds are the same length."
+    },
+    {
+     "title": "Which model?",
+     "body": "For shape, use {{VSEPR}}. For σ and π bonds, use {{hybridization|hybrid orbitals|hybrids}}. For magnetism, use molecular {{orbital|orbitals}} theory.",
+     "say": "No single model does everything. For shape, use VSEPR. For sigma and pi bonds, use hybridization. For magnetism and bond order, use molecular orbital theory. Pick the simplest one that answers your question."
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "T",
+     "text": "I pour liquid oxygen between the poles of a strong magnet. What happens?"
+    },
+    {
+     "who": "S",
+     "text": "Nothing? All its electrons are paired in the Lewis structure."
+    },
+    {
+     "who": "T",
+     "text": "It sticks. And that tells us some of its electrons are not paired."
+    },
+    {
+     "who": "S",
+     "text": "So the Lewis structure is wrong?"
+    },
+    {
+     "who": "T",
+     "text": "It's incomplete. Molecular orbital theory fills in the rest. When two atomic orbitals combine, they make two molecular orbitals: a bonding one and an antibonding one."
+    },
+    {
+     "who": "S",
+     "text": "And the antibonding one is the one with the star."
+    },
+    {
+     "who": "T",
+     "text": "Right. Electrons in it work against the bond. Now fill them up for oxygen. It has 12 valence electrons."
+    },
+    {
+     "who": "S",
+     "text": "I start at the bottom, two in each. The last two go into the pi-star orbitals. There are two of those."
+    },
+    {
+     "who": "T",
+     "text": "With the same energy. So where do the two electrons go?"
+    },
+    {
+     "who": "S",
+     "text": "One in each. So they're unpaired, and that's why it sticks to the magnet."
+    },
+    {
+     "who": "T",
+     "text": "You just explained something the Lewis structure couldn't. What's the bond order?"
+    },
+    {
+     "who": "S",
+     "text": "Eight bonding minus four antibonding, divided by two. That's two. So it's still a double bond."
+    },
+    {
+     "who": "T",
+     "text": "Good. One more idea. In ozone, you can draw the double bond on the left or on the right. Which one is real?"
+    },
+    {
+     "who": "S",
+     "text": "Neither? It's somewhere in between."
+    },
+    {
+     "who": "T",
+     "text": "Yes. The pi electrons are delocalized, which means spread over all three atoms. Both bonds are the same length, with a bond order of one and a half."
+    },
+    {
+     "who": "S",
+     "text": "So for shape I use VSEPR, for sigma and pi I use hybridization, and for magnets I use molecular orbitals."
+    },
+    {
+     "who": "T",
+     "text": "That's the whole chapter. Pick the simplest model that answers the question."
+    }
+   ],
+   "mindmap": {
+    "label": "Molecular orbitals and delocalized bonding",
+    "part": "p7",
+    "children": [
+     {
+      "label": "Molecular orbitals",
+      "part": "p7",
+      "children": [
+       {
+        "label": "Bonding: lower energy",
+        "part": "p7"
+       },
+       {
+        "label": "Antibonding (*): higher, with a node",
+        "part": "p7"
+       },
+       {
+        "label": "σ₂ₚ and π₂ₚ switch after N₂",
+        "part": "p7"
+       }
+      ]
+     },
+     {
+      "label": "What they tell you",
+      "part": "p7",
+      "children": [
+       {
+        "label": "Bond order = (bonding − antibonding)/2",
+        "part": "p7"
+       },
+       {
+        "label": "Unpaired electrons: paramagnetic",
+        "part": "p7"
+       },
+       {
+        "label": "O₂ sticks to a magnet",
+        "part": "p7"
+       }
+      ]
+     },
+     {
+      "label": "Delocalized bonding",
+      "part": "p8",
+      "children": [
+       {
+        "label": "O₃ and CO₃²⁻: average bond order",
+        "part": "p8"
+       },
+       {
+        "label": "Benzene's π ring",
+        "part": "p8"
+       },
+       {
+        "label": "Choosing a model",
+        "part": "p8"
+       }
+      ]
+     }
+    ]
+   },
+   "quiz": [
+    {
+     "q": "What does an electron in an antibonding orbital do?",
+     "options": [
+      "It strengthens the bond.",
+      "It weakens the bond.",
+      "It has no effect on the bond.",
+      "It turns a σ bond into a π bond."
+     ],
+     "a": 1,
+     "why": "An antibonding orbital has a node between the nuclei and higher energy than the atomic orbitals, so electrons there work against the bond.",
+     "part": "p7"
+    },
+    {
+     "q": "What is the bond order of a species with 8 bonding and 6 antibonding valence electrons?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "7"
+     ],
+     "a": 1,
+     "why": "(8 − 6)/2 = 1. This is F₂.",
+     "part": "p7"
+    },
+    {
+     "q": "Why does He₂ not form a stable molecule?",
+     "options": [
+      "Its bond order is 0.",
+      "It has no electrons to share.",
+      "Helium has no orbitals.",
+      "Its bond order is 2, which is too strong."
+     ],
+     "a": 0,
+     "why": "Two electrons go into σ₁ₛ and two into σ*₁ₛ, so the bond order is (2 − 2)/2 = 0.",
+     "part": "p7"
+    },
+    {
+     "q": "Which molecule is attracted to a magnet?",
+     "options": [
+      "N₂",
+      "F₂",
+      "O₂",
+      "H₂"
+     ],
+     "a": 2,
+     "why": "O₂ has two unpaired electrons in its π* orbitals, so it is paramagnetic. The others have all of their electrons paired.",
+     "part": "p7"
+    },
+    {
+     "q": "O₂ has 12 valence electrons. Which change makes its bond shorter?",
+     "options": [
+      "Adding one electron to make O₂⁻",
+      "Adding two electrons to make O₂²⁻",
+      "Taking away one electron to make O₂⁺",
+      "None of these changes the bond."
+     ],
+     "a": 2,
+     "why": "The electron comes out of an antibonding π* orbital, so the bond order rises from 2 to 2.5 and the bond gets shorter.",
+     "part": "p7"
+    },
+    {
+     "q": "What is the average bond order of each N–O bond in NO₃⁻?",
+     "options": [
+      "1",
+      "1.33",
+      "1.5",
+      "2"
+     ],
+     "a": 1,
+     "why": "Each resonance structure has four bonds shared by three places: 4 ÷ 3 = 1.33.",
+     "part": "p8"
+    },
+    {
+     "q": "Which statement about the carbon–carbon bonds in benzene is correct?",
+     "options": [
+      "Three are short and three are long.",
+      "All six are as short as a C=C double bond.",
+      "All six are the same length, between a single and a double bond.",
+      "The double bonds switch places back and forth."
+     ],
+     "a": 2,
+     "why": "The π electrons are delocalized over the whole ring, so all six bonds are 140 pm.",
+     "part": "p8"
+    },
+    {
+     "q": "You want to know whether a small molecule is bent or linear. Which model is the simplest one that answers this?",
+     "options": [
+      "Molecular orbital theory",
+      "VSEPR",
+      "Valence bond theory",
+      "Resonance"
+     ],
+     "a": 1,
+     "why": "VSEPR predicts shape from a count of electron domains.",
+     "part": "p8"
+    }
+   ]
+  }
+ ],
  "parts": [
   {
    "id": "p1",
@@ -519,506 +1565,5 @@
     ]
    }
   }
- ],
- "quiz": [
-  {
-   "q": "How many electron domains are around the carbon atom in HCN (H–C≡N)?",
-   "options": [
-    "1",
-    "2",
-    "3",
-    "4"
-   ],
-   "a": 1,
-   "why": "The single bond is one domain and the triple bond is one domain. Carbon has no lone pairs.",
-   "part": "p1"
-  },
-  {
-   "q": "What is the molecular geometry of NF₃?",
-   "options": [
-    "Trigonal planar",
-    "Tetrahedral",
-    "T-shaped",
-    "Trigonal pyramidal"
-   ],
-   "a": 3,
-   "why": "Nitrogen has three bonds and one lone pair. The four domains are tetrahedral, and the three F atoms with N make a pyramid.",
-   "part": "p1"
-  },
-  {
-   "q": "Which has the smallest bond angle?",
-   "options": [
-    "CH₄",
-    "NH₃",
-    "H₂O",
-    "BF₃"
-   ],
-   "a": 2,
-   "why": "H₂O has two lone pairs squeezing its bonds, so its angle is 104.5°. NH₃ is 106.7°, CH₄ is 109.5°, and BF₃ is 120°.",
-   "part": "p1"
-  },
-  {
-   "q": "Xenon in XeF₄ has four bonds and two lone pairs. What is the molecular geometry?",
-   "options": [
-    "Tetrahedral",
-    "Square planar",
-    "Seesaw",
-    "Octahedral"
-   ],
-   "a": 1,
-   "why": "Six domains are octahedral. The two lone pairs sit across from each other, which leaves the four F atoms in a flat square.",
-   "part": "p1"
-  },
-  {
-   "q": "Which molecule has polar bonds but is nonpolar?",
-   "options": [
-    "H₂O",
-    "NH₃",
-    "CCl₄",
-    "CHCl₃"
-   ],
-   "a": 2,
-   "why": "The four C–Cl dipoles in CCl₄ point to the corners of a tetrahedron and cancel.",
-   "part": "p2"
-  },
-  {
-   "q": "Which statement about the two forms of C₂H₂Cl₂ with one Cl on each carbon is correct?",
-   "options": [
-    "Both are polar.",
-    "The cis form is polar and the trans form is not.",
-    "The trans form is polar and the cis form is not.",
-    "Neither is polar."
-   ],
-   "a": 1,
-   "why": "In the trans form, the two C–Cl dipoles point in opposite directions and cancel. In the cis form, they add.",
-   "part": "p2"
-  },
-  {
-   "q": "What is the strongest intermolecular force between CH₃OH molecules?",
-   "options": [
-    "Dispersion",
-    "Dipole–dipole, without hydrogen bonding",
-    "Hydrogen bonding",
-    "Ion–dipole"
-   ],
-   "a": 2,
-   "why": "CH₃OH has an H on oxygen, and oxygen has lone pairs, so the molecules hydrogen bond.",
-   "part": "p3"
-  },
-  {
-   "q": "Why does I₂ have a higher boiling point than Cl₂?",
-   "options": [
-    "I₂ is polar.",
-    "I₂ forms hydrogen bonds.",
-    "The I–I bond is stronger than the Cl–Cl bond.",
-    "I₂ has more electrons, so its dispersion forces are stronger."
-   ],
-   "a": 3,
-   "why": "Both are nonpolar. I₂ has 106 electrons and Cl₂ has 34, so I₂ is more polarizable. Boiling does not break the bonds inside the molecules.",
-   "part": "p3"
-  },
-  {
-   "q": "On the energy curve for two H atoms, what does the lowest point tell you?",
-   "options": [
-    "The bond length",
-    "The size of an H atom",
-    "The number of electrons",
-    "The dipole moment"
-   ],
-   "a": 0,
-   "why": "The atoms settle at the distance where the energy is lowest, 74 pm. That is the bond length.",
-   "part": "p4"
-  },
-  {
-   "q": "What is the hybridization of the central atom in SO₂ (two bonds and one lone pair on S)?",
-   "options": [
-    "sp",
-    "sp²",
-    "sp³",
-    "sp³d"
-   ],
-   "a": 1,
-   "why": "Three electron domains need three hybrid orbitals: one s and two p.",
-   "part": "p5"
-  },
-  {
-   "q": "When one s orbital and three p orbitals are mixed, how many hybrid orbitals form?",
-   "options": [
-    "1",
-    "2",
-    "3",
-    "4"
-   ],
-   "a": 3,
-   "why": "You always get back as many orbitals as you mix.",
-   "part": "p5"
-  },
-  {
-   "q": "How many σ bonds and π bonds are in propene, CH₃–CH=CH₂?",
-   "options": [
-    "8 σ and 1 π",
-    "7 σ and 2 π",
-    "9 σ and 0 π",
-    "6 σ and 1 π"
-   ],
-   "a": 0,
-   "why": "There are six C–H bonds and two carbon–carbon connections, so 8 σ. The double bond adds 1 π.",
-   "part": "p6"
-  },
-  {
-   "q": "Why can't one end of ethylene, C₂H₄, spin freely compared with the other end?",
-   "options": [
-    "The C–H bonds are too short.",
-    "Turning it would break the overlap that makes the π bond.",
-    "Ethylene is polar.",
-    "The σ bond cannot turn."
-   ],
-   "a": 1,
-   "why": "The two p orbitals have to stay parallel to overlap. A σ bond alone could turn.",
-   "part": "p6"
-  },
-  {
-   "q": "What is the bond order of a species with 8 bonding and 6 antibonding valence electrons?",
-   "options": [
-    "0",
-    "1",
-    "2",
-    "7"
-   ],
-   "a": 1,
-   "why": "(8 − 6)/2 = 1. This is F₂.",
-   "part": "p7"
-  },
-  {
-   "q": "Which molecule is attracted to a magnet?",
-   "options": [
-    "N₂",
-    "F₂",
-    "O₂",
-    "H₂"
-   ],
-   "a": 2,
-   "why": "O₂ has two unpaired electrons in its π* orbitals, so it is paramagnetic. The others have all of their electrons paired.",
-   "part": "p7"
-  },
-  {
-   "q": "What is the average bond order of each N–O bond in NO₃⁻?",
-   "options": [
-    "1",
-    "1.33",
-    "1.5",
-    "2"
-   ],
-   "a": 1,
-   "why": "Each resonance structure has four bonds shared by three places: 4 ÷ 3 = 1.33.",
-   "part": "p8"
-  }
- ],
- "slides": [
-  {
-   "title": "From flat drawings to shapes",
-   "body": "Electron domains around a central atom {{repel|push away}} each other. A double bond counts as {{1|one}} domain. A lone pair counts as {{1|one}} domain.",
-   "say": "A Lewis structure is flat, but molecules are not. The VSEPR model says that groups of electrons around a central atom repel each other and spread out. Each lone pair is one group, and each bond is one group, even if it is a double or triple bond."
-  },
-  {
-   "title": "Five starting shapes",
-   "body": "2 domains: {{linear}}, 180°. 3 domains: {{trigonal planar}}, 120°. 4 domains: {{tetrahedral}}, 109.5°. 5 domains: trigonal {{bipyramidal}}. 6 domains: {{octahedral}}.",
-   "say": "The number of domains gives you the starting shape. Two is linear. Three is trigonal planar. Four is tetrahedral. Five is trigonal bipyramidal. Six is octahedral."
-  },
-  {
-   "title": "Lone pairs change the name",
-   "body": "With four domains: CH₄ is tetrahedral, NH₃ is trigonal {{pyramidal}}, and H₂O is {{bent}}. Lone pairs make the bond angles {{smaller|shrink|less}}.",
-   "say": "Lone pairs push on the atoms, but we leave them out of the name. Methane is tetrahedral. Ammonia has one lone pair, so it is trigonal pyramidal. Water has two, so it is bent. Lone pairs take up more room than bonds, so the bond angles get smaller."
-  },
-  {
-   "title": "Polar or nonpolar?",
-   "body": "CO₂ is {{nonpolar}} because its bond dipoles {{cancel}}. H₂O is {{polar}} because it is bent.",
-   "say": "Polar bonds do not always make a polar molecule. In carbon dioxide, two equal dipoles point in opposite directions and cancel. In water, the molecule is bent, so the dipoles add."
-  },
-  {
-   "title": "Between the molecules",
-   "body": "Every molecule has {{dispersion|london dispersion|london}} forces. Polar molecules also have {{dipole–dipole|dipole-dipole|dipole dipole}} forces. Hydrogen bonding needs an H on N, {{O|oxygen}}, or {{F|fluorine}}.",
-   "say": "Intermolecular forces act between molecules. Every molecule has dispersion forces. Polar molecules add dipole-dipole forces. If a hydrogen is attached to nitrogen, oxygen, or fluorine, the molecules can hydrogen bond, and the boiling point goes up."
-  },
-  {
-   "title": "Why bonds form",
-   "body": "In valence bond theory, two orbitals {{overlap}} and share two electrons with {{opposite}} spins. For H₂ the energy is lowest at {{74}} pm.",
-   "say": "In valence bond theory, a bond forms when an orbital on one atom overlaps an orbital on another, and the two share a pair of electrons with opposite spins. For hydrogen, the energy is lowest when the nuclei are 74 picometers apart. That is the bond length."
-  },
-  {
-   "title": "Hybrid orbitals",
-   "body": "2 domains: {{sp}}. 3 domains: {{sp2|sp²}}. 4 domains: {{sp3|sp³}}. You get back as many orbitals as you {{mix|mixed}}.",
-   "say": "To explain shapes like methane's, we mix atomic orbitals into hybrid orbitals. Count the electron domains. Two domains is s p. Three is s p two. Four is s p three. However many orbitals you mix, you get that many back."
-  },
-  {
-   "title": "Sigma and pi",
-   "body": "A single bond is 1 {{σ|sigma}}. A double bond is 1 σ and {{1|one}} π. A triple bond is 1 σ and {{2|two}} π.",
-   "say": "A sigma bond is end-to-end overlap. A pi bond is side-by-side overlap of two p orbitals. The first bond between two atoms is always sigma. Any extra bonds are pi. A pi bond cannot twist without breaking."
-  },
-  {
-   "title": "Molecular orbitals",
-   "body": "Two atomic orbitals make one {{bonding}} and one {{antibonding}} orbital. An antibonding orbital has a {{node}} between the nuclei.",
-   "say": "In molecular orbital theory, orbitals belong to the whole molecule. Two atomic orbitals combine to make two molecular orbitals. The bonding one is lower in energy and holds the atoms together. The antibonding one is higher in energy and has a node between the nuclei."
-  },
-  {
-   "title": "Bond order",
-   "body": "Bond order = (bonding − antibonding) ÷ {{2|two}}. For O₂, (8 − 4) ÷ 2 = {{2|two}}, with {{2|two}} unpaired electrons.",
-   "say": "Bond order is the number of bonding electrons minus the number of antibonding electrons, divided by two. Oxygen has eight bonding and four antibonding valence electrons, so its bond order is two. Two of its electrons are unpaired, and that is why liquid oxygen sticks to a magnet."
-  },
-  {
-   "title": "Delocalized electrons",
-   "body": "In O₃, 3 bonds are shared by 2 places, so the average bond order is {{1.5}}. In benzene, the {{π|pi}} electrons spread around the whole ring.",
-   "say": "When one Lewis structure is not enough, the electrons are delocalized. In ozone, three bonds are shared by two places, so each has a bond order of one and a half. In benzene, the pi electrons spread around the whole ring, and all six carbon-carbon bonds are the same length."
-  }
- ],
- "dialogue": [
-  {
-   "who": "T",
-   "text": "Here's a question to start. Carbon dioxide and water both have three atoms and two polar bonds. Water is a liquid at room temperature and carbon dioxide is a gas. Why?"
-  },
-  {
-   "who": "S",
-   "text": "Is it because water is heavier?"
-  },
-  {
-   "who": "T",
-   "text": "It's actually lighter: 18 grams per mole compared with 44. The answer is shape."
-  },
-  {
-   "who": "S",
-   "text": "Okay. So how do I find the shape?"
-  },
-  {
-   "who": "T",
-   "text": "Count the electron domains on the central atom. In carbon dioxide, carbon has two double bonds and no lone pairs."
-  },
-  {
-   "who": "S",
-   "text": "So four domains, because two double bonds is four bonds."
-  },
-  {
-   "who": "T",
-   "text": "That's the most common mistake in the chapter. A double bond is one domain, because all four of its electrons sit in the same place. So how many?"
-  },
-  {
-   "who": "S",
-   "text": "Two. So it's linear."
-  },
-  {
-   "who": "T",
-   "text": "Right. Now water. Oxygen has two bonds and two lone pairs."
-  },
-  {
-   "who": "S",
-   "text": "Four domains, so it's tetrahedral."
-  },
-  {
-   "who": "T",
-   "text": "The electron-domain geometry is tetrahedral. But what shape do the atoms make?"
-  },
-  {
-   "who": "S",
-   "text": "There are only two hydrogens, so bent. I see, the lone pairs push, but they're not in the name."
-  },
-  {
-   "who": "T",
-   "text": "Exactly. Because water is bent, its two bond dipoles add, and the molecule is polar. In carbon dioxide they point in opposite directions and cancel."
-  },
-  {
-   "who": "S",
-   "text": "And polar molecules stick together better."
-  },
-  {
-   "who": "T",
-   "text": "Yes, and water does even better than that. It has hydrogen on oxygen, so it can hydrogen bond."
-  },
-  {
-   "who": "S",
-   "text": "Wait. When water boils, do the hydrogen bonds break, or the bonds to oxygen?"
-  },
-  {
-   "who": "T",
-   "text": "Only the attractions between molecules. The molecules stay whole. If the bonds to oxygen broke, you'd have a kettle full of hydrogen gas."
-  },
-  {
-   "who": "S",
-   "text": "Good to know. Next is hybridization, and honestly it feels made up."
-  },
-  {
-   "who": "T",
-   "text": "It's a model. We start with one s and three p orbitals and mix them into four equal ones, because that matches what we measure for methane: four identical bonds at 109.5 degrees."
-  },
-  {
-   "who": "S",
-   "text": "So I count domains again? Four domains, s p three?"
-  },
-  {
-   "who": "T",
-   "text": "That's all there is to it. Three domains is s p two, and two domains is s p. Whatever p orbitals you didn't mix can make pi bonds."
-  },
-  {
-   "who": "S",
-   "text": "So a double bond is one sigma and one pi, and a triple bond is one sigma and two pi."
-  },
-  {
-   "who": "T",
-   "text": "Perfect. One more. I pour liquid oxygen between the poles of a magnet. What happens?"
-  },
-  {
-   "who": "S",
-   "text": "Nothing? All its electrons are paired in the Lewis structure."
-  },
-  {
-   "who": "T",
-   "text": "It sticks. In molecular orbital theory, the last two electrons go into two separate pi-star orbitals, one in each. They're unpaired."
-  },
-  {
-   "who": "S",
-   "text": "So the Lewis structure was wrong?"
-  },
-  {
-   "who": "T",
-   "text": "It was incomplete. It got the double bond right and the magnetism wrong. Every model in this chapter is good at something. Your job is to pick the simplest one that answers the question."
-  },
-  {
-   "who": "S",
-   "text": "Shape, use VSEPR. Sigma and pi, use hybridization. Magnets, use molecular orbitals."
-  },
-  {
-   "who": "T",
-   "text": "That's the whole chapter. Now go try the practice problems."
-  }
- ],
- "mindmap": {
-  "label": "Shape and bonding",
-  "part": "p1",
-  "children": [
-   {
-    "label": "Shape (VSEPR)",
-    "part": "p1",
-    "children": [
-     {
-      "label": "Count electron domains",
-      "part": "p1"
-     },
-     {
-      "label": "Domain vs. molecular geometry",
-      "part": "p1"
-     },
-     {
-      "label": "Lone pairs shrink angles",
-      "part": "p1"
-     }
-    ]
-   },
-   {
-    "label": "Polarity",
-    "part": "p2",
-    "children": [
-     {
-      "label": "Bond dipoles add like arrows",
-      "part": "p2"
-     },
-     {
-      "label": "Symmetry cancels them",
-      "part": "p2"
-     }
-    ]
-   },
-   {
-    "label": "Between molecules",
-    "part": "p3",
-    "children": [
-     {
-      "label": "Dispersion: all molecules",
-      "part": "p3"
-     },
-     {
-      "label": "Dipole–dipole: polar",
-      "part": "p3"
-     },
-     {
-      "label": "H bonds: H on N, O, or F",
-      "part": "p3"
-     },
-     {
-      "label": "Ion–dipole",
-      "part": "p3"
-     }
-    ]
-   },
-   {
-    "label": "Valence bond theory",
-    "part": "p4",
-    "children": [
-     {
-      "label": "Orbitals overlap",
-      "part": "p4"
-     },
-     {
-      "label": "Lowest energy = bond length",
-      "part": "p4"
-     }
-    ]
-   },
-   {
-    "label": "Hybridization",
-    "part": "p5",
-    "children": [
-     {
-      "label": "sp, sp², sp³",
-      "part": "p5"
-     },
-     {
-      "label": "Domains = orbitals mixed",
-      "part": "p5"
-     },
-     {
-      "label": "σ and π bonds",
-      "part": "p6"
-     },
-     {
-      "label": "π bonds cannot twist",
-      "part": "p6"
-     }
-    ]
-   },
-   {
-    "label": "Molecular orbitals",
-    "part": "p7",
-    "children": [
-     {
-      "label": "Bonding and antibonding",
-      "part": "p7"
-     },
-     {
-      "label": "Bond order",
-      "part": "p7"
-     },
-     {
-      "label": "O₂ is paramagnetic",
-      "part": "p7"
-     }
-    ]
-   },
-   {
-    "label": "Delocalized bonding",
-    "part": "p8",
-    "children": [
-     {
-      "label": "Resonance: O₃, CO₃²⁻",
-      "part": "p8"
-     },
-     {
-      "label": "Benzene's π ring",
-      "part": "p8"
-     },
-     {
-      "label": "Choosing a model",
-      "part": "p8"
-     }
-    ]
-   }
-  ]
- }
+ ]
 }
