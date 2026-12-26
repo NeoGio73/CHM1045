@@ -1,170 +1,7 @@
 'use strict';
 /* ============================================================
-   Chapter 1 problems. No page elements are used in this file,
-   so test.js can run it on its own.
+   Chapter 1 problems
    ============================================================ */
-
-/* ---------- Units: [as shown, as read aloud] ---------- */
-const UNITS = {
-  Tm:['Tm','terameters'], Gm:['Gm','gigameters'], Mm:['Mm','megameters'], km:['km','kilometers'], m:['m','meters'], cm:['cm','centimeters'], mm:['mm','millimeters'],
-  um:['µm','micrometers'], nm:['nm','nanometers'], pm:['pm','picometers'],
-  kg:['kg','kilograms'], g:['g','grams'], mg:['mg','milligrams'], ug:['µg','micrograms'],
-  L:['L','liters'], dL:['dL','deciliters'], mL:['mL','milliliters'], uL:['µL','microliters'],
-  s:['s','seconds'], ms:['ms','milliseconds'], us:['µs','microseconds'], min:['min','minutes'], h:['h','hours'],
-  in:['in','inches'], ft:['ft','feet'], mi:['mi','miles'], lb:['lb','pounds'], gal:['gal','gallons'], drop:['drops','drops'],
-  m2:['m<sup>2</sup>','square meters'], cm2:['cm<sup>2</sup>','square centimeters'],
-  m3:['m<sup>3</sup>','cubic meters'], cm3:['cm<sup>3</sup>','cubic centimeters'], ft3:['ft<sup>3</sup>','cubic feet'], in3:['in<sup>3</sup>','cubic inches'],
-  C:['°C','degrees Celsius'], F:['°F','degrees Fahrenheit'], K:['K','kelvins']
-};
-const uh = u => UNITS[u][0], uw = u => UNITS[u][1];
-const unitH = (t,b) => uh(t)+(b ? '/'+uh(b) : '');
-const unitW = (t,b) => uw(t)+(b ? ' per '+uw(b).replace(/^cubic (\w+)s$/,'cubic $1').replace(/^feet$/,'foot').replace(/s$/,'') : '');
-
-/* ---------- Numbers ---------- */
-const minus = s => String(s).replace(/^-/,'−');
-const sciH = (m,e) => m+' × 10<sup>'+minus(e)+'</sup>';
-// A number written as text ('2.54' or '1e-3'), ready to show, to read aloud and to use.
-function N(s){
-  s=String(s);
-  const p=s.split('e');
-  return p.length>1 ? {v:Number(s), h:sciH(p[0],p[1]), w:p[0]+' times 10 to the '+p[1].replace('-','minus ')}
-                    : {v:Number(s), h:minus(s), w:s.replace(/^-/,'minus ')};
-}
-// x with n significant figures, in a form where every digit's meaning is clear.
-function sigS(x,n){
-  if(x===0) return '0';
-  const e=Number(Number(x).toExponential(n-1).split('e')[1]);
-  const s=Number(x).toPrecision(n);
-  if(e<-3 || e>=n || (s.indexOf('.')<0 && /0$/.test(s) && n>1)){ const p=Number(x).toExponential(n-1).split('e'); return p[0]+'e'+Number(p[1]); }
-  return s;
-}
-const sig = (x,n) => N(sigS(x,n)).h;
-const pick = a => a[Math.floor(Math.random()*a.length)];
-const rint = (a,b) => a+Math.floor(Math.random()*(b-a+1));
-function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=rint(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-// Text with exactly n clear significant figures and no power of ten, or null.
-function fmtN(v,n){
-  const s=Number(v).toPrecision(n);
-  if(s.indexOf('e')>=0 || (s.indexOf('.')<0 && /0$/.test(s))) return null;
-  return s;
-}
-function gN(lo,hi,n){ for(;;){ const s=fmtN(lo+(hi-lo)*Math.random(),n||3); if(s && Number(s)>=lo && Number(s)<=hi) return s; } }
-// How many significant figures a written number has (no ambiguous trailing zeros are ever passed in).
-function countSF(s){
-  s=String(s).split('e')[0].replace('-','');
-  return s.indexOf('.')>=0 ? s.replace('.','').replace(/^0+/,'').length : s.replace(/^0+/,'').length;
-}
-const decimals = s => { const i=String(s).indexOf('.'); return i<0 ? 0 : String(s).length-i-1; };
-const numWord = n => ['zero','one','two','three','four','five','six','seven','eight'][n] || String(n);
-const plural = (n,w) => numWord(n)+' '+w+(n===1?'':'s');
-const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
-// True when a rounding step would land exactly on a 5 (those problems are thrown away).
-function isTie(x,n){ const e=Math.floor(Math.log10(Math.abs(x)))-n+1, q=Math.abs(x)/Math.pow(10,e); return Math.abs(q-Math.floor(q)-0.5)<1e-6; }
-
-/* ---------- Small HTML builders ---------- */
-const sr = t => '<span class="sr">'+t+'</span>';
-const frac = (t,b) => '<span class="frac"><span class="t">'+t+'</span><span class="b">'+b+'</span></span>';
-const XOP = '<span class="op" aria-hidden="true">×</span>';
-const PH = '<span class="ph" role="img" aria-label="blank">?</span>';
-const cx = t => '<span class="cx">'+t+'</span>';
-const lab = t => '<p class="helplab">'+t+'</p>';
-const txt = t => '<p class="helptext">'+t+'</p>';
-const blankIn = (k,label,wide) => '<input class="blank'+(wide?' wide':'')+'" data-k="'+k+'" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="'+label+'">';
-const row = inner => '<div class="chain">'+inner+'</div>';
-// Math that is only looked at: shown as symbols, read aloud as words.
-const mrow = (inner,words) => '<div class="chain">'+sr(words)+'<span class="vis" aria-hidden="true">'+inner+'</span></div>';
-const q = s => '<span class="qty">'+s+'</span>';
-const eqs = s => '<span class="op">=</span>'+s;
-const solWrap = (items,note) => '<div class="solution"><h3>Worked solution</h3><ol>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ol>'+(note ? '<p class="note">'+note+'</p>' : '')+'</div>';
-const SCI_NOTE = 'To type a power of ten, enter 7.5 × 10<sup>−6</sup> as <b>7.5e-6</b> or <b>7.5 x 10^-6</b>.';
-
-/* ---------- Unit chains ---------- */
-// One conversion factor. p = 2 or 3 squares or cubes the whole fraction. exact: a definition.
-function fac(nt,ut,nb,ub,o){
-  o=o||{};
-  return {t:N(nt), ut, b:N(nb), ub, p:o.p||1, blank:o.blank!==false, why:o.why||'', kind:o.kind||'unit'};
-}
-const tok = (u,p) => p>1 ? u+p : u;
-const PREFIX = {T:12,G:9,M:6,k:3,d:-1,c:-2,m:-3,u:-6,n:-9,p:-12};
-const PNAME = {T:'tera',G:'giga',M:'mega',k:'kilo',d:'deci',c:'centi',m:'milli',u:'micro',n:'nano',p:'pico'};
-const baseOf = u => u.length>1 && PREFIX[u[0]]!==undefined ? u.slice(1) : u;
-const pre = u => baseOf(u)===u ? '' : u[0];
-// Prefixed unit to base unit, or back, the way the slides write it: 1 mm = 1 × 10^-3 m.
-const toBase = u => fac('1e'+PREFIX[pre(u)], baseOf(u), '1', u, {why:PNAME[pre(u)]+' means 1 × 10<sup>'+minus(PREFIX[pre(u)])+'</sup>'});
-const fromBase = u => fac('1', u, '1e'+PREFIX[pre(u)], baseOf(u), {why:PNAME[pre(u)]+' means 1 × 10<sup>'+minus(PREFIX[pre(u)])+'</sup>'});
-const K1000 = {kmFromM:()=>fac('1','km','1000','m'), mFromCm:p=>fac('1','m','100','cm',{p}), cmFromM:p=>fac('100','cm','1','m',{p}), LfromML:()=>fac('1','L','1000','mL'), mLfromL:()=>fac('1000','mL','1','L'), kgFromG:()=>fac('1','kg','1000','g')};
-
-function chainMath(C, mode){
-  const live=mode==='live', full=mode==='full', keep=[C.end.t,C.end.b];
-  const u=(t,shown)=> full && keep.indexOf(t)<0 ? cx(shown) : shown;
-  const num=(o,k,label)=> o.v===1 && o.h==='1' ? '1' : live ? blankIn(k,label,o.h.indexOf('sup')>0) : mode==='ph' ? PH : o.h;
-  const side=(o,un,p,k)=>{ const inner=num(o,k,'number of '+uw(un)+(p>1 ? ' inside the parentheses' : ''))+' '+u(tok(un,p),uh(un));
-    return p>1 ? '('+inner+')<sup>'+p+'</sup>' : inner; };
-  const s=C.start;
-  let out = s.b ? frac(s.t.h+' '+u(s.ut,uh(s.ut)), s.b.h+' '+u(s.ub,uh(s.ub))) : q(s.t.h+' '+u(s.ut,uh(s.ut)));
-  let words = s.b ? 'the fraction '+s.t.w+' '+uw(s.ut)+' over '+s.b.w+' '+uw(s.ub) : s.t.w+' '+uw(s.ut);
-  const pw = p => p===3 ? ' cubed' : p===2 ? ' squared' : '';
-  C.factors.forEach((f,i)=>{
-    out+=XOP+frac(side(f.t,f.ut,f.p,'t'+i), side(f.b,f.ub,f.p,'b'+i));
-    const W=(o,un)=> (f.p>1 ? 'the quantity ' : '')+((mode==='ph' && o.h!=='1') ? 'blank' : o.w)+' '+uw(un)+pw(f.p);
-    words+=' times the fraction '+W(f.t,f.ut)+' over '+W(f.b,f.ub);
-  });
-  const an = full ? sig(C.ans,C.sf) : '?', anw = full ? N(sigS(C.ans,C.sf)).w : 'what';
-  out+='<span class="grp"><span class="op">=</span><span class="qty'+(full?' ans-final':'')+'">'+an+' '+unitH(C.end.t,C.end.b)+'</span></span>';
-  words+=' equals '+anw+' '+unitW(C.end.t,C.end.b)+'.';
-  if(full){
-    const gone=[]; const add=t=>{ if(keep.indexOf(t)<0 && gone.indexOf(uw(t))<0) gone.push(uw(t)); };
-    add(s.ut); if(s.b) add(s.ub); C.factors.forEach(f=>{ add(tok(f.ut,f.p)); add(tok(f.ub,f.p)); });
-    words+=' Units that cancel: '+gone.join(', ')+'.';
-  }
-  return live ? row(out) : mrow(out,words);
-}
-const node = (t,c) => '<li class="rn '+c+'">'+t+'</li>';
-const ARR = '<li class="rs" aria-hidden="true">→</li>';
-// Follow the units through the chain. Throws if a factor does not cancel anything.
-function track(start,factors){
-  let top=start.ut, bot=start.b ? start.ub : null; const T=[top], B=bot?[bot]:[];
-  factors.forEach(f=>{
-    const a=tok(f.ut,f.p), b=tok(f.ub,f.p);
-    if(b===top){ top=a; T.push(a); } else if(bot && a===bot){ bot=b; B.push(b); } else throw new Error('factor does not cancel: '+a+'/'+b+' after '+top+'/'+bot);
-  });
-  return {top,bot,T,B};
-}
-function routeHTML(tr){
-  const line=(L,name)=>'<ol class="route" aria-label="'+name+'">'+L.map((u,i)=>node(uh(u), i===0 ? 'a' : i===L.length-1 ? 'b' : 'c')).join(ARR)+'</ol>';
-  if(tr.B.length>1) return '<p class="rlab">On top</p>'+line(tr.T,'Route for the unit on top')+'<p class="rlab">On the bottom</p>'+line(tr.B,'Route for the unit on the bottom');
-  return line(tr.T,'Route');
-}
-function chainProblem(o){
-  const tr=track(o.start,o.factors), C={start:o.start, factors:o.factors, end:{t:tr.top,b:tr.bot}, sf:o.sf||countSF(o.start.s)};
-  const r=f=>Math.pow(f.t.v/f.b.v,f.p); let v=o.start.t.v/(o.start.b ? o.start.b.v : 1); const part=[];
-  o.factors.forEach(f=>{ v*=r(f); part.push(v); }); C.ans=v;
-  const err=[], n=o.factors.length;
-  o.factors.forEach(f=>{ if(f.p>1){ const one=f.t.v/f.b.v; err.push({value:v/Math.pow(one,f.p-1), msg:'It looks like '+(f.p===3?'a cubed':'a squared')+' unit got a plain factor. '+(f.p===3?'Cube':'Square')+' everything inside the parentheses, the number as well as the unit.'}); } });
-  o.factors.forEach(f=>{ const x=r(f), a=uh(f.ut), b=uh(f.ub); if(Math.abs(x-1)>1e-9){
-    err.push({value:v/(x*x), msg:'One factor looks upside down. Check the one with '+a+' and '+b+': the unit you want to lose goes on the opposite side from where it is now.'}); } });
-  o.factors.forEach((f,i)=>{ if(i<n-1){ const t2=track(o.start,o.factors.slice(0,i+1)); err.push({value:part[i], msg:'That is the value in '+unitH(t2.top,t2.bot)+'. Keep going until only '+unitH(tr.top,tr.bot)+' is left.'}); } });
-  o.factors.forEach(f=>{ const x=r(f); if(n>1 && Math.abs(x-1)>1e-9) err.push({value:v/x, msg:'One step seems to be missing: the factor that connects '+uh(f.ub)+' and '+uh(f.ut)+'.'}); });
-  (o.errors||[]).forEach(e=>err.push(e));
-  const U=unitH(tr.top,tr.bot), show=sig(v,C.sf)+' '+U;
-  const P={type:'num', label:o.label||'Your answer', unit:U, unitW:unitW(tr.top,tr.bot), answer:v, sf:C.sf, sfWhy:o.sfWhy||'the same as the measured value you started with', errors:cleanErr(err,v), show,
-    generic:o.generic||'Not yet. Write each factor so the unit you want to lose cancels, then multiply across the top and divide by everything on the bottom.'};
-  const blanks={}; o.factors.forEach((f,i)=>{ if(!(f.t.h==='1')) blanks['t'+i]={want:f.t.v,f,u:f.ut}; if(!(f.b.h==='1')) blanks['b'+i]={want:f.b.v,f,u:f.ub}; });
-  const facts=o.factors.filter(f=>f.why).map(f=>f.why).filter((x,i,a)=>a.indexOf(x)===i);
-  const blankMsg=got=>{ for(const k in got){ const g=got[k]; if(g && !g.empty && !g.good){ const f=blanks[k].f;
-      if(Math.abs(g.v*blanks[k].want-1)<1e-6 && f.kind==='unit') return 'That power of ten has the wrong sign. '+cap(f.why)+'.';
-      return 'Check the number next to <b>'+uh(blanks[k].u)+'</b>. '+eqText(f); } } return ''; };
-  const route=routeHTML(tr);
-  const note=o.note||null;
-  return {kind:o.kind, type:o.type, key:o.key, ctx:o.ctx, facts:o.facts||null, note, question:o.question, parts:[P], blanks, blankMsg, C,
-    guided:lab('Your route')+route+lab('Fill in the blanks, then calculate. The units are already arranged so that they cancel.')+chainMath(C,'live'),
-    hints:[lab('Hint 1: your route')+route+(o.hint ? txt(o.hint) : facts.length ? txt(cap(facts.join('; '))+'.') : ''), lab('Hint 2: the setup')+chainMath(C,'ph')],
-    solution:solWrap(['<b>Map the route.</b>'+route+(facts.length ? txt(cap(facts.join('; '))+'.') : ''), '<b>Write one factor for each step.</b> The lines show the units that cancel.'+chainMath(C,'full'),
-      '<b>Round.</b> '+(C.sf ? cap(plural(C.sf,'significant figure'))+', '+P.sfWhy+': <b>'+show+'</b>.' : '')].concat(o.sense ? ['<b>Does it make sense?</b> '+(typeof o.sense==='function' ? o.sense(v) : o.sense)] : []), o.solNote||'')};
-}
-const eqText = f => (f.kind==='density' ? 'The density is ' : 'Remember: ')+(f.b.h==='1' ? f.b.h+' '+uh(f.ub)+' = '+f.t.h+' '+uh(f.ut) : f.t.h+' '+uh(f.ut)+' = '+f.b.h+' '+uh(f.ub))+'.';
-const cleanErr = (e,ans) => e.filter((x,i,a)=> isFinite(x.value) && Math.abs(x.value-ans)/Math.abs(ans)>0.02 && a.findIndex(y=>Math.abs(y.value-x.value)<=0.011*Math.abs(x.value))===i);
-const start = (s,ut,b,ub) => ({s:String(s), t:N(s), ut, b:b?N(b):null, ub:ub||null});
 
 /* ---------- 1. Units and prefixes ---------- */
 // [sentence with {}, given unit, low, high, wanted units]
@@ -185,11 +22,11 @@ function makePrefix(prev){
   const back=to===base && Math.random()<0.4;      // start from the base unit instead
   if(back){
     const v=sigS(Number(s)*Math.pow(10,PREFIX[pre(c[1])]),3), st=start(v,base);
-    return chainProblem({kind:'prefix',type:'prefix',key:c[0],ctx:'Section 1.2',question:c[0].replace('{}','<b>'+N(v).h+' '+uh(base)+'</b>')+' What is that in '+uw(c[1])+'?',start:st,factors:[fromBase(c[1])],sf:3,note:SCI_NOTE,sense:PSENSE(base,c[1])});
+    return chainProblem({kind:'prefix',type:'prefix',key:c[0],ctx:'Section 1.2',question:c[0].replace('{}','<b>'+N(v).h+' '+uh(base)+'</b>')+' What is that in '+uw(c[1])+'?',start:st,factors:[fromBase(c[1])],sf:3,note:SCI_NOTE,sense:PSENSE(base,c[1]),sub:'back'});
   }
   const F=to===base ? [toBase(c[1])] : [toBase(c[1]),fromBase(to)];
   return chainProblem({kind:'prefix',type:'prefix',key:c[0],ctx:'Section 1.2',question:c[0].replace('{}','<b>'+s+' '+uh(c[1])+'</b>')+' What is that in '+uw(to)+'?',start:start(s,c[1]),factors:F,sf:3,note:SCI_NOTE,
-    hint:to===base ? '' : 'There are two prefixes here, so go through the base unit, '+uw(base)+'. '+F.map(f=>cap(f.why)).join('. ')+'.', sense:PSENSE(c[1],to)});
+    hint:to===base ? '' : 'There are two prefixes here, so go through the base unit, '+uw(base)+'. '+F.map(f=>cap(f.why)).join('. ')+'.', sense:PSENSE(c[1],to),sub:to===base?'one':'two'});
 }
 const PSENSE=(a,b)=>{ const A=pre(a)?PREFIX[pre(a)]:0, B=pre(b)?PREFIX[pre(b)]:0; return B<A ? 'A '+uw(b).replace(/s$/,'')+' is smaller than a '+uw(a).replace(/s$/,'')+', so it takes more of them. The number should go up, and it does.' : 'A '+uw(b).replace(/s$/,'')+' is larger than a '+uw(a).replace(/s$/,'')+', so it takes fewer of them. The number should go down, and it does.'; };
 function makeCompare(){
@@ -258,7 +95,7 @@ function makeTemp(prev){
   const blanks={}; if(from==='K'||to==='K') blanks.z={want:273.15,tol:0.0006}; if(from==='F'||to==='F'){ blanks.o={want:32}; blanks.n5={want:5}; blanks.n9={want:9}; }
   const blankMsg=g=>{ const bad=k=>g[k]&&!g[k].empty&&!g[k].good; if(bad('o')) return 'Water freezes at 0 °C and at 32 °F. That is the number to use here.'; if(bad('n5')||bad('n9')) return 'A change of 5 °C is the same as a change of 9 °F.'; if(bad('z')) return 'The Celsius and kelvin scales differ by 273.15.'; return ''; };
   const which = two ? 'There is no single equation from '+(from==='K'?'kelvins to Fahrenheit':'Fahrenheit to kelvins')+'. Go through Celsius: two steps.' : from==='K'||to==='K' ? 'The Celsius and kelvin scales have degrees of the same size. Only the zero is different.' : 'The Celsius and Fahrenheit scales have a different zero and a different size of degree, so two numbers are needed: 32 and the fraction 9/5 or 5/9.';
-  return {kind:'temp',type:'temp',key:c[0],ctx:'Section 1.2',question:c[0].replace('{}','<b>'+G+'</b>')+' What is that in '+TW[to]+', to the nearest whole number?',parts:[P],blanks,blankMsg,note:null,
+  return {kind:'temp',type:'temp',key:c[0],sub:two?'two':from+to,ctx:'Section 1.2',question:c[0].replace('{}','<b>'+G+'</b>')+' What is that in '+TW[to]+', to the nearest whole number?',parts:[P],blanks,blankMsg,note:null,
     guided:steps.map((s,i)=>lab((two?'Step '+(i+1)+': ':'')+s.name)+s.live).join(''),
     hints:[lab('Hint 1')+txt(which), lab('Hint 2: the setup')+steps.map(s=>s.ph).join('')],
     solution:solWrap(steps.map(s=>'<b>'+s.name+'.</b>'+s.full).concat(two?['<b>Round once, at the end:</b> '+P.show+'.']:[]), from==='F'||to==='F' ? 'The 32, the 9, and the 5 are exact.' : 'Adding or subtracting 273 is fine here, because the temperature is given to a whole number.')};
@@ -380,7 +217,7 @@ function sfAdd(){
   if(!sub) P.errors.push({value:Math.abs(Number(a)-Number(b)),msg:'It looks like you subtracted.'}); else P.errors.push({value:Number(a)+Number(b),msg:'It looks like you added.'});
   const dpt=n=>n===0?'no decimal places':plural(n,'decimal place');
   const col='<table class="sum"><caption class="sr">'+(sub?'Subtraction':'Addition')+' set up in columns</caption><tbody><tr><th scope="row">'+(sub?'Start with':'First')+'</th><td>'+pad(a,mx)+' '+u+'</td><td>'+dpt(da)+'</td></tr><tr><th scope="row">'+(sub?'Subtract':'Add')+'</th><td>'+(sub?'− ':'+ ')+pad(b,mx)+' '+u+'</td><td>'+dpt(db)+'</td></tr><tr class="tot"><th scope="row">Calculator</th><td>'+pad(rawS,mx)+' '+u+'</td><td>round to '+dpt(k)+'</td></tr></tbody></table>';
-  return {kind:'sigfig',type:'add',key:'add',ctx:'Section 1.3',note:null,question:C[0]+' <b>'+a+' '+u+'</b>. '+C[1]+' <b>'+b+' '+u+'</b>. '+C[2]+' Report it with the right number of digits.',parts:[P],
+  return {kind:'sigfig',type:'add',key:'add',sub:sub?'sub':'add',ctx:'Section 1.3',note:null,question:C[0]+' <b>'+a+' '+u+'</b>. '+C[1]+' <b>'+b+' '+u+'</b>. '+C[2]+' Report it with the right number of digits.',parts:[P],
     blanks:{a:{want:da},b:{want:db}},blankMsg:g=>['a','b'].some(x=>g[x]&&!g[x].empty&&!g[x].good)?'Count only the digits after the decimal point. A number with no decimal point has 0.':'',
     guided:lab('Count the decimal places')+row(q('<b>'+a+' '+u+'</b> has ')+blankIn('a','decimal places in '+a)+q('decimal places'))+row(q('<b>'+b+' '+u+'</b> has ')+blankIn('b','decimal places in '+b)+q('decimal places'))+lab((sub?'Subtract':'Add')+', then keep the fewest decimal places'),
     hints:[lab('Hint 1')+txt('This is '+(sub?'subtraction':'addition')+', so count <b>decimal places</b>, not significant figures.'),lab('Hint 2')+txt('Keep '+dpt(k)+', because '+fewer+' '+u+' has only that many.')],
@@ -394,7 +231,7 @@ function sfMult(){
   const P=strictNum('Your answer',C[2],C[3],ansS,raw,{need:'For multiplying and dividing, count significant figures. '+few+' '+fu+' has the fewest, '+numWord(n)+'.',generic:'Not yet. '+(div?'Divide the first value by the second':'Multiply the two lengths')+', then round to the fewest significant figures.',errors:[div?{value:Number(b)/Number(a),msg:'That is upside down. The unit '+C[2]+' says to divide '+(C[0]==='g'?'grams by milliliters':'meters by seconds')+'.'}:{value:2*(Number(a)+Number(b)),msg:'That is the distance around it. Area is length times width.'}]});
   P.errors=P.errors.filter(e=>Math.abs(e.value-raw)/raw>0.05);
   const vis=div?frac(a+' '+C[0],b+' '+C[1]):q(a+' '+C[0])+XOP+q(b+' '+C[1]), words=div?'the fraction '+a+' '+uw(C[0])+' over '+b+' '+uw(C[1]):a+' '+uw(C[0])+' times '+b+' '+uw(C[1]);
-  return {kind:'sigfig',type:'mult',key:'mult',ctx:'Section 1.3',note:null,question:C[4].replace('{a}','<b>'+a+' '+C[0]+'</b>').replace('{b}','<b>'+b+' '+C[1]+'</b>')+' Report it with the right number of digits.',parts:[P],
+  return {kind:'sigfig',type:'mult',key:'mult',sub:div?'div':'mult',ctx:'Section 1.3',note:null,question:C[4].replace('{a}','<b>'+a+' '+C[0]+'</b>').replace('{b}','<b>'+b+' '+C[1]+'</b>')+' Report it with the right number of digits.',parts:[P],
     blanks:{a:{want:na},b:{want:nb}},blankMsg:g=>['a','b'].some(x=>g[x]&&!g[x].empty&&!g[x].good)?'Count again. Zeros at the end after a decimal point count.':'',
     guided:lab('Count the significant figures')+row(q('<b>'+a+' '+C[0]+'</b> has ')+blankIn('a','significant figures in '+a)+q('significant figures'))+row(q('<b>'+b+' '+C[1]+'</b> has ')+blankIn('b','significant figures in '+b)+q('significant figures'))+lab((div?'Divide':'Multiply')+', then keep the fewest significant figures'),
     hints:[lab('Hint 1')+txt('This is '+(div?'division':'multiplication')+', so count <b>significant figures</b>, not decimal places.'),lab('Hint 2')+txt('Keep '+plural(n,'significant figure')+', because '+few+' '+fu+' has only that many.')],
@@ -432,6 +269,59 @@ function sfAccuracy(){
     solution:solWrap(['<b>Average.</b>'+mrow(frac(r.map(x=>c2(x)+' g').join(' + '),'3')+eqs(q('<b>'+c2(avg)+' g</b>')),'the sum of the three readings divided by 3 equals '+c2(avg)+' grams.'),'<b>Judge.</b> '+ex+' The set is <b>'+LBL[kind].toLowerCase()+'</b>.'])};
 }
 
+
+/* ---------- More kinds of problems ---------- */
+// Prefixes: writing a number in scientific notation.
+const SCI_CTX=[['A grain of pollen has a mass of {}.','g','grams',[-9,-7]],['A human hair is {} wide.','m','meters',[-5,-5]],['A drop of rain has a volume of {}.','L','liters',[-5,-4]],['A sheet of paper is {} thick.','m','meters',[-4,-4]],['A small motorcycle has a mass of {}.','g','grams',[5,5]],['A road trip covers {}.','m','meters',[5,6]],['A swimming pool holds {}.','L','liters',[4,5]],['A camera flash lasts {}.','s','seconds',[-4,-3]]];
+function makeSci(){
+  const c=pick(SCI_CTX), e=rint(c[3][0],c[3][1]), m=nz()+'.'+nz()+nz(), digits=m.replace('.','');
+  let s=e<0 ? '0.'+'0'.repeat(-e-1)+digits : digits+'0'.repeat(Math.max(0,e-2)); if(e>=0) s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  const up=e<0?'right':'left', k=Math.abs(e);
+  const pa={type:'num',abs:0.0001,label:'Number in front',unit:'',unitW:'a number from 1 up to 10',answer:Number(m),sf:null,show:m,generic:'Not yet. Move the decimal point until one nonzero digit is in front of it.',errors:[{value:Number(digits),msg:'That number is larger than 10. Leave only one digit in front of the decimal point.'},{value:Number(m)/10,msg:'That number is less than 1. Put one nonzero digit in front of the decimal point.'},{value:Number(m)*10,msg:'That number is larger than 10. Leave only one digit in front of the decimal point.'}]};
+  const pb={type:'num',abs:0.01,label:'Power of ten',unit:'',unitW:'the exponent',answer:e,sf:null,show:minus(e),generic:'Not yet. Count how many places the decimal point moved.',errors:[{value:-e,msg:'The number of places is right, but the sign is not. A number smaller than 1 has a negative power of ten, and a number larger than 10 has a positive one.'},{value:e+1,msg:'Off by one. Count the places again, one jump at a time.'},{value:e-1,msg:'Off by one. Count the places again, one jump at a time.'}]};
+  return {kind:'prefix',type:'sci',sub:'sci',key:c[0],ctx:'Section 1.2',note:null,question:c[0].replace('{}','<b>'+s+' '+c[1]+'</b>')+' Write that in scientific notation.',parts:[pa,pb],blanks:{},blankMsg:()=>'',
+    guided:lab('Step 1')+txt('Move the decimal point until exactly one nonzero digit is in front of it. That gives the number in front.')+lab('Step 2')+txt('Count the places it moved. The count is the power of ten. It is negative if the number is smaller than 1.'),
+    hints:[lab('Hint 1')+txt('The number in front must be at least 1 and less than 10.'),lab('Hint 2')+txt('The decimal point moves '+k+' places to the '+up+'.')],
+    solution:solWrap(['<b>Move the decimal point.</b> It moves '+k+' places to the '+up+', which leaves '+m+'.','<b>Choose the sign.</b> The number is '+(e<0?'smaller than 1, so the power of ten is negative':'larger than 10, so the power of ten is positive')+'.','<b>Write it.</b> '+s+' '+c[1]+' = <b>'+sciH(m,e)+' '+c[1]+'</b>.'])};
+}
+// Temperature: three scales at once.
+function makeTOrder(){
+  let v; for(;;){ v=[rint(-30,120),rint(-30,120),rint(-30,120)]; const z=v.slice().sort((a,b)=>a-b); if(z[1]-z[0]>6&&z[2]-z[1]>6) break; }
+  const hot=Math.random()<0.5, sc=shuffle(['C','F','K']), L=v.map((c,i)=>{ const u=sc[i], n=Math.round(u==='C'?c:u==='F'?c*9/5+32:c+273.15), t=u==='C'?n:u==='F'?(n-32)*5/9:n-273.15; return {u,n,t,h:minus(n)+' '+uh(u)}; });
+  const by=(a,b)=>hot?b.t-a.t:a.t-b.t, order=L.slice().sort(by), best=order[0], naive=L.slice().sort((a,b)=>hot?b.n-a.n:a.n-b.n)[0], word=hot?'highest':'lowest';
+  const step=x=>x.u==='C' ? mrow(q('<b>'+x.h+'</b> is already in degrees Celsius.'),wn(minus(x.n))+' degrees Celsius is already in degrees Celsius.') : x.u==='K' ? mrow(q(x.n+' − 273.15')+eqs(q('<b>'+r1s(x.t)+' °C</b>')),x.n+' minus 273.15 equals '+wn(r1s(x.t))+' degrees Celsius.') : mrow(q('('+minus(x.n)+' °F − 32 °F)')+XOP+frac('5 °C','9 °F')+eqs(q('<b>'+r1s(x.t)+' °C</b>')),'the quantity '+wn(minus(x.n))+' degrees Fahrenheit minus 32 degrees Fahrenheit, times the fraction 5 degrees Celsius over 9 degrees Fahrenheit equals '+wn(r1s(x.t))+' degrees Celsius.');
+  return {kind:'temp',type:'torder',sub:'torder',key:'torder',ctx:'Section 1.2',note:null,question:'Which temperature is the <b>'+word+'</b>?',blanks:{},blankMsg:()=>'',
+    parts:[{type:'choice',label:'The '+word+' temperature is',answer:best.u,options:L.map(x=>({v:x.u,h:x.h})),show:best.h,errs:Object.fromEntries(L.map(x=>[x.u,x===naive&&x!==best?'That one has the '+(hot?'largest':'smallest')+' number, but the scales differ. Convert all three to Celsius, then compare.':'Not that one. It is '+r1s(x.t)+' °C. Convert the others and compare.']))}],
+    guided:lab('Put all three on one scale')+txt('Leave the Celsius temperature alone. Subtract 273.15 from the kelvin temperature. For Fahrenheit, subtract 32 °F and multiply by 5 °C / 9 °F.'),
+    hints:[lab('Hint 1')+txt('You can only compare temperatures on the same scale. Celsius is the easiest one to use.'),lab('Hint 2')+txt('Leave the Celsius temperature alone. Subtract 273.15 from the kelvin temperature. For Fahrenheit, subtract 32 °F and multiply by 5 °C / 9 °F.')],
+    solution:solWrap(['<b>Convert to Celsius.</b>'+L.map(step).join(''),'<b>Compare.</b> From '+(hot?'highest to lowest':'lowest to highest')+': '+order.map(x=>r1s(x.t)+' °C').join(', ')+'. The '+word+' is <b>'+best.h+'</b>.'])};
+}
+// Density: the thickness of a sheet of foil.
+function makeFoil(){
+  const M=pick([METALS[0],METALS[4],METALS[5],METALS[7]]); let a,b,m,vol,th; const d=Number(M[1]);
+  for(;;){ a=gN(10.2,30.4); b=gN(10.2,30.4); const t=0.0012+Math.random()*0.006; m=fmtN(Number(a)*Number(b)*t*d,3); if(!m) continue; vol=Number(m)/d; th=vol/(Number(a)*Number(b)); if(!isTie(vol,3)&&!isTie(th,3)) break; }
+  const area=Number(a)*Number(b);
+  const pa={type:'num',label:'Volume of the foil',unit:'cm<sup>3</sup>',unitW:'cubic centimeters',answer:vol,sf:3,sfWhy:'the same as the mass',show:sig(vol,3)+' cm<sup>3</sup>',generic:'Not yet. Turn the density over, so that grams cancel, and multiply by the mass.',errors:cleanErr([{value:Number(m)*d,msg:'Grams do not cancel that way. Turn the density over, so that grams are on the bottom.'},{value:area,msg:'That is the area of the sheet. Part (a) needs the volume, from the mass and the density.'}],vol)};
+  const pb={type:'num',label:'Thickness of the foil',unit:'cm',unitW:'centimeters',answer:th,sf:3,sfWhy:'the same as the length and the width',show:sig(th,3)+' cm',generic:'Not yet. Volume is length × width × thickness, so divide the volume by the length and by the width.',errors:cleanErr([{value:vol*area,msg:'It looks like you multiplied by the area. Divide the volume by the area.'},{value:vol/Number(a),msg:'Divide by the width as well.'},{value:vol/Number(b),msg:'Divide by the length as well.'}],th)};
+  return {kind:'density',type:'foil',sub:'foil',key:'foil',ctx:'Section 1.2',note:SCI_NOTE,facts:'Density of '+M[0]+': '+M[1]+' g/cm<sup>3</sup>',question:'A sheet of '+M[0]+' foil measures <b>'+a+' cm</b> by <b>'+b+' cm</b> and has a mass of <b>'+m+' g</b>. How thick is it?',parts:[pa,pb],
+    blanks:{a:{want:Number(m)},b:{want:d},c:{want:Number(a)},d:{want:Number(b)}},blankMsg:g=>{ const bad=k=>g[k]&&!g[k].empty&&!g[k].good; if(bad('a')) return 'Start with the mass of the foil.'; if(bad('b')) return 'Use the density on the bottom, so that grams cancel.'; if(bad('c')||bad('d')) return 'Use the length first, and then the width.'; return ''; },
+    guided:lab('(a) From mass to volume')+row(blankIn('a','mass in grams',true)+q(' g')+XOP+frac('1 cm<sup>3</sup>',blankIn('b','density in grams',true)+' g')+eqs(q('? cm<sup>3</sup>')))+lab('(b) Volume = length × width × thickness')+row(frac('volume from part (a)',blankIn('c','length in centimeters',true)+' cm × '+blankIn('d','width in centimeters',true)+' cm')+eqs(q('? cm'))),
+    hints:[lab('Hint 1')+txt('Foil is too thin to measure with a ruler. But its mass and density give its volume, and its volume is length × width × thickness.'),lab('Hint 2')+txt('Mass divided by density gives the volume. Then divide the volume by the length and by the width.')],
+    solution:solWrap(['<b>Volume.</b>'+mrow(q(m+' '+cx('g'))+XOP+frac('1 cm<sup>3</sup>',M[1]+' '+cx('g'))+eqs(q('<b>'+pa.show+'</b>')),m+' grams times the fraction 1 cubic centimeter over '+M[1]+' grams equals '+N(sigS(vol,3)).w+' cubic centimeters. Grams cancel.'),'<b>Thickness.</b> Carry an extra digit in the volume and round at the end.'+mrow(frac(sig(vol,4)+' cm<sup>3</sup>',a+' cm × '+b+' cm')+eqs(q('<b>'+pb.show+'</b>')),'the fraction '+N(sigS(vol,4)).w+' cubic centimeters over '+a+' centimeters times '+b+' centimeters equals '+N(sigS(th,3)).w+' centimeters.'),'<b>Does it make sense?</b> That is a few hundredths of a millimeter, or less than one tenth of a millimeter. Foil is that thin.'])};
+}
+// Density: which liquid floats on the other.
+function makeLayers(){
+  let L; for(;;){ L=['A','B'].map(n=>{ const v=gN(20.5,60.5), m=fmtN(Number(v)*(0.68+Math.random()*0.75),3); return {n,v,m,d:Number(m)/Number(v)}; }); if(L.every(x=>x.m&&!isTie(x.d,3))&&Math.abs(L[0].d-L[1].d)>0.08) break; }
+  const top=L[0].d<L[1].d?L[0]:L[1], heavy=Number(L[0].m)>Number(L[1].m)?L[0]:L[1];
+  const mk=x=>({type:'num',label:'Density of liquid '+x.n,unit:'g/mL',unitW:'grams per milliliter',answer:x.d,sf:3,sfWhy:'the same as both measured values',show:sig(x.d,3)+' g/mL',generic:'Not yet. Density is mass divided by volume.',errors:cleanErr([{value:1/x.d,msg:'That is volume divided by mass. Grams go on top.'},{value:Number(x.m)*Number(x.v),msg:'It looks like you multiplied. Divide the mass by the volume.'}],x.d)});
+  const pc={type:'choice',label:'The liquid on top is',answer:top.n,options:L.map(x=>({v:x.n,h:'Liquid '+x.n})),show:'liquid '+top.n,errs:Object.fromEntries(L.map(x=>[x.n,'The less dense liquid floats. Compare the two densities, not the two masses.']))};
+  return {kind:'density',type:'layers',sub:'layers',key:'layers',ctx:'Section 1.2',note:null,question:'Two liquids do not mix. '+L.map(x=>'Liquid '+x.n+': <b>'+x.m+' g</b> has a volume of <b>'+x.v+' mL</b>.').join(' ')+' Both are poured into one glass. Which one ends up on top?',parts:L.map(mk).concat([pc]),
+    blanks:{a:{want:Number(L[0].m)},b:{want:Number(L[0].v)},c:{want:Number(L[1].m)},d:{want:Number(L[1].v)}},blankMsg:g=>['a','b','c','d'].some(k=>g[k]&&!g[k].empty&&!g[k].good)?'Mass goes on top, in grams. Volume goes on the bottom, in milliliters. Check that you used the right liquid.':'',
+    guided:L.map((x,i)=>lab('('+'ab'[i]+') Liquid '+x.n)+row(frac(blankIn('ac'[i],'mass of liquid '+x.n+' in grams',true)+' g',blankIn('bd'[i],'volume of liquid '+x.n+' in milliliters',true)+' mL')+eqs(q('? g/mL')))).join('')+lab('(c) The less dense liquid floats'),
+    hints:[lab('Hint 1')+txt('Layers are decided by density, not by mass. Find both densities first.'),lab('Hint 2')+txt('Divide the mass of each liquid by its own volume. The liquid with the lower density floats.')],
+    solution:solWrap(L.map(x=>'<b>Liquid '+x.n+'.</b>'+mrow(frac(x.m+' g',x.v+' mL')+eqs(q('<b>'+sig(x.d,3)+' g/mL</b>')),'the fraction '+x.m+' grams over '+x.v+' milliliters equals '+sigS(x.d,3)+' grams per milliliter.')).concat(['<b>Compare.</b> '+sig(top.d,3)+' g/mL is the lower density, so <b>liquid '+top.n+'</b> floats on top.'+(heavy===top?' It has the larger mass here, but mass does not decide it.':'')]))};
+}
+
 /* ---------- 5. Unit conversions ---------- */
 const X='exact';
 const F1 = {ftin:p=>fac('12','in','1','ft',{p}), inft:()=>fac('1','ft','12','in'), incm:p=>fac('2.54','cm','1','in',{p}), cmin:p=>fac('1','in','2.54','cm',{p}), mikm:()=>fac('1.609','km','1','mi'), mift:()=>fac('5280','ft','1','mi'), lbg:()=>fac('453.6','g','1','lb'), galL:()=>fac('3.785','L','1','gal'), Lgal:()=>fac('1','gal','3.785','L'),
@@ -454,12 +344,21 @@ const CONV = [
   ['dens',()=>{ const M=pick(METALS); return {question:'The density of '+M[0]+' is <b>'+M[1]+' g/cm<sup>3</sup></b>. What is that in kilograms per cubic meter?',start:start(M[1],'g','1','cm3'),factors:[K1000.kgFromG(),K1000.cmFromM(3)],eq:[],sci:true,sense:'Water is 1000 kg/m<sup>3</sup>, and '+M[0]+' is '+M[1]+' times as dense as water, so the size is right.'}; }],
   ['fuel',()=>{ const v=gN(2.1,17.9); return {question:'A motorcycle’s gas tank holds <b>'+v+' L</b> of gasoline with a density of <b>0.745 g/mL</b>. What is the mass of the gasoline in kilograms?',start:start(v,'L'),factors:[K1000.mLfromL(),dfac('0.745',true,'mL'),K1000.kgFromG()],eq:[],sfWhy:'the same as both measured values',sense:'A liter of water is 1 kg, and gasoline is less dense, so the number of kilograms should be smaller than the number of liters.'}; }],
   ['mpg',()=>{ const v=gN(18.1,58.9); return {question:'A car gets <b>'+v+' mi/gal</b>. What is that in kilometers per liter?',start:start(v,'mi','1','gal'),factors:[F1.mikm(),F1.Lgal()],eq:['mikm','gal'],sense:'The number should drop to a bit less than half, because a liter is much smaller than a gallon.'}; }],
-  ['faucet',()=>{ const v=gN(1.05,2.45); return {question:'A shower uses <b>'+v+' gal/min</b> of water. What is that in milliliters per second?',start:start(v,'gal','1','min'),factors:[F1.galL(),K1000.mLfromL(),F1.mins()],eq:['gal'],sense:'That is about a small cup of water every second or two, which is right for a shower.'}; }]
+  ['faucet',()=>{ const v=gN(1.05,2.45); return {question:'A shower uses <b>'+v+' gal/min</b> of water. What is that in milliliters per second?',start:start(v,'gal','1','min'),factors:[F1.galL(),K1000.mLfromL(),F1.mins()],eq:['gal'],sense:'That is about a small cup of water every second or two, which is right for a shower.'}; }],
+  ['days',()=>{ const v=gN(1.15,9.85); return {question:'An experiment runs for <b>'+v+' days</b>. How many seconds is that?',start:start(v,'d'),factors:[fac('24','h','1','d'),F1.minh(),F1.smin()],eq:[],sci:true,sense:'One day is 86,400 s, so an answer in the hundreds of thousands is right.'}; }],
+  ['kmh',()=>{ const v=gN(42,128); return {question:'A car in Italy travels at <b>'+v+' km/h</b>. What is its speed in meters per second?',start:start(v,'km','1','h'),factors:[fac('1000','m','1','km'),F1.hmin(),F1.mins()],eq:[],sense:'The number of meters per second should be a little more than a quarter of the number of kilometers per hour.'}; }],
+  ['tile',()=>{ const v=gN(105,485); return {question:'A room has <b>'+v+' ft<sup>2</sup></b> of tile. What is that in square meters?',start:start(v,'ft2'),factors:[F1.ftin(2),F1.incm(2),K1000.mFromCm(2)],eq:['ftin','incm'],sense:'A square meter is almost 11 ft<sup>2</sup>, so the number should be about 11 times smaller.'}; }],
+  ['pool',()=>{ const v=gN(12.5,48.5); return {question:'A small swimming pool holds <b>'+v+' m<sup>3</sup></b> of water. What is that in liters?',start:start(v,'m3'),factors:[K1000.cmFromM(3),F1.mLcm3(),K1000.LfromML()],eq:['mL'],sci:true,sense:'One cubic meter is 1000 L, so tens of thousands of liters is right.'}; }],
+  ['trip',()=>{ const v=gN(45,310), r=pick(['88.5','96.5','104','112']); return {question:'A train travels <b>'+v+' km</b> at a steady <b>'+r+' km/h</b>. How many minutes does the trip take?',start:start(v,'km'),factors:[fac('1','h',r,'km',{kind:'given'}),F1.minh()],eq:[],sfWhy:'the same as both measured values',hint:'A speed is a conversion factor between distance and time. Turn it over so that km cancels.',sense:'The train covers about '+Math.round(Number(r)/60*10)/10+' km each minute, so the number of minutes should be smaller than the number of kilometers.'}; }],
+  ['salt',()=>{ const v=gN(1.15,9.75); return {question:'Seawater holds about <b>35.0 g</b> of salt in each liter. How many grams of salt are in <b>'+v+' gal</b> of seawater?',start:start(v,'gal'),factors:[F1.galL(),fac('35.0','g','1','L',{kind:'given'})],eq:['gal'],sfWhy:'the same as both measured values',hint:'The 35.0 g in each liter is a conversion factor between volume and mass.',sense:'A gallon is almost 4 L, so each gallon holds a little over 130 g of salt.'}; }],
+  ['paint',()=>{ const v=gN(22.5,95.5); return {question:'One liter of paint covers <b>9.50 m<sup>2</sup></b> of wall. How many gallons are needed for <b>'+v+' m<sup>2</sup></b>?',start:start(v,'m2'),factors:[fac('1','L','9.50','m2',{kind:'given'}),fac('1','gal','3.785','L')],eq:['gal'],sfWhy:'the same as both measured values',hint:'The coverage is a conversion factor between area and volume. Turn it over so that m<sup>2</sup> cancels.',sense:'One gallon covers about 36 m<sup>2</sup>, so a small number of gallons is right.'}; }],
+  ['lbkg',()=>{ const v=gN(4.2,32.5); return {question:'A suitcase has a mass of <b>'+v+' kg</b>. What is that in pounds?',start:start(v,'kg'),factors:[fac('1000','g','1','kg'),fac('1','lb','453.6','g')],eq:['lb'],sense:'A kilogram is a little more than 2 lb, so the number should be a little more than double.'}; }]
 ];
+const CGROUP={wave:'len',board:'len',height:'len',drive:'len',dog:'mv',tank:'mv',days:'mv',lbkg:'mv',speed:'rate',sprint:'rate',drip:'rate',mpg:'rate',faucet:'rate',kmh:'rate',wood:'pow',fridge:'pow',panel:'pow',engine:'pow',dens:'pow',tile:'pow',pool:'pow',fuel:'giv',trip:'giv',salt:'giv',paint:'giv'};
 function makeConvert(prev){
   let c; do{ c=pick(CONV); }while(prev && prev.key===c[0]);
   const o=c[1]();
-  return chainProblem(Object.assign({kind:'convert',type:'convert',key:c[0],ctx:'Section 1.4',sf:3,facts:o.eq.length?'Useful equalities: '+o.eq.map(k=>EQS[k]).join('; '):null,note:o.sci?SCI_NOTE:null},o));
+  return chainProblem(Object.assign({kind:'convert',type:'convert',key:c[0],sub:CGROUP[c[0]],ctx:'Section 1.4',sf:3,facts:o.eq.length?'Useful equalities: '+o.eq.map(k=>EQS[k]).join('; '):null,note:o.sci?SCI_NOTE:null},o));
 }
 
 /* ---------- 6. Matter and its changes ---------- */
@@ -496,30 +395,42 @@ const BANK = {
   state:{q:'Which state of matter does each statement describe?',sec:'Section 1.5',opts:[['s','Solid'],['l','Liquid'],['g','Gas']],
     rule:'<ul class="plain"><li><b>Solid:</b> its own shape and a fixed volume. Particles close together, in order.</li><li><b>Liquid:</b> the shape of the bottom of its container, but a fixed volume. Particles close together, not in order.</li><li><b>Gas:</b> fills its whole container. Particles far apart.</li></ul>',hint:'Check two things: does it keep its own shape, and does it keep its own volume?',
     items:[['It keeps its own shape and its own volume.','s','Both shape and volume are fixed.'],['Its particles vibrate in place, in an orderly pattern.','s','The particles do not trade places.'],['It keeps its volume but takes the shape of the bottom of its container.','l','Fixed volume, no fixed shape.'],['Its particles are close together but slide past one another.','l','Close together, but free to move around.'],['It spreads out to fill any container completely.','g','No fixed shape or volume.'],['Its particles are very far apart and move freely.','g','Mostly empty space.'],['It is easy to squeeze into a much smaller volume.','g','There is a lot of empty space between the particles.'],['Water vapor in the air is in this state.','g','Water vapor is invisible. A cloud you can see is made of liquid drops.'],['The white cloud above a boiling kettle is mostly in this state.','l','The cloud is tiny drops of liquid water that condensed in cooler air.']]},
+  phase:{q:'Which change of state is each one?',sec:'Section 1.5',opts:[['melt','Melting'],['frz','Freezing'],['vap','Vaporization'],['cond','Condensation'],['subl','Sublimation']],
+    rule:'<ul class="plain"><li><b>Melting:</b> solid to liquid. <b>Freezing:</b> liquid to solid.</li><li><b>Vaporization:</b> liquid to gas, by boiling or by evaporation. <b>Condensation:</b> gas to liquid.</li><li><b>Sublimation:</b> solid straight to gas.</li></ul>',hint:'Name the state before and the state after.',
+    items:[['An ice cube turns to water in your hand','melt','Solid to liquid.'],['Butter turns to a liquid in a warm pan','melt','Solid to liquid.'],['Solder flows when it is touched with a hot iron','melt','Solid to liquid.'],['Water becomes ice in a freezer tray','frz','Liquid to solid.'],['Lava hardens into rock','frz','Liquid to solid. Freezing can happen at a high temperature.'],['Melted candle wax hardens on a table','frz','Liquid to solid.'],
+      ['A puddle dries up in the sun','vap','Liquid to gas, by evaporation.'],['Water boils in a pot','vap','Liquid to gas, by boiling.'],['Wet hair dries','vap','Liquid to gas, by evaporation.'],['Water drops form on a cold glass','cond','Water vapor in the air becomes liquid.'],['Your breath fogs a mirror','cond','Water vapor in your breath becomes liquid.'],['Dew forms on the grass at night','cond','Water vapor in the air becomes liquid.'],
+      ['Dry ice turns into carbon dioxide gas','subl','Solid straight to gas.'],['Snow slowly disappears on a dry day below 0 °C','subl','Solid straight to gas, with no liquid in between.'],['A solid air freshener shrinks over a few weeks','subl','Solid straight to gas.']]},
   exact:{q:'Is each number exact or measured?',sec:'Section 1.3',opts:[['ex','Exact'],['me','Measured']],
     rule:'<ul class="plain"><li><b>Exact:</b> counted, or true by definition.</li><li><b>Measured:</b> read from an instrument, so the last digit is always a little uncertain.</li></ul>',hint:'Did the number come from counting, from a definition, or from an instrument?',
     items:[['24 students in a lab section','ex','They were counted.'],['1 in = 2.54 cm','ex','It is a definition.'],['1000 mL in 1 L','ex','It is a definition.'],['6 test tubes in a rack','ex','They were counted.'],['60 s in 1 min','ex','It is a definition.'],['A nickel has a mass of 5.0 g','me','It came from a balance.'],['The room is 22 °C','me','It came from a thermometer.'],['A beaker holds 48.5 mL of water','me','It was read from a scale.'],['A race time of 12.61 s','me','It came from a timer.'],['A table is 1.83 m long','me','It came from a tape measure.']]}
 };
-function makeMatter(prev){
-  const k=pick(Object.keys(BANK).filter(x=>!prev||prev.key!==x)), B=BANK[k]; let L;
-  for(;;){ L=shuffle(B.items).slice(0,4); if(new Set(L.map(x=>x[1])).size>=Math.min(B.opts.length,k==='matter'||k==='method'||k==='sep'||k==='state'?3:2)) break; }
+const SIBANK={q:'Which SI base unit goes with each quantity?',sec:'Section 1.2',opts:[['m','Meter (m)'],['kg','Kilogram (kg)'],['s','Second (s)'],['K','Kelvin (K)'],['mol','Mole (mol)']],
+  rule:'<ul class="plain"><li><b>Length:</b> meter. <b>Mass:</b> kilogram.</li><li><b>Time:</b> second. <b>Temperature:</b> kelvin.</li><li><b>Amount of substance:</b> mole.</li></ul>',hint:'First name what is being measured: length, mass, time, temperature, or amount.',
+  items:[['How tall a building is','m','Height is a length.'],['The distance between two atoms','m','A distance is a length, however small.'],['The depth of a lake','m','Depth is a length.'],['How much matter is in a bowling ball','kg','The amount of matter in an object is its mass.'],['The reading on a lab balance','kg','A balance measures mass. The SI base unit is the kilogram, not the gram.'],['How long a reaction takes','s','Duration is time.'],['The time between two heartbeats','s','This is a time.'],['How hot the water in a beaker is','K','This is temperature. The SI base unit is the kelvin, not the degree Celsius.'],['The boiling point of ethanol','K','A boiling point is a temperature.'],['The number of particles in a sample, counted in very large groups','mol','The mole counts particles.'],['The amount of substance that reacts','mol','Chemists count amounts in moles.']]};
+function makeMatter(prev,only){
+  const k=only||pick(Object.keys(BANK).filter(x=>!prev||prev.key!==x)), B=k==='si'?SIBANK:BANK[k]; let L;
+  for(;;){ L=shuffle(B.items).slice(0,4); if(new Set(L.map(x=>x[1])).size>=Math.min(B.opts.length,k==='matter'||k==='method'||k==='sep'||k==='state'||k==='phase'||k==='si'?3:2)) break; }
   const name=v=>B.opts.find(o=>o[0]===v)[1];
   const parts=L.map(it=>({type:'choice',stack:true,label:it[0],answer:it[1],options:B.opts.map(o=>({v:o[0],h:o[1]})),show:name(it[1]).toLowerCase(),errs:null,wrong:'Not quite. '+B.hint,why:it[2]}));
-  return {kind:'matter',type:k,key:k,ctx:B.sec,note:null,question:B.q,parts,blanks:{},blankMsg:()=>'',guided:lab('How to decide')+B.rule,hints:[lab('Hint 1')+txt(B.hint),lab('Hint 2')+B.rule],
+  return {kind:k==='si'?'prefix':'matter',type:k,sub:k,key:k,ctx:B.sec,note:null,question:B.q,parts,blanks:{},blankMsg:()=>'',guided:lab('How to decide')+B.rule,hints:[lab('Hint 1')+txt(B.hint),lab('Hint 2')+B.rule],
     solution:solWrap(parts.map(p=>p.label.replace(/\.$/,'')+': <b>'+p.show+'</b>. '+p.why))};
 }
 
-/* ---------- 7. Mixed practice ---------- */
-const MAKERS={prefix:makePrefix,temp:makeTemp,density:makeDensity,sigfig:makeSigfig,convert:makeConvert,matter:makeMatter};
-function makeProblem(kind,prev){
-  if(kind!=='mixed') return MAKERS[kind](prev);
-  const from=prev&&prev.from, k=pick(['prefix','temp','density','density','sigfig','sigfig','convert','convert','matter'].filter(x=>x!==from));
-  const P=MAKERS[k](null); P.kind='mixed'; P.from=k; return P;
-}
-
+/* ---------- The kinds of problems in each section ---------- */
+// [id, label, maker]. A maker may return any kind from its section; makeKind keeps the one that was asked for.
+const MIX=['prefix','temp','density','density','sigfig','sigfig','convert','convert','matter'];
+const EX_TWICE=['convert'];
+const KINDS={
+  prefix:[['one','Prefix to base unit',makePrefix],['back','Base unit to prefix',makePrefix],['two','One prefix to another',makePrefix],['compare','Compare lengths',makeCompare],['sci','Scientific notation',makeSci],['si','SI base units',()=>makeMatter(null,'si')]],
+  temp:[['CF','Celsius to Fahrenheit',makeTemp],['FC','Fahrenheit to Celsius',makeTemp],['CK','Celsius to kelvin',makeTemp],['KC','Kelvin to Celsius',makeTemp],['two','Two steps, through Celsius',makeTemp],['tchange','A change in temperature',makeTChange],['torder','Compare temperatures',makeTOrder]],
+  density:[['find','Find the density',makeDensity],['mass','Volume to mass',makeDensity],['vol','Mass to volume',makeDensity],['disp','Water displacement',makeDensity],['block','Float or sink',makeDensity],['foil','Thickness of a foil',makeFoil],['layers','Liquid layers',makeLayers]],
+  sigfig:[['count','Count the digits',sfCount],['round','Round a number',sfRound],['add','Addition',sfAdd],['sub','Subtraction',sfAdd],['mult','Multiplication',sfMult],['div','Division',sfMult],['both','Subtract, then divide',sfBoth],['exact','Exact numbers',sfExact],['accuracy','Accuracy and precision',sfAccuracy]],
+  convert:[['len','Length',makeConvert],['mv','Mass, volume, and time',makeConvert],['rate','Speeds and other rates',makeConvert],['pow','Squared and cubed units',makeConvert],['giv','A given value as a factor',makeConvert]],
+  matter:[['matter','Classify matter'],['state','States of matter'],['phase','Changes of state'],['change','Physical or chemical change'],['prop','Physical or chemical property'],['extint','Extensive or intensive'],['sep','Separating mixtures'],['method','How science works'],['exact','Exact or measured']].map(k=>[k[0],k[1],()=>makeMatter(null,k[0])])
+};
 /* ---------- The sections on the page ---------- */
 const TITLE='Chapter 1 Practice Problems';
-const INTRO='Practice for Chapter 1, Chemistry: The Science of Change. The numbers change every time, so do as many as you like. Nothing here is graded, and nothing you enter is saved or sent.';
+const INTRO='Practice for Chapter 1, Chemistry: The Science of Change. Each section has worked examples and then problems to try. The numbers change every time, so do as many as you like. Nothing here is graded, and nothing you enter is saved or sent.';
 const SECTIONS=[
   {id:'prefix',label:'Units and prefixes',sec:'1.2',lede:'A prefix is a power of ten with a name. To change prefixes, go through the base unit: meters, grams, liters, or seconds.'},
   {id:'temp',label:'Temperature',sec:'1.2',lede:'Celsius and kelvin have degrees of the same size but a different zero. Celsius and Fahrenheit differ in both.'},
@@ -534,4 +445,3 @@ const REFERENCE='<h3>Equations</h3>'+
   '<h3>Prefixes</h3><div class="scroll" tabindex="0" role="region" aria-label="Table of prefixes"><table class="ref"><caption class="sr">SI prefixes and their powers of ten</caption><thead><tr><th scope="col">Prefix</th><th scope="col">Symbol</th><th scope="col">Multiplies by</th></tr></thead><tbody>'+
   ['T','G','M','k','d','c','m','u','n','p'].map(k=>'<tr><th scope="row">'+PNAME[k]+'</th><td>'+(k==='u'?'µ':k)+'</td><td>10<sup>'+minus(PREFIX[k])+'</sup></td></tr>').join('')+'</tbody></table></div>';
 
-if(typeof module!=='undefined' && module.exports) module.exports={makeProblem,SECTIONS,BANK,CONV,METALS,LIQ,TFACT,countSF,sigS,isTie,N,UNITS,N};

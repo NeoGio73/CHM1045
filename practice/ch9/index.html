@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9 Practice Problems</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --ink:#13223D; --muted:#44546F; --line:#d6dbe3; --soft:#F3F6FA;
+  --a-bg:#FFF6CC; --a-line:#C79B00; --a-ink:#5C4500;
+  --b-bg:#EAF3FB; --b-line:#2F7FC1; --b-ink:#003087;
+  --r-bg:#ebe7f8; --r-line:#7560c4; --r-ink:#3e2c85;
+  --navy:#003087; --navy-d:#001B4E;
+  --ok:#17693f; --ok-bg:#e4f4ea;
+  --bad:#a3241d; --bad-bg:#fcebe9;
+  --warn:#6f4b00; --warn-bg:#fff5d9;
+  --info:#274b7a; --info-bg:#e9f0fa;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+.app{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+sub{font-size:.72em;line-height:0}
+sup{font-size:.72em;line-height:0}
+:focus-visible{outline:3px solid #1460E0;outline-offset:2px}
+
+/* Header */
+.top h1{font-family:var(--serif);font-weight:600;font-size:2rem;line-height:1.15;letter-spacing:-.01em;margin:0 0 .4rem}
+.top p{margin:0;color:var(--muted);max-width:64ch}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.tabs button{appearance:none;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tabs button:not([data-n]){padding-left:14px}
+.tabs .tn{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--soft);font-size:.82rem}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button[aria-selected="true"] .tn{background:#fff;color:var(--navy)}
+.tabs button:not([aria-selected="true"]):hover{border-color:var(--navy)}
+
+/* Section heading */
+h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;line-height:1.2;margin:0 0 .35rem}
+.lede{margin:0 0 18px;max-width:66ch}
+h3{font-size:1rem;margin:0 0 .4rem}
+
+/* Substance colors: given (A) and wanted (B) */
+.sa{color:var(--a-ink);font-weight:600}
+.sb{color:var(--b-ink);font-weight:600}
+
+/* Buttons */
+.btn{appearance:none;font:inherit;font-weight:600;font-size:.95rem;border-radius:8px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);padding:8px 14px;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy-d)}
+.btn.inline{padding:4px 10px;font-size:.9rem;margin-top:8px}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* Help level */
+.modebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px}
+.modebar-label{font-size:.9rem;font-weight:600}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{appearance:none;font:inherit;font-size:.9rem;border:0;background:#fff;color:var(--ink);padding:7px 12px;cursor:pointer;border-left:1.5px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;font-weight:600}
+.seg button:focus-visible{outline-offset:-3px}
+
+/* Problem */
+.problem{border:1.5px solid var(--line);border-radius:14px;padding:20px 20px 18px}
+.ctx{margin:0 0 10px;color:var(--muted)}
+.eqwrap{background:var(--soft);border-radius:10px;padding:14px 16px 10px;margin:0 0 12px}
+.eq{font-family:var(--serif);font-size:1.4rem;line-height:1.35;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .45em}
+.eq .coef{margin-right:.2em}
+.eq .plus,.eq .arrow{color:var(--muted)}
+.eq .sp{font-weight:400;color:var(--ink);padding:0 .15em;border-radius:5px;white-space:nowrap}
+.eq .sp.sa{background:var(--a-bg);color:var(--a-ink);box-shadow:0 2px 0 var(--a-line)}
+.eq .sp.sb{background:var(--b-bg);color:var(--b-ink);box-shadow:0 2px 0 var(--b-line)}
+.eq .st{font-size:.6em;font-family:var(--sans);margin-left:.1em;opacity:.8}
+.keys{display:flex;gap:14px;margin-top:8px;font-size:.8rem}
+.key{display:inline-flex;align-items:center;gap:6px}
+.key::before{content:"";width:.9em;height:.9em;border-radius:3px;border:1.5px solid}
+.key.a{color:var(--a-ink)} .key.a::before{background:var(--a-bg);border-color:var(--a-line)}
+.key.b{color:var(--b-ink)} .key.b::before{background:var(--b-bg);border-color:var(--b-line)}
+.am{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
+.q{font-size:1.1rem;margin:0 0 14px;max-width:62ch}
+
+/* Route strip and per-reactant trails */
+.helplab{font-size:.88rem;font-weight:600;margin:14px 0 6px}
+.helptext{font-size:.95rem;margin:4px 0 6px;max-width:64ch}
+.rn{border:1.5px solid;border-radius:8px;padding:3px 10px;font-weight:600;font-size:.95rem;white-space:nowrap}
+.rn.a{background:var(--a-bg);border-color:var(--a-line);color:var(--a-ink)}
+.rn.b{background:var(--b-bg);border-color:var(--b-line);color:var(--b-ink)}
+.rn .sa,.rn .sb{color:inherit}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 4px;padding:0;list-style:none}
+.route .rs{font-size:.82rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.route .rs::after{content:"\2192";font-size:1.1rem;color:var(--ink)}
+.route .rs.ratio{color:var(--r-ink);font-weight:600}
+.trail{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.trail .arw{font-size:1.1rem;margin-right:2px}
+.trail .tq{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+
+/* Dimensional analysis chain */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:10px 10px;font-size:1.02rem;margin:4px 0 6px}
+.chain .op{color:var(--muted);font-size:1.15rem}
+.chain .qty{white-space:nowrap}
+.chain .grp{display:inline-flex;align-items:center;gap:10px}
+.chain.cells{gap:10px 22px}
+.frac{display:inline-flex;flex-direction:column;text-align:center}
+.frac>span{padding:3px 8px;white-space:nowrap}
+.frac>.t{border-bottom:2px solid var(--ink)}
+.cx{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--bad)}
+.blank{font:inherit;width:2.8em;text-align:center;border:1.5px solid #8b95a3;border-radius:6px;padding:2px 4px;background:#fff;color:var(--ink)}
+.blank.wide{width:5.2em}
+.blank.ok,.pin.ok{border:2px solid var(--ok);background:var(--ok-bg)}
+.blank.no,.pin.no{border:2px dashed var(--bad);background:var(--bad-bg)}
+.ph{display:inline-grid;place-items:center;min-width:2.2em;height:1.7em;border:1.5px dashed #8b95a3;border-radius:6px;color:var(--muted)}
+.ans-final{font-weight:700}
+
+/* Answers */
+.ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.ansrow label{font-weight:600}
+.pin{font:inherit;font-size:1.05rem;width:8.5em;padding:7px 10px;border:1.5px solid #8b95a3;border-radius:8px;color:var(--ink);background:#fff}
+.pin:disabled,.blank:disabled{color:var(--ink);opacity:1;-webkit-text-fill-color:var(--ink)}
+.unit{font-size:1.05rem}
+.parts{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:14px}
+.part{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.part .plab{font-weight:600;flex:1 1 15em}
+.part .pctl{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.pmark{font-weight:700;min-width:1em}
+.pmark.ok{color:var(--ok)} .pmark.no{color:var(--bad)}
+.checkrow{margin-top:14px}
+.choice{display:inline-flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.opt span{display:inline-block;border:1.5px solid #8b95a3;border-radius:8px;padding:6px 14px;font-size:1.05rem;background:#fff}
+.opt input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.opt input:focus-visible+span{outline:3px solid #1460E0;outline-offset:2px}
+.choice.ok .opt input:checked+span{background:var(--ok);border-color:var(--ok)}
+.choice.no .opt input:checked+span{background:var(--bad-bg);color:var(--bad);border:2px dashed var(--bad)}
+
+/* Feedback */
+.fb{display:none;margin-top:14px;padding:11px 14px;border-radius:10px;border-left:5px solid;gap:10px;align-items:flex-start}
+.fb.show{display:flex}
+.fb .ic{font-weight:700;font-size:1.05rem;line-height:1.5}
+.fb p{margin:0}
+.fb p+p{margin-top:6px}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok);color:#0f4a2c}
+.fb.bad{background:var(--bad-bg);border-color:var(--bad);color:#6f1712}
+.fb.warn{background:var(--warn-bg);border-color:#c98f12;color:var(--warn)}
+.fb.info{background:var(--info-bg);border-color:#5a86c4;color:var(--info)}
+.fb .sa,.fb .sb{color:inherit}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tally{font-size:.9rem;color:var(--muted);margin:12px 2px 0}
+
+/* Worked solution */
+.solution{margin-top:16px;padding:14px 16px 6px;border-radius:10px;background:var(--soft)}
+.solution ol{margin:0;padding-left:1.3em}
+.solution li{margin-bottom:10px}
+.solution .note{font-size:.9rem;color:var(--muted);margin:0 0 10px}
+details.soldet{margin-top:14px}
+details.soldet summary{cursor:pointer;font-weight:600;color:var(--navy)}
+
+
+@media (max-width:560px){ .map .node{padding:8px 2px} .map .node small{font-size:.62rem} .map .node b{font-size:.72rem} .conn{padding:5px 3px;font-size:.66rem} }
+
+@media (max-width:560px){
+  .top h1{font-size:1.6rem}
+  .problem{padding:16px 14px}
+  .eq{font-size:1.15rem}
+  .node b{font-size:.82rem} .node small{font-size:.7rem}
+  .conn{font-size:.7rem;padding:5px 4px}
+  .map{gap:8px 3px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Added for the chapter practice pages */
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;color:var(--navy);padding:8px 14px;border:2px solid var(--navy);border-radius:8px;z-index:9}
+.skip:focus{top:10px}
+body{border-top:8px solid var(--navy)}
+.top{border-bottom:0}
+.course{font-size:.9rem;font-weight:600;color:var(--navy);margin:0 0 .3rem}
+.chain{position:relative}
+.vis{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}
+.chain .blank{margin:2px 0}
+.facts{margin:0 0 10px;padding:9px 14px;border-left:4px solid var(--a-line);background:var(--a-bg);border-radius:8px;font-size:.95rem}
+.sect{font-size:.85rem;font-weight:600;color:var(--navy);margin:0 0 8px}
+.rn.c{background:#fff;border-color:#8b95a3;color:var(--ink)}
+.route .rs::after{content:none}
+.route .rs{font-size:1.1rem;color:var(--ink)}
+.rlab{font-size:.85rem;font-weight:600;margin:8px 0 4px;color:var(--muted)}
+.plain{margin:4px 0 10px;padding-left:1.2em;max-width:66ch}
+.plain li{margin-bottom:5px}
+.solution .route{margin:6px 0}
+.solution .helptext{margin:4px 0}
+.part.stack{display:block}
+.part.stack .plab{display:block;margin-bottom:7px}
+fieldset.part{border:0;margin:0;padding:0;min-width:0}
+fieldset.part legend{padding:0}
+.opt span{font-size:1rem}
+.why{font-size:.95rem;margin:6px 0 0;color:var(--muted)}
+table.sum{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+table.sum th{font-weight:400;text-align:left;color:var(--muted);padding:3px 18px 3px 0}
+table.sum td{text-align:right;padding:3px 18px 3px 0;white-space:nowrap}
+table.sum td:last-child{text-align:left;color:var(--muted)}
+table.sum .tot th,table.sum .tot td{border-top:2px solid var(--ink)}
+.pad{color:transparent}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0 26px;padding:0;list-style:none}
+.cards button{appearance:none;font:inherit;text-align:left;width:100%;height:100%;background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--navy);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--ink)}
+.cards button:hover{background:var(--b-bg);border-color:var(--navy)}
+.cards b{display:block;font-size:1.05rem;color:var(--navy)}
+.cards small{display:block;font-size:.88rem;color:var(--muted);margin-top:2px}
+.refeq .chain{padding:8px 12px;background:var(--soft);border-radius:8px;margin:0 0 8px}
+.scroll{overflow-x:auto;max-width:100%}
+table.ref{border-collapse:collapse;margin:6px 0 10px}
+table.ref th,table.ref td{border:1px solid var(--line);padding:5px 16px;text-align:left}
+table.ref thead th{background:var(--navy);color:#fff}
+.how{max-width:66ch;padding-left:1.3em}.how li{margin-bottom:6px}
+.foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+.foot a{color:var(--navy)}
+@media (max-width:560px){.chain{font-size:.95rem;gap:8px 6px}.vis{gap:8px 6px}.chain .grp{gap:6px}.frac>span{padding:3px 5px}.sum td,.sum th{padding-right:8px!important}}
+@media print{.tabs,.modebar,.actions,.skip,.tally{display:none}}
+
+/* Worked examples */
+.exbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:22px}
+.exbar h3,h3.turn{margin:0;font-size:1.25rem}
+h3.turn{margin:34px 0 10px}
+.exnote{margin:2px 0 12px;color:#44546F}
+.exs{border:1px solid #C9DAEC;border-radius:10px;overflow:hidden}
+.exs details+details{border-top:1px solid #C9DAEC}
+.exs summary{display:flex;align-items:flex-start;gap:12px;padding:12px 40px 12px 14px;cursor:pointer;list-style:none;position:relative}
+.exs summary::-webkit-details-marker{display:none}
+.exs summary::after{content:"";position:absolute;right:18px;top:20px;width:9px;height:9px;border:solid #003087;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.exs details[open] summary::after{transform:rotate(-135deg);top:24px}
+.exs summary:hover,.exs details[open] summary{background:#F1F6FC}
+.exs summary:focus-visible{outline:3px solid #003087;outline-offset:-3px}
+.exn{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#EAF3FB;color:#003087;font-weight:700;font-size:.9rem}
+.exq{display:grid;gap:2px;min-width:0}
+.exq>b{color:#003087}
+.exbody{padding:4px 16px 14px 52px}
+.exbody .solution{margin-top:4px}
+.kindbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
+.kindbar label{font-weight:600}
+.kindbar select{font:inherit;color:inherit;max-width:100%;min-height:42px;padding:6px 10px;border:1.5px solid #5F7A9C;border-radius:8px;background:#fff}
+.kindbar select:focus-visible{outline:3px solid #003087;outline-offset:2px}
+@media (max-width:560px){.exbody{padding:4px 12px 12px}.exs summary{padding-left:10px}}
+
+/* Pictures, tables, and longer answers */
+.fig{margin:10px 0 14px;overflow-x:auto}
+.fig svg{display:block;max-width:100%;height:auto;font-family:inherit}
+.figs{display:flex;flex-wrap:wrap;gap:12px}
+.pin.wide{width:min(19rem,100%);text-align:left}
+.rt{display:inline-flex;align-items:stretch}.rs2{font-size:1.5em;line-height:1}.rb{border-top:2px solid currentColor;padding:2px 4px 0;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.par{font-size:1.35em;line-height:1}
+.eqn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-radius:10px;padding:6px 8px;border:1.5px solid transparent}
+.eqn.ok{border-color:#1B7F4B}.eqn.no{border-color:#B3261E}
+.eqt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.eqt .blank{width:3em}
+.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 0 14px}
+.tools details{border:1px solid #C9DAEC;border-radius:8px}
+.tools summary{cursor:pointer;padding:8px 14px;font-weight:600;color:#003087}
+.tools summary:focus-visible{outline:3px solid #003087;outline-offset:2px}
+.refin{padding:0 14px 12px}
+.pt{border-collapse:separate;border-spacing:2px;font-size:.8rem;margin:0 10px 6px}
+.pt td,.pt th{padding:2px 1px;text-align:center;min-width:40px;line-height:1.15}
+.pt th{color:#44546F;font-weight:600;min-width:20px}
+.pt td{border-radius:4px;background:#fff}
+.pt abbr{text-decoration:none;display:block}
+.pt b{display:block;font-size:1.02rem}
+.pt small{display:block;font-size:.7rem;color:#1B2A41}
+.pt td.no{background:none}
+.pt tr.fb:nth-last-child(2) td,.pt tr.fb:nth-last-child(2) th{border-top:8px solid transparent;background-clip:padding-box}
+.k-m{background:#EAF3FB!important}.k-d{background:#E3F2E6!important}.k-n{background:#FFF4CC!important}
+.ptk{margin:0 12px 10px;font-size:.85rem}.ptk span{padding:2px 8px;border-radius:4px;margin-right:4px}
+.k-u{background:#F1F1F1!important}
+table.data{border-collapse:collapse;margin:6px 0;font-size:.95rem}
+table.data th,table.data td{border:1px solid #C9DAEC;padding:5px 10px;text-align:left}
+table.data thead th{background:#EAF3FB}
+.nuc{white-space:nowrap}.nuc .nz{display:inline-flex;flex-direction:column;align-items:flex-end;vertical-align:middle;font-size:.72em;line-height:1.15;margin-right:1px}
+.sup1{font-size:.75em;vertical-align:super;line-height:0}
+.frac .op{margin:0 .3em}.frac .t,.frac .b{white-space:nowrap}
+.cfg sup{font-size:.72em}
+.eqline{display:block;margin:4px 0 14px;padding:10px 14px;border:1.5px solid #C9DAEC;border-radius:10px;background:#fff;font-size:1.05rem;overflow-x:auto}
+.nb{white-space:nowrap}.hess td{white-space:nowrap}
+.exs,.exs details,.exbody,.exq,.tools details{min-width:0}.exq{grid-template-columns:minmax(0,1fr)}
+.exbody .chain,.refin .chain{max-width:100%}
+@media (max-width:560px){table.data{font-size:.85rem}table.data th,table.data td{padding:4px 6px}.solution ol{padding-left:1.1em}.exs summary{padding-right:30px;gap:8px}.exs summary::after{right:12px}.refin{padding:0 8px 10px}.exbody{padding:4px 8px 10px}.solution{padding:12px 10px 4px}table.sum td,table.sum th{padding-left:4px;padding-right:4px}}
+@media (max-width:560px){.qty.lg,.refeq .qty{white-space:normal}.frac .t,.frac .b{white-space:normal}.rt,.rb{min-width:0}}
+.prev{display:inline-block;padding:0 7px;border-radius:6px;background:#EAF3FB;border:1px dashed #003087;color:#003087;font-size:.88em;font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#view">Skip to the problems</a>
+<div class="app">
+  <header class="top">
+    <p class="course">General Chemistry I</p>
+    <h1>Chapter 9 Practice Problems</h1>
+    <p>Practice for Chapter 9, Chemical Reactions in Aqueous Solutions. Each section has worked examples and then problems to try. The numbers change every time, so do as many as you like. Nothing here is graded, and nothing you enter is saved or sent.</p>
+  </header>
+  <nav aria-label="Sections"><div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div></nav>
+  <main><div id="view" role="tabpanel" tabindex="-1"></div></main>
+  <noscript><p>These problems need JavaScript turned on.</p></noscript>
+  <footer class="foot"><p>Prof. John Picione. The chapter follows Burdge and Overby, <i>Chemistry: Atoms First</i>, 5th edition. The problems here are original.</p></footer>
+</div>
+<script>
+'use strict';
+/* ============================================================
+   Shared by every chapter: numbers, units, conversion chains, and
+   the pieces a problem is built from. No page elements are used here,
+   so test.js can run it on its own.
+   ============================================================ */
+
+/* ---------- Units: [as shown, as read aloud] ---------- */
+const UNITS = {
+  Tm:['Tm','terameters'], Gm:['Gm','gigameters'], Mm:['Mm','megameters'], km:['km','kilometers'], m:['m','meters'], cm:['cm','centimeters'], mm:['mm','millimeters'],
+  um:['µm','micrometers'], nm:['nm','nanometers'], pm:['pm','picometers'],
+  kg:['kg','kilograms'], g:['g','grams'], mg:['mg','milligrams'], ug:['µg','micrograms'],
+  L:['L','liters'], dL:['dL','deciliters'], mL:['mL','milliliters'], uL:['µL','microliters'],
+  s:['s','seconds'], ms:['ms','milliseconds'], us:['µs','microseconds'], min:['min','minutes'], h:['h','hours'],
+  in:['in','inches'], ft:['ft','feet'], mi:['mi','miles'], lb:['lb','pounds'], gal:['gal','gallons'], drop:['drops','drops'],
+  m2:['m<sup>2</sup>','square meters'], cm2:['cm<sup>2</sup>','square centimeters'],
+  m3:['m<sup>3</sup>','cubic meters'], cm3:['cm<sup>3</sup>','cubic centimeters'], ft2:['ft<sup>2</sup>','square feet'], in2:['in<sup>2</sup>','square inches'], d:['days','days'], ft3:['ft<sup>3</sup>','cubic feet'], in3:['in<sup>3</sup>','cubic inches'],
+  C:['°C','degrees Celsius'], F:['°F','degrees Fahrenheit'], K:['K','kelvins']
+};
+const uh = u => UNITS[u][0], uw = u => UNITS[u][1];
+const unitH = (t,b) => uh(t)+(b ? '/'+uh(b) : '');
+const unitW = (t,b) => uw(t)+(b ? ' per '+uw(b).replace(/^(cubic |square )?feet\b/,'$1foot').replace(/^inches\b/,'inch').replace(/^((?:cubic |square )?\w+?)s\b/,'$1') : '');
+
+/* ---------- Numbers ---------- */
+const minus = s => String(s).replace(/^-/,'−');
+const sciH = (m,e) => minus(m)+' × 10<sup>'+minus(e)+'</sup>';
+// A number written as text ('2.54' or '1e-3'), ready to show, to read aloud and to use.
+function N(s){
+  s=String(s);
+  const p=s.split('e');
+  return p.length>1 ? {v:Number(s), h:sciH(p[0],p[1]), w:p[0].replace(/^-/,'minus ')+' times 10 to the '+p[1].replace('-','minus ')}
+                    : {v:Number(s), h:minus(s), w:s.replace(/^-/,'minus ')};
+}
+// x with n significant figures, in a form where every digit's meaning is clear.
+function sigS(x,n){
+  if(x===0) return '0';
+  const e=Number(Number(x).toExponential(n-1).split('e')[1]);
+  const s=Number(x).toPrecision(n);
+  if(e<-3 || e>=n || (s.indexOf('.')<0 && /0$/.test(s) && n>1)){ const p=Number(x).toExponential(n-1).split('e'); return p[0]+'e'+Number(p[1]); }
+  return s;
+}
+const sig = (x,n) => N(sigS(x,n)).h;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const rint = (a,b) => a+Math.floor(Math.random()*(b-a+1));
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=rint(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+// Text with exactly n clear significant figures and no power of ten, or null.
+function fmtN(v,n){
+  const s=Number(v).toPrecision(n);
+  if(s.indexOf('e')>=0 || (s.indexOf('.')<0 && /0$/.test(s))) return null;
+  return s;
+}
+function gN(lo,hi,n){ for(;;){ const s=fmtN(lo+(hi-lo)*Math.random(),n||3); if(s && Number(s)>=lo && Number(s)<=hi) return s; } }
+// How many significant figures a written number has (no ambiguous trailing zeros are ever passed in).
+function countSF(s){
+  s=String(s).split('e')[0].replace('-','');
+  return s.indexOf('.')>=0 ? s.replace('.','').replace(/^0+/,'').length : s.replace(/^0+/,'').length;
+}
+const decimals = s => { const i=String(s).indexOf('.'); return i<0 ? 0 : String(s).length-i-1; };
+const numWord = n => ['zero','one','two','three','four','five','six','seven','eight'][n] || String(n);
+const plural = (n,w) => numWord(n)+' '+w+(n===1?'':'s');
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+// True when a rounding step would land exactly on a 5 (those problems are thrown away).
+function isTie(x,n){ const e=Math.floor(Math.log10(Math.abs(x)))-n+1, q=Math.abs(x)/Math.pow(10,e); return Math.abs(q-Math.floor(q)-0.5)<1e-6; }
+
+/* ---------- Small HTML builders ---------- */
+const sr = t => '<span class="sr">'+t+'</span>';
+const frac = (t,b) => '<span class="frac"><span class="t">'+t+'</span><span class="b">'+b+'</span></span>';
+const XOP = '<span class="op" aria-hidden="true">×</span>';
+const PH = '<span class="ph" role="img" aria-label="blank">?</span>';
+const cx = t => '<span class="cx">'+t+'</span>';
+const lab = t => '<p class="helplab">'+t+'</p>';
+const txt = t => '<p class="helptext">'+t+'</p>';
+const blankIn = (k,label,wide) => '<input class="blank'+(wide?' wide':'')+'" data-k="'+k+'" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="'+label+'">';
+const row = inner => '<div class="chain">'+inner+'</div>';
+// Math that is only looked at: shown as symbols, read aloud as words.
+const mrow = (inner,words) => '<div class="chain">'+sr(words)+'<span class="vis" aria-hidden="true">'+inner+'</span></div>';
+const q = s => '<span class="qty'+(s.replace(/<[^>]+>/g,'').length>26 ? ' lg' : '')+'">'+s+'</span>';
+const eqs = s => '<span class="op">=</span>'+s;
+const solWrap = (items,note) => '<div class="solution"><h3>Worked solution</h3><ol>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ol>'+(note ? '<p class="note">'+note+'</p>' : '')+'</div>';
+const SCI_NOTE = 'To type a power of ten, enter 7.5 × 10<sup>−6</sup> as <b>7.5e-6</b> or <b>7.5 x 10^-6</b>.';
+
+/* ---------- Unit chains ---------- */
+// One conversion factor. p = 2 or 3 squares or cubes the whole fraction. exact: a definition.
+function fac(nt,ut,nb,ub,o){
+  o=o||{};
+  return {t:N(nt), ut, b:N(nb), ub, p:o.p||1, blank:o.blank!==false, why:o.why||'', kind:o.kind||'unit'};
+}
+const tok = (u,p) => p>1 ? u+p : u;
+const PREFIX = {T:12,G:9,M:6,k:3,d:-1,c:-2,m:-3,u:-6,n:-9,p:-12};
+const PNAME = {T:'tera',G:'giga',M:'mega',k:'kilo',d:'deci',c:'centi',m:'milli',u:'micro',n:'nano',p:'pico'};
+const baseOf = u => u.length>1 && PREFIX[u[0]]!==undefined ? u.slice(1) : u;
+const pre = u => baseOf(u)===u ? '' : u[0];
+// Prefixed unit to base unit, or back, the way the slides write it: 1 mm = 1 × 10^-3 m.
+const toBase = u => fac('1e'+PREFIX[pre(u)], baseOf(u), '1', u, {why:PNAME[pre(u)]+' means 1 × 10<sup>'+minus(PREFIX[pre(u)])+'</sup>'});
+const fromBase = u => fac('1', u, '1e'+PREFIX[pre(u)], baseOf(u), {why:PNAME[pre(u)]+' means 1 × 10<sup>'+minus(PREFIX[pre(u)])+'</sup>'});
+const K1000 = {kmFromM:()=>fac('1','km','1000','m'), mFromCm:p=>fac('1','m','100','cm',{p}), cmFromM:p=>fac('100','cm','1','m',{p}), LfromML:()=>fac('1','L','1000','mL'), mLfromL:()=>fac('1000','mL','1','L'), kgFromG:()=>fac('1','kg','1000','g')};
+
+function chainMath(C, mode){
+  const live=mode==='live', full=mode==='full', kp=C.pre||'', s=C.start, gone=[];
+  // Which places hold the units that survive: 's' for the starting value, or the number of a factor.
+  let top=s.ut, bot=s.b?s.ub:null, kt='s', kb='s'; C.factors.forEach((f,i)=>{ const a=tok(f.ut,f.p), b=tok(f.ub,f.p); if(b===top){ top=a; kt=i; } else if(bot&&a===bot){ bot=b; kb=i; } });
+  const u=(t,shown,stay)=>{ if(!full||stay) return shown; if(gone.indexOf(uw(t))<0) gone.push(uw(t)); return cx(shown); };
+  const num=(o,k,label)=> o.v===1 && o.h==='1' ? '1' : live ? blankIn(k,label,o.h.indexOf('sup')>0||o.h.length>5) : mode==='ph' ? PH : o.h;
+  const side=(o,un,p,k,stay)=>{ const inner=num(o,k,'number of '+uw(un)+(p>1 ? ' inside the parentheses' : ''))+' '+u(tok(un,p),one(o.h,uh(un)),stay);
+    return p>1 ? '('+inner+')<sup>'+p+'</sup>' : inner; };
+  let out = s.b ? frac(s.t.h+' '+u(s.ut,one(s.t.h,uh(s.ut)),kt==='s'), s.b.h+' '+u(s.ub,uh(s.ub),kb==='s')) : q((C.sd&&!full?prevH(C.sd):s.t.h)+' '+u(s.ut,one(s.t.h,uh(s.ut)),kt==='s'));
+  let words = s.b ? 'the fraction '+s.t.w+' '+uw(s.ut)+' over '+s.b.w+' '+uw(s.ub) : (C.sd&&!full?prevW(C.sd):s.t.w)+' '+uw(s.ut);
+  const pw = p => p===3 ? ' cubed' : p===2 ? ' squared' : '';
+  C.factors.forEach((f,i)=>{
+    out+=XOP+frac(side(f.t,f.ut,f.p,kp+'t'+i,kt===i), side(f.b,f.ub,f.p,kp+'b'+i,kb===i));
+    const W=(o,un)=> (f.p>1 ? 'the quantity ' : '')+((mode==='ph' && o.h!=='1') ? 'blank' : o.w)+' '+uw(un)+pw(f.p);
+    words+=' times the fraction '+W(f.t,f.ut)+' over '+W(f.b,f.ub);
+  });
+  const an = full ? sig(C.ans,C.sf) : '?', anw = full ? N(sigS(C.ans,C.sf)).w : 'what';
+  out+='<span class="grp"><span class="op">=</span><span class="qty'+(full?' ans-final':'')+'">'+an+' '+unitH(C.end.t,C.end.b)+'</span></span>';
+  words+=' equals '+anw+' '+unitW(C.end.t,C.end.b)+'.'+(full&&gone.length ? ' Units that cancel: '+gone.join(', ')+'.' : '');
+  return live ? row(out) : mrow(out,words);
+}
+const node = (t,c) => '<li class="rn '+c+'">'+t+'</li>';
+const ARR = '<li class="rs" aria-hidden="true">→</li>';
+// Follow the units through the chain. Throws if a factor does not cancel anything.
+function track(start,factors){
+  let top=start.ut, bot=start.b ? start.ub : null; const T=[top], B=bot?[bot]:[];
+  factors.forEach(f=>{
+    const a=tok(f.ut,f.p), b=tok(f.ub,f.p);
+    if(b===top){ top=a; T.push(a); } else if(bot && a===bot){ bot=b; B.push(b); } else throw new Error('factor does not cancel: '+a+'/'+b+' after '+top+'/'+bot);
+  });
+  return {top,bot,T,B};
+}
+function routeHTML(tr){
+  const line=(L,name)=>'<ol class="route" aria-label="'+name+'">'+L.map((u,i)=>node(uh(u), i===0 ? 'a' : i===L.length-1 ? 'b' : 'c')).join(ARR)+'</ol>';
+  if(tr.B.length>1) return '<p class="rlab">On top</p>'+line(tr.T,'Route for the unit on top')+'<p class="rlab">On the bottom</p>'+line(tr.B,'Route for the unit on the bottom');
+  return line(tr.T,'Route');
+}
+function chainProblem(o){
+  const tr=track(o.start,o.factors), C={start:o.start, factors:o.factors, end:{t:tr.top,b:tr.bot}, sf:o.sf||countSF(o.start.s)};
+  const r=f=>Math.pow(f.t.v/f.b.v,f.p); let v=o.start.t.v/(o.start.b ? o.start.b.v : 1); const part=[];
+  o.factors.forEach(f=>{ v*=r(f); part.push(v); }); C.ans=v;
+  const err=[], n=o.factors.length;
+  o.factors.forEach(f=>{ if(f.p>1){ const one=f.t.v/f.b.v; err.push({value:v/Math.pow(one,f.p-1), msg:'It looks like '+(f.p===3?'a cubed':'a squared')+' unit got a plain factor. '+(f.p===3?'Cube':'Square')+' everything inside the parentheses, the number as well as the unit.'}); } });
+  o.factors.forEach(f=>{ const x=r(f), a=uh(f.ut), b=uh(f.ub); if(Math.abs(x-1)>1e-9){
+    err.push({value:v/(x*x), msg:'One factor looks upside down. Check the one with '+a+' and '+b+': the unit you want to lose goes on the opposite side from where it is now.'}); } });
+  o.factors.forEach((f,i)=>{ if(i<n-1){ const t2=track(o.start,o.factors.slice(0,i+1)); err.push({value:part[i], msg:'That is the value in '+unitH(t2.top,t2.bot)+'. Keep going until only '+unitH(tr.top,tr.bot)+' is left.'}); } });
+  o.factors.forEach(f=>{ const x=r(f); if(n>1 && Math.abs(x-1)>1e-9) err.push({value:v/x, msg:'One step seems to be missing: the factor that connects '+uh(f.ub)+' and '+uh(f.ut)+'.'}); });
+  (o.errors||[]).forEach(e=>err.push(e));
+  const U=unitH(tr.top,tr.bot), show=sig(v,C.sf)+' '+U;
+  const P={type:'num', label:o.label||'Your answer', unit:U, unitW:unitW(tr.top,tr.bot), answer:v, sf:C.sf, sfWhy:o.sfWhy||'the same as the measured value you started with', errors:cleanErr(err,v), show,
+    generic:o.generic||'Not yet. Write each factor so the unit you want to lose cancels, then multiply across the top and divide by everything on the bottom.'};
+  const blanks={}; o.factors.forEach((f,i)=>{ if(!(f.t.h==='1')) blanks['t'+i]={want:f.t.v,f,u:f.ut}; if(!(f.b.h==='1')) blanks['b'+i]={want:f.b.v,f,u:f.ub}; });
+  const facts=o.factors.filter(f=>f.why).map(f=>f.why).filter((x,i,a)=>a.indexOf(x)===i);
+  const blankMsg=got=>{ for(const k in got){ const g=got[k]; if(g && !g.empty && !g.good){ const f=blanks[k].f;
+      if(Math.abs(g.v*blanks[k].want-1)<1e-6 && f.kind==='unit') return 'That power of ten has the wrong sign. '+cap(f.why)+'.';
+      return 'Check the number next to <b>'+uh(blanks[k].u)+'</b>. '+eqText(f); } } return ''; };
+  const route=routeHTML(tr);
+  const note=o.note!==undefined ? o.note : /<sup>/.test(sig(v,C.sf)) ? SCI_NOTE : null;
+  return {kind:o.kind, type:o.type||o.sub, key:o.key||o.sub, sub:o.sub||null, ctx:o.ctx||'', fig:o.fig||null, facts:o.facts||null, note, question:o.question, parts:[P], blanks, blankMsg, C,
+    guided:lab('Your route')+route+lab('Fill in the blanks, then calculate. The units are already arranged so that they cancel.')+chainMath(C,'live'),
+    hints:[lab('Hint 1: your route')+route+(o.hint ? txt(o.hint) : facts.length ? txt(cap(facts.join('; '))+'.') : ''), lab('Hint 2: the setup')+chainMath(C,'ph')],
+    solution:solWrap(['<b>Map the route.</b>'+route+(facts.length ? txt(cap(facts.join('; '))+'.') : ''), '<b>Write one factor for each step.</b> The lines show the units that cancel.'+chainMath(C,'full'),
+      '<b>Round.</b> '+(C.sf ? cap(plural(C.sf,'significant figure'))+', '+P.sfWhy+': <b>'+show+'</b>.' : '')].concat(o.sense ? ['<b>Does it make sense?</b> '+(typeof o.sense==='function' ? o.sense(v) : o.sense)] : []), o.solNote||'')};
+}
+const LEAD={density:'The density is ',given:'The problem says ',mm:'From the periodic table: ',av:'Avogadro’s number: ',ratio:'From the formula or the balanced equation: ',conc:'The concentration is '};
+const eqText = f => (LEAD[f.kind]||'Remember: ')+(f.b.h==='1' ? f.b.h+' '+uh(f.ub)+' = '+f.t.h+' '+uh(f.ut) : f.t.h+' '+uh(f.ut)+' = '+f.b.h+' '+uh(f.ub))+'.';
+const cleanErr = (e,ans) => e.filter((x,i,a)=> isFinite(x.value) && Math.abs(x.value-ans)/Math.abs(ans)>0.02 && a.findIndex(y=>Math.abs(y.value-x.value)<=0.011*Math.abs(x.value))===i);
+const start = (s,ut,b,ub) => ({s:String(s), t:N(s), ut, b:b?N(b):null, ub:ub||null});
+
+
+/* ---------- Elements: symbol, name, atomic mass (Burdge and Overby), period, group, kind, family ---------- */
+const ELS='H Hydrogen 1.008 1 1 n -;He Helium 4.003 1 18 n noble;Li Lithium 6.941 2 1 m alkali;Be Beryllium 9.012 2 2 m earth;B Boron 10.81 2 13 d -;C Carbon 12.01 2 14 n -;N Nitrogen 14.01 2 15 n -;O Oxygen 16.00 2 16 n chalc;F Fluorine 19.00 2 17 n halo;Ne Neon 20.18 2 18 n noble;Na Sodium 22.99 3 1 m alkali;Mg Magnesium 24.31 3 2 m earth;Al Aluminum 26.98 3 13 m -;Si Silicon 28.09 3 14 d -;P Phosphorus 30.97 3 15 n -;S Sulfur 32.07 3 16 n chalc;Cl Chlorine 35.45 3 17 n halo;Ar Argon 39.95 3 18 n noble;K Potassium 39.10 4 1 m alkali;Ca Calcium 40.08 4 2 m earth;Sc Scandium 44.96 4 3 m trans;Ti Titanium 47.87 4 4 m trans;V Vanadium 50.94 4 5 m trans;Cr Chromium 52.00 4 6 m trans;Mn Manganese 54.94 4 7 m trans;Fe Iron 55.85 4 8 m trans;Co Cobalt 58.93 4 9 m trans;Ni Nickel 58.69 4 10 m trans;Cu Copper 63.55 4 11 m trans;Zn Zinc 65.41 4 12 m -;Ga Gallium 69.72 4 13 m -;Ge Germanium 72.64 4 14 d -;As Arsenic 74.92 4 15 d -;Se Selenium 78.96 4 16 n chalc;Br Bromine 79.90 4 17 n halo;Kr Krypton 83.80 4 18 n noble;Rb Rubidium 85.47 5 1 m alkali;Sr Strontium 87.62 5 2 m earth;Y Yttrium 88.91 5 3 m trans;Zr Zirconium 91.22 5 4 m trans;Nb Niobium 92.91 5 5 m trans;Mo Molybdenum 95.95 5 6 m trans;Tc Technetium 98 5 7 m trans;Ru Ruthenium 101.1 5 8 m trans;Rh Rhodium 102.9 5 9 m trans;Pd Palladium 106.4 5 10 m trans;Ag Silver 107.9 5 11 m trans;Cd Cadmium 112.4 5 12 m -;In Indium 114.8 5 13 m -;Sn Tin 118.7 5 14 m -;Sb Antimony 121.8 5 15 d -;Te Tellurium 127.6 5 16 d chalc;I Iodine 126.9 5 17 n halo;Xe Xenon 131.3 5 18 n noble;Cs Cesium 132.9 6 1 m alkali;Ba Barium 137.3 6 2 m earth;La Lanthanum 138.9 6 3 m trans;Ce Cerium 140.1 6 0 m -;Pr Praseodymium 140.9 6 0 m -;Nd Neodymium 144.2 6 0 m -;Pm Promethium 145 6 0 m -;Sm Samarium 150.4 6 0 m -;Eu Europium 152.0 6 0 m -;Gd Gadolinium 157.3 6 0 m -;Tb Terbium 158.9 6 0 m -;Dy Dysprosium 162.5 6 0 m -;Ho Holmium 164.9 6 0 m -;Er Erbium 167.3 6 0 m -;Tm Thulium 168.9 6 0 m -;Yb Ytterbium 173.0 6 0 m -;Lu Lutetium 175.0 6 0 m -;Hf Hafnium 178.5 6 4 m trans;Ta Tantalum 180.9 6 5 m trans;W Tungsten 183.8 6 6 m trans;Re Rhenium 186.2 6 7 m trans;Os Osmium 190.2 6 8 m trans;Ir Iridium 192.2 6 9 m trans;Pt Platinum 195.1 6 10 m trans;Au Gold 197.0 6 11 m trans;Hg Mercury 200.6 6 12 m -;Tl Thallium 204.4 6 13 m -;Pb Lead 207.2 6 14 m -;Bi Bismuth 209.0 6 15 m -;Po Polonium 209 6 16 d chalc;At Astatine 210 6 17 d halo;Rn Radon 222 6 18 n noble;Fr Francium 223 7 1 m alkali;Ra Radium 226 7 2 m earth;Ac Actinium 227 7 3 m trans;Th Thorium 232.0 7 0 m -;Pa Protactinium 231.0 7 0 m -;U Uranium 238.0 7 0 m -;Np Neptunium 237 7 0 m -;Pu Plutonium 239 7 0 m -;Am Americium 243 7 0 m -;Cm Curium 247 7 0 m -;Bk Berkelium 249 7 0 m -;Cf Californium 252 7 0 m -;Es Einsteinium 252 7 0 m -;Fm Fermium 257 7 0 m -;Md Mendelevium 258 7 0 m -;No Nobelium 259 7 0 m -;Lr Lawrencium 262 7 0 m -;Rf Rutherfordium 261 7 4 m trans;Db Dubnium 262 7 5 m trans;Sg Seaborgium 266 7 6 m trans;Bh Bohrium 272 7 7 m trans;Hs Hassium 277 7 8 m trans;Mt Meitnerium 276 7 9 m trans;Ds Darmstadtium 281 7 10 m trans;Rg Roentgenium 280 7 11 m trans;Cn Copernicium 285 7 12 m -;Nh Nihonium 285 7 13 u -;Fl Flerovium 287 7 14 u -;Mc Moscovium 289 7 15 u -;Lv Livermorium 291 7 16 u -;Ts Tennessine 293 7 17 u -;Og Oganesson 294 7 18 u -'.split(';').map((r,i)=>{ const a=r.split(' '); return {s:a[0],n:a[1].toLowerCase(),m:a[2],p:+a[3],g:+a[4],k:a[5],fam:a[6],z:i+1}; });
+const EL=Object.fromEntries(ELS.map(e=>[e.s,e]));
+
+/* ---------- Formulas ---------- */
+// Counts the atoms in a formula, with parentheses and a dot for a hydrate: Fe2(SO4)3, CuSO4·5H2O.
+function atomsOf(f){
+  const out={}; const add=(o,k)=>{ for(const s in o) out[s]=(out[s]||0)+o[s]*k; };
+  f.replace(/\^.*$/,'').split('·').forEach(piece=>{ const lead=piece.match(/^\d+/), k=lead?+lead[0]:1; const s=lead?piece.slice(lead[0].length):piece, st=[{}]; const re=/([A-Z][a-z]?)(\d*)|(\()|\)(\d*)/g; let m;
+    while((m=re.exec(s))){ if(m[1]){ const t=st[st.length-1]; t[m[1]]=(t[m[1]]||0)+(m[2]?+m[2]:1); } else if(m[3]) st.push({}); else { const t=st.pop(), n=m[4]?+m[4]:1, u=st[st.length-1]; for(const x in t) u[x]=(u[x]||0)+t[x]*n; } }
+    add(st[0],k); });
+  return out;
+}
+// Formula as shown: subscripts, and a charge after ^ (SO4^2-).
+function fh(f){ const p=f.split('^'); return p[0].replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>')+(p[1]?'<sup>'+p[1].replace('-','−')+'</sup>':''); }
+const r3 = x => Math.round(x*1e6)/1e6;
+const mmV = f => { const a=atomsOf(f); return r3(Object.keys(a).reduce((t,s)=>t+a[s]*Number(EL[s].m),0)); };
+const mmS = f => { const v=mmV(f); return v<10 ? (Math.round(v*1000)/1000).toFixed(3) : (Math.round(r3(v*100))/100).toFixed(2); };   // molar mass, as written
+const NM={};   // names of substances, for reading aloud
+const nm = f => NM[f] || (EL[f] ? EL[f].n : f.replace('^',' ').replace(/-$/,' minus ion').replace(/\+$/,' plus ion'));
+function unit(id,shown,words){ UNITS[id]=[shown,words]; return id; }
+const gU = f => unit('g:'+f,'g '+fh(f),'grams of '+nm(f)), molU = f => unit('mol:'+f,'mol '+fh(f),'moles of '+nm(f));
+const partU = (f,w) => unit(w+':'+f,w+' '+fh(f),w+' of '+nm(f));     // atoms, molecules, formula units, ions
+const AV='6.022e23';
+const mmTo = f => fac('1',molU(f),mmS(f),gU(f),{kind:'mm',why:'1 mol '+fh(f)+' = '+mmS(f)+' g'}), mmFrom = f => fac(mmS(f),gU(f),'1',molU(f),{kind:'mm',why:'1 mol '+fh(f)+' = '+mmS(f)+' g'});
+const avTo = (f,w) => fac(AV,partU(f,w),'1',molU(f),{kind:'av',why:'1 mol = 6.022 × 10<sup>23</sup> '+w}), avFrom = (f,w) => fac('1',molU(f),AV,partU(f,w),{kind:'av',why:'1 mol = 6.022 × 10<sup>23</sup> '+w});
+const ratio = (nt,ut,nb,ub,why) => fac(String(nt),ut,String(nb),ub,{kind:'ratio',why:why||''});
+function mmShow(f){ const a=atomsOf(f), k=Object.keys(a); return k.map(s=>a[s]+'('+EL[s].m+')').join(' + ')+' = '+mmS(f)+' g/mol'; }
+
+/* ---------- Math written once and shown three ways: with blanks, with question marks, and worked out ---------- */
+// {v,u,k,x}: a number with a unit; k makes it a blank, x strikes the unit. {t,x}: a unit alone. {f:[top,bottom]}: a fraction.
+// {p:[...],pow}: parentheses. {r}: a square root. {res,u}: the result. {h,w}: anything else, with words. A string is a sign.
+unit('J','J','joules'); unit('kJ','kJ','kilojoules'); unit('Hz','s<sup>−1</sup>','per second'); unit('Js','J·s','joule seconds'); unit('ms1','m/s','meters per second'); unit('amu','amu','atomic mass units'); unit('mol','mol','moles'); unit('gmol','g/mol','grams per mole'); unit('kJmol','kJ/mol','kilojoules per mole'); unit('pct','%','percent'); unit('nm','nm','nanometers'); unit('photon','photons','photons'); unit('photon1','photon','photons');
+const PI={h:'π',w:'pi',n:Math.PI};
+const an = w => (/^[aeiou]/i.test(w)?'an ':'a ')+w;
+const sym = (h,w) => ({h,w:w||h});
+const OPW={'×':'times','+':'plus','−':'minus','=':'equals','≈':'is about','≥':'is at least','·':'','(':'the quantity',')':'','ln':''};
+const val=(v,u,o)=>Object.assign({v:String(v),u:u||''},o||{});
+const un=(t,x)=>({t,x});
+const over=(a,b)=>({f:[[].concat(a),[].concat(b)]});
+const res=(v,sf,u,o)=>Object.assign({res:v,sf,u:u||''},o||{});
+// One of something: 1 electron, not 1 electrons.
+const one = (v,u) => String(v).replace('-','')==='1' ? u.replace(/^(<[^>]+>)?((?:[a-z]+ )*[a-z]{3,})s\b(?! of)/,'$1$2') : u;
+const uH = u => u ? (UNITS[u] ? uh(u) : u) : '', uW = u => u ? (UNITS[u] ? uw(u) : u) : '';
+const resH = t => t.txt!==undefined ? t.txt : t.sf ? sig(t.res,t.sf) : minus(String(t.res)), resW = t => t.txt!==undefined ? t.txt.replace(/<[^>]+>/g,'').replace('−','minus ') : t.sf ? N(sigS(t.res,t.sf)).w : String(t.res).replace('-','minus ');
+function ex(T,mode){
+  let h='', w='';
+  T.forEach(t=>{
+    if(typeof t==='string'){ h+= t==='×' ? XOP : t==='·' ? '·' : '<span class="op">'+t+'</span>'; w+=' '+(OPW[t]!==undefined?OPW[t]:t); }
+    else if(t.f){ const a=ex(t.f[0],mode), b=ex(t.f[1],mode); h+=frac(a.h,b.h); w+=' the fraction'+a.w+' over'+b.w; }
+    else if(t.r){ const a=ex(t.r,mode); h+='<span class="rt"><span class="rs2">√</span><span class="rb">'+a.h+'</span></span>'; w+=' the square root of'+a.w; }
+    else if(t.p){ const a=ex(t.p,mode); h+='<span class="par">(</span>'+a.h+'<span class="par">)</span>'+(t.pow?'<sup>'+t.pow+'</sup>':''); w+=' the quantity'+a.w+(t.pow===2?' squared':t.pow===3?' cubed':''); }
+    else if(t.t!==undefined){ h+='<span class="uo">'+(t.x&&mode==='full'?cx(uH(t.t)):uH(t.t))+'</span>'; w+=' '+uW(t.t).replace(/^(\w+)s\b/,'$1'); }
+    else if(t.res!==undefined){ h+='<span class="qty'+(t.mid?'':' ans-final')+'">'+(mode==='full'?resH(t):'?')+(t.u?(t.u==='pct'?'':' ')+(t.x&&mode==='full'?cx(one(t.txt||t.res,uH(t.u))):one(t.txt||t.res,uH(t.u))):'')+'</span>'; w+=' '+(mode==='full'?resW(t):'what')+(t.u?' '+uW(t.u):''); }
+    else if(t.h!==undefined){ h+=q(t.h); w+=' '+t.w; }
+    else { const n=N(t.v), U=t.u ? (t.u==='pct'?'':' ')+(t.xu&&mode==='full'?t.xu:t.x&&mode==='full'?cx(one(t.v,uH(t.u))):one(t.v,uH(t.u))) : '';
+      const num=t.d&&mode!=='full' ? prevH(t.d) : t.k&&mode==='live' ? blankIn(t.k,t.l||('number'+(t.u?' of '+uW(t.u):'')),t.v.length>4) : t.k&&mode==='ph' ? PH : n.h;
+      h+='<span class="qty">'+num+U+(t.pow?'<sup>'+t.pow+'</sup>':'')+'</span>'; w+=' '+(t.d&&mode!=='full'?prevW(t.d):t.k&&mode==='ph'?'blank':n.w)+(t.u?' '+uW(t.u):'')+(t.pow===2?' squared':''); }
+  });
+  return {h,w};
+}
+const exRow=(T,mode)=>{ const r=ex(T,mode); return mode==='live' ? row(r.h) : mrow(r.h,cap(r.w.trim().replace(/ +/g,' '))+'.'); };
+const blanksOf=(T,out)=>{ T.forEach(t=>{ if(typeof t==='string') return; if(t.f){ blanksOf(t.f[0],out); blanksOf(t.f[1],out); } else if(t.r) blanksOf(t.r,out); else if(t.p) blanksOf(t.p,out); else if(t.k) out[t.k]={want:Number(t.v),tol:t.tol,m:t.m,u:t.u}; }); return out; };
+// A number to type. errors: [[value, message], ...]
+function numPart(label,u,ans,sf,o){
+  o=o||{}; const U=uH(u);
+  return Object.assign({type:'num',label,unit:U,unitW:uW(u)||'a number',answer:ans,sf:sf||null,sfWhy:'the same as the measured values',show:(sf?sig(ans,sf):minus(String(ans)))+(U?(u==='pct'?'':' ')+U:''),generic:''},o,
+    {errors:(o.abs!==undefined ? (o.errors||[]).map(e=>({value:e[0],msg:e[1]})).filter((e,i,a)=>isFinite(e.value)&&Math.abs(e.value-ans)>2*o.abs+1e-9&&a.findIndex(y=>Math.abs(y.value-e.value)<=o.abs)===i) : cleanErr((o.errors||[]).map(e=>({value:e[0],msg:e[1]})),ans))});
+}
+const intPart=(label,ans,o)=>numPart(label,'',ans,null,Object.assign({abs:0.01},o||{}));
+function choicePart(label,answer,opts,o){ o=o||{}; return Object.assign({type:'choice',label,answer:String(answer),options:opts.map(x=>({v:String(x[0]),h:x[1]})),show:opts.find(x=>String(x[0])===String(answer))[1]},o); }
+const textPart=(label,typed,accept,o)=>Object.assign({type:'text',label,typed,accept,show:typed},o||{});
+// A chain used as one step of a longer problem. pre keeps its blanks apart from those of other chains.
+function mkC(start,factors,sf,pre){ const tr=track(start,factors); let v=start.t.v/(start.b?start.b.v:1); factors.forEach(f=>{ v*=Math.pow(f.t.v/f.b.v,f.p); }); return {start,factors,end:{t:tr.top,b:tr.bot},sf,ans:v,pre:pre||''}; }
+const chBlanks=(C,out)=>{ C.factors.forEach((f,i)=>{ if(f.t.h!=='1') out[(C.pre||'')+'t'+i]={want:f.t.v,u:f.ut,m:'Check the number next to <b>'+uh(f.ut)+'</b>. '+eqText(f)}; if(f.b.h!=='1') out[(C.pre||'')+'b'+i]={want:f.b.v,u:f.ub,m:'Check the number next to <b>'+uh(f.ub)+'</b>. '+eqText(f)}; }); return out; };
+// A value found in an earlier step. The guided setup names the step and does not give the value away.
+const prevH=n=>'<span class="prev">step '+n+'</span>', prevW=n=>'your answer from step '+n;
+function markPrev(o){
+  const given=(o.question+' '+(o.facts||'')+' '+(o.fig||'')).replace(/ × 10<sup>(.*?)<\/sup>/g,'e$1').replace(/−/g,'-').replace(/<[^>]+>/g,' '), R=[]; let no=0;
+  const has=v=>new RegExp('(^|[^\\d.])'+String(v).replace(/[.+*]/g,'\\$&')+'($|[^\\d.]|\\.(?!\\d))').test(given);
+  const find=v=>{ const x=Math.abs(Number(v)); if(!x||x===1||has(v)) return 0; const r=R.find(r=>Math.abs(x-r.v)<=0.004*r.v); return r?r.n:0; };
+  const walk=T=>T.forEach(t=>{ if(typeof t==='string') return; if(t.f){ walk(t.f[0]); walk(t.f[1]); } else if(t.r) walk(t.r); else if(t.p) walk(t.p); else if(t.v!==undefined&&!t.k) t.d=find(t.v); });
+  o.steps.forEach(s=>{ if(!(s.e||s.c||s.g)) return; s.no=++no; if(s.e){ const at=s.e.lastIndexOf('='); walk(s.e); s.e.slice(at+1).forEach(t=>{ if(t.res!==undefined&&t.res) R.push({v:Math.abs(t.res),n:no}); }); } if(s.c){ s.c.sd=find(s.c.start.s); R.push({v:Math.abs(s.c.ans),n:no}); } });
+  return no;
+}
+function calcProblem(o){
+  o.parts.forEach(p=>{ if(p.type==='num'&&!p.generic) p.generic='Not yet. '+o.hint; }); const bl=o.steps.reduce((a,s)=>s.c?chBlanks(s.c,a):s.e?blanksOf(s.e,a):a,{}), sci=o.parts.some(p=>p.type==='num'&&/10<sup>/.test(p.show));
+  const many=markPrev(o)>1, nl=s=>(s.n?lab((many&&s.no?'Step '+s.no+': ':'')+s.n):'');
+  return {kind:o.kind,type:o.type||o.sub,sub:o.sub,key:o.key||o.sub,ctx:o.ctx||'',fig:o.fig||null,facts:o.facts||null,note:o.note!==undefined?o.note:sci?SCI_NOTE:null,question:o.question,parts:o.parts,blanks:bl,steps:o.steps,
+    blankMsg:g=>{ for(const k in g) if(g[k]&&!g[k].empty&&!g[k].good) return bl[k].m || (Math.abs(g[k].v*bl[k].want-1)<1e-6||(g[k].v&&bl[k].want&&Math.abs(Math.log10(Math.abs(g[k].v/bl[k].want))%1)<1e-6) ? 'Check the power of ten or the decimal point in one of the blanks.' : 'Check the number'+(bl[k].u?' next to <b>'+uH(bl[k].u)+'</b>':' in the red blank')+'.'); return ''; },
+    guided:(o.guide||'')+o.steps.map(s=>s.c?nl(s)+chainMath(s.c,'live'):s.e?nl(s)+exRow(s.e,'live'):s.g?nl(s)+txt(s.g):'').join(''),
+    hints:[lab('Hint 1')+txt(o.hint), o.hint2 ? lab('Hint 2')+o.hint2 : lab('Hint 2: the setup')+o.steps.map(s=>s.c?(many?nl(s):'')+chainMath(s.c,'ph'):s.e?(many?nl(s):'')+exRow(s.e,'ph'):'').join('')],
+    solution:solWrap(o.steps.map(s=>'<b>'+(s.n||'Work it out')+(/[?.:]$/.test(s.n||'')?'':'.')+'</b>'+(s.a?' '+s.a:'')+(s.c?chainMath(s.c,'full'):s.e?exRow(s.e,'full'):'')+(s.b||'')).concat(o.sense?['<b>Does it make sense?</b> '+o.sense]:[]),o.solNote||'')};
+}
+
+/* ---------- Banks of short items to sort ---------- */
+function makeBank(kind,key,B){
+  let L; const want=B.min||Math.min(B.opts.length,3), n=B.n||4;
+  for(let i=0;;i++){ L=shuffle(B.items).slice(0,n); if(new Set(L.map(x=>x[1])).size>=Math.min(want,n)||i>400) break; }
+  const name=v=>B.opts.find(o=>o[0]===v)[1];
+  const parts=L.map(it=>({type:'choice',stack:true,label:it[0],answer:it[1],options:B.opts.map(o=>({v:o[0],h:o[1]})),show:B.keep?name(it[1]):name(it[1]).charAt(0).toLowerCase()+name(it[1]).slice(1),errs:null,wrong:'Not quite. '+B.hint,why:it[2]}));
+  return {kind,type:key,sub:key,key,ctx:B.sec||'',fig:null,note:null,facts:B.facts||null,question:B.q,parts,blanks:{},blankMsg:()=>'',guided:lab('How to decide')+B.rule,hints:[lab('Hint 1')+txt(B.hint),lab('Hint 2')+B.rule],
+    solution:solWrap(parts.map(p=>p.label.replace(/\.$/,'')+': <b>'+p.show+'</b>. '+p.why))};
+}
+const ul=L=>'<ul class="plain">'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+// One question with its own choices. o: {q, opts:[[html, message if chosen]], a: index of the right one, why, hint, rule}
+function mcProblem(o){
+  const L=o.opts.map((x,i)=>({v:'o'+i,h:Array.isArray(x)?x[0]:x,m:Array.isArray(x)?x[1]:''})), S=o.keep?L:shuffle(L), A=L[o.a||0];
+  return {kind:o.kind,type:o.sub,sub:o.sub,key:o.key||o.sub,ctx:o.ctx||'',fig:o.fig||null,facts:o.facts||null,note:null,question:o.question,blanks:{},blankMsg:()=>'',
+    parts:[{type:'choice',stack:true,label:o.label||'Choose one',answer:A.v,options:S.map(x=>({v:x.v,h:x.h})),show:o.show||A.h,errs:Object.fromEntries(L.map(x=>[x.v,x.m||('Not that one. '+o.hint)])),figs:o.figs}],
+    guided:lab('How to decide')+(o.rule||txt(o.hint)),hints:[lab('Hint 1')+txt(o.hint),lab('Hint 2')+(o.rule||txt(o.hint2||o.hint))],solution:solWrap(o.sol||['<b>'+(o.show?cap(o.show):A.h)+'</b>',o.why])};
+}
+
+/* ---------- Pictures ---------- */
+const svg=(w,h,alt,inner,o)=>'<div class="fig"><svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img" aria-label="'+alt.replace(/"/g,'&quot;')+'">'+inner+'</svg></div>';
+const T_=(x,y,t,o)=>{ o=o||{}; return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||15)+'" text-anchor="'+(o.a||'middle')+'" fill="'+(o.c||'#14213D')+'"'+(o.b?' font-weight="700"':'')+'>'+t+'</text>'; };
+const L_=(x1,y1,x2,y2,c,w,d)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||'#14213D')+'" stroke-width="'+(w||2)+'"'+(d?' stroke-dasharray="'+d+'"':'')+' stroke-linecap="round"/>';
+
+/* ---------- Choosing problems. A chapter file supplies SECTIONS, KINDS ([id, label, maker] for each section) and MIX. ---------- */
+const subOf = P => P.sub||P.type;
+function makeKind(section,id,avoid){
+  const K=KINDS[section].find(k=>k[0]===id);
+  for(let i=0;i<5000;i++){ const P=K[2](id); if(subOf(P)===id && !(i<60 && avoid && avoid.indexOf(P.key+'|'+id)>=0 && P.key!==id && P.key!==P.type)){ P.kind=section; P.question=P.question.replace(/\b([Aa]) (<b>)?(?=(?:8\d*(?:\.\d+)?|11(?:\.\d+)?|18(?:\.\d+)?)(?![\d.]))/g,(m,a,b)=>a+'n '+(b||'')); if(!P.ctx) P.ctx=K[3]||SECTIONS.find(s=>s.id===section).label; return P; } }
+  throw new Error('no problem of kind '+section+' '+id);
+}
+function makeProblem(kind,prev,only){
+  if(kind==='mixed'){
+    const from=prev&&prev.from, k=pick(MIX.filter(x=>x!==from)), P=makeKind(k,pick(KINDS[k])[0]); P.kind='mixed'; P.from=k; return P;
+  }
+  const last=prev ? subOf(prev) : null, id=only || pick(KINDS[kind].map(k=>k[0]).filter(x=>x!==last));
+  return makeKind(kind,id,prev ? [prev.key+'|'+id] : null);
+}
+// Worked examples for a section: at least one of every kind.
+function makeExamples(kind){
+  if(kind==='mixed') return Array.from({length:8},(_,i)=>{ const k=SECTIONS[i%(SECTIONS.length-1)].id, K=pick(KINDS[k]); return {label:SECTIONS.find(s=>s.id===k).label+': '+K[1].charAt(0).toLowerCase()+K[1].slice(1), P:makeKind(k,K[0])}; });
+  const n=EX_TWICE.indexOf(kind)>=0||KINDS[kind].length<4 ? 2 : 1, used=[], out=[];
+  KINDS[kind].forEach(K=>{ for(let i=0;i<n;i++){ const P=makeKind(kind,K[0],used); used.push(P.key+'|'+K[0]); out.push({label:K[1],P}); } });
+  return out;
+}
+const exCount=id=>id==='mixed'?8:KINDS[id].length*(EX_TWICE.indexOf(id)>=0||KINDS[id].length<4?2:1);
+
+/* ============================================================
+   Names and formulas, used by several chapters
+   ============================================================ */
+// Cations: [symbol, charge, name, needs a Roman numeral]
+const CAT=[['Li',1,'lithium'],['Na',1,'sodium'],['K',1,'potassium'],['Rb',1,'rubidium'],['Cs',1,'cesium'],['Mg',2,'magnesium'],['Ca',2,'calcium'],['Sr',2,'strontium'],['Ba',2,'barium'],['Al',3,'aluminum'],['Zn',2,'zinc'],['Ag',1,'silver'],['Cd',2,'cadmium'],['NH4',1,'ammonium'],
+  ['Fe',2,'iron',1],['Fe',3,'iron',1],['Cu',1,'copper',1],['Cu',2,'copper',1],['Co',2,'cobalt',1],['Co',3,'cobalt',1],['Sn',2,'tin',1],['Sn',4,'tin',1],['Pb',2,'lead',1],['Pb',4,'lead',1],['Cr',2,'chromium',1],['Cr',3,'chromium',1],['Mn',2,'manganese',1],['Ni',2,'nickel',1]];
+const ANI=[['F',1,'fluoride'],['Cl',1,'chloride'],['Br',1,'bromide'],['I',1,'iodide'],['O',2,'oxide'],['S',2,'sulfide'],['N',3,'nitride'],['P',3,'phosphide'],
+  ['OH',1,'hydroxide',1],['NO3',1,'nitrate',1],['NO2',1,'nitrite',1],['SO4',2,'sulfate',1],['SO3',2,'sulfite',1],['CO3',2,'carbonate',1],['HCO3',1,'hydrogen carbonate',1],['PO4',3,'phosphate',1],['ClO4',1,'perchlorate',1],['ClO3',1,'chlorate',1],['ClO2',1,'chlorite',1],['ClO',1,'hypochlorite',1],['CN',1,'cyanide',1],['C2H3O2',1,'acetate',1],['MnO4',1,'permanganate',1],['CrO4',2,'chromate',1],['Cr2O7',2,'dichromate',1]];
+const ROM=['','I','II','III','IV'], gcd=(a,b)=>b?gcd(b,a%b):a;
+const catName=c=>c[2]+(c[3]?'('+ROM[c[1]]+')':'');
+const grp=(f,n)=>n===1?f:(/[A-Z].*[A-Z]|\d/.test(f)?'('+f+')':f)+n;
+const subs=(c,a)=>{ const g=gcd(c[1],a[1]); return [a[1]/g,c[1]/g]; };
+const ionicF=(c,a)=>{ const n=subs(c,a); return grp(c[0],n[0])+grp(a[0],n[1]); };
+const ionicN=(c,a)=>catName(c)+' '+a[2];
+const ionS=(f,q)=>f+'^'+(Math.abs(q)>1?Math.abs(q):'')+(q>0?'+':'-');
+const ionH=(f,q)=>fh(ionS(f,q));
+// Pairs that make a real, ordinary compound.
+function okPair(c,a){
+  const m=c[0], q=c[1], x=a[0];
+  if(m==='NH4') return ['O','OH','N','P','ClO','ClO2','HCO3'].indexOf(x)<0;
+  if(x==='N') return ['Li','Mg','Ca','Sr','Ba','Al','Zn'].indexOf(m)>=0; if(x==='P') return ['Na','K','Ca','Mg','Al','Zn'].indexOf(m)>=0;
+  if(x==='HCO3') return ['Na','K','Li','Ca','Mg'].indexOf(m)>=0; if(x==='ClO'||x==='ClO2') return ['Na','K','Li','Ca','Ba'].indexOf(m)>=0;
+  if(m==='Ag') return ['F','Cl','Br','I','O','S','NO3','CO3','PO4','SO4','CrO4','C2H3O2','CN'].indexOf(x)>=0;
+  if(m==='Al') return ['F','Cl','Br','I','O','S','OH','NO3','SO4','PO4','ClO4','C2H3O2'].indexOf(x)>=0;
+  if(m==='Cu'&&q===1) return ['Cl','Br','I','O','S','CN'].indexOf(x)>=0; if(m==='Pb'&&q===4) return ['O','C2H3O2'].indexOf(x)>=0; if(m==='Sn'&&q===4) return ['Cl','F','O','S','Br'].indexOf(x)>=0; if(m==='Co'&&q===3) return ['F','O','OH'].indexOf(x)>=0;
+  if((m==='Fe'&&q===3)||(m==='Cu'&&q===2)||m==='Cr') return ['F','Cl','Br','O','S','OH','NO3','SO4','PO4','ClO4','C2H3O2'].indexOf(x)>=0&&!(m==='Cr'&&x==='S');
+  if(c[3]) return ['F','Cl','Br','I','O','S','OH','NO3','SO4','CO3','PO4','ClO4','C2H3O2'].indexOf(x)>=0;
+  if(['MnO4','CrO4','Cr2O7','CN','NO2','SO3'].indexOf(x)>=0) return ['Na','K','Li','Ca','Ba','Mg'].indexOf(m)>=0;
+  return !(m==='Be');
+}
+function pairOf(f){ for(;;){ const c=pick(CAT), a=pick(ANI); if(okPair(c,a)&&(!f||f(c,a))) return [c,a]; } }
+const lev=(a,b)=>{ const d=Array.from({length:a.length+1},(_,i)=>[i]); for(let j=0;j<=b.length;j++) d[0][j]=j; for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; };
+const cleanF=r=>String(r).replace(/[₀₁₂₃₄₅₆₇₈₉]/g,c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replace(/[\s_]/g,'').replace(/[•*.]/g,'·');
+const cleanN=r=>String(r).toLowerCase().replace(/\s+/g,' ').replace(/ ?\( ?/g,'(').replace(/ ?\) ?/g,') ').replace(/\s+/g,' ').trim();
+const sameAtoms=(a,b)=>{ const x=atomsOf(a), y=atomsOf(b), k=Object.keys(x); return k.length===Object.keys(y).length&&k.every(s=>x[s]===y[s]); };
+const FNOTE='Type subscripts as ordinary numbers, and mind the capitals: <b>Ca3(PO4)2</b>.';
+// A formula to type. wrong: {typed: message}
+function formPart(label,want,wrong,o){
+  o=o||{};
+  return textPart(label,want,raw=>{ const r=cleanF(raw); if(r===want||(o.any&&/^[A-Za-z0-9()·]+$/.test(r)&&r.length>=want.length-2&&sameAtoms(r,want))) return {ok:true};
+    if(/[+−-]/.test(r)) return {ok:false,msg:'Leave the charges out of the finished formula. They add up to zero.'};
+    if(wrong&&wrong[r]) return {ok:false,msg:wrong[r]};
+    if(r.toLowerCase()===want.toLowerCase()) return {ok:false,msg:'Check the capital letters. Each symbol starts with a capital, and a second letter is lowercase.'};
+    if(/1(?!\d)/.test(r)&&cleanF(r.replace(/([A-Za-z)])1(?!\d)/g,'$1'))===want) return {ok:false,msg:'Right, but leave out the 1. No subscript means one.'};
+    return {ok:false,msg:o.wrong||'Not yet. Check each symbol and each subscript.'}; },{show:'<span class="cfg">'+fh(want)+'</span>',slips:Object.keys(wrong||{}).slice(0,2)});
+}
+// A name to type. tips: [[test on the cleaned answer, message]]
+function namePart(label,want,tips,o){
+  const alt=(o&&o.alt||[]).map(cleanN), W=cleanN(want);
+  return textPart(label,want,raw=>{ const r=cleanN(raw); if(r===W||alt.indexOf(r)>=0) return {ok:true};
+    for(const t of tips||[]) if(t[0](r)) return {ok:false,msg:t[1]};
+    if(lev(r,W)<=2) return {ok:false,msg:'Very close. Check the spelling and the ending.'};
+    const a=r.split(' '), b=W.split(' '); if(a[0]===b[0]) return {ok:false,msg:'The first part is right. Check the rest.'}; if(a[a.length-1]===b[b.length-1]) return {ok:false,msg:'The last part is right. Check the first part.'};
+    return {ok:false,msg:(o&&o.wrong)||'Not yet. Name each part in turn.'}; },{slips:(o&&o.slips)||[]});
+}
+/* ---------- Molecular compounds ---------- */
+const PRE1=['','mono','di','tri','tetra','penta','hexa','hepta','octa','nona','deca'], IDE={O:'oxide',F:'fluoride',Cl:'chloride',Br:'bromide',I:'iodide',S:'sulfide',N:'nitride'};
+const pfx=(n,w)=>{ let p=PRE1[n]; if(w==='oxide') p=p.replace(/[ao]$/,''); return p+w; };
+const MOLC=['CO','CO2','SO2','SO3','N2O','NO2','N2O3','N2O4','N2O5','PCl3','PCl5','PF3','PF5','PBr3','SF4','SF6','CCl4','CF4','CBr4','SiCl4','SiF4','SiO2','BF3','BCl3','P4O10','P4O6','NF3','NCl3','ClF3','BrF5','IF5','IF7','XeF4','XeF6','S2Cl2','OF2','ClO2','Cl2O7','CS2','SeF6','ICl3','As2O3','N2F4','SeO2','TeF6','AsF5'];
+const molParts=f=>{ const m=f.match(/^([A-Z][a-z]?)(\d*)([A-Z][a-z]?)(\d*)$/); return [m[1],+(m[2]||1),m[3],+(m[4]||1)]; };
+const molName=f=>{ const [a,n,b,k]=molParts(f); return (n>1?PRE1[n]:'')+EL[a].n+' '+pfx(k,IDE[b]); };
+const ACIDS=[['HF','hydrofluoric acid','fluoride','F'],['HCl','hydrochloric acid','chloride','Cl'],['HBr','hydrobromic acid','bromide','Br'],['HI','hydroiodic acid','iodide','I'],['H2S','hydrosulfuric acid','sulfide','S'],['HCN','hydrocyanic acid','cyanide','CN'],['HNO3','nitric acid','nitrate','NO3'],['HNO2','nitrous acid','nitrite','NO2'],['H2SO4','sulfuric acid','sulfate','SO4'],['H2SO3','sulfurous acid','sulfite','SO3'],['H2CO3','carbonic acid','carbonate','CO3'],['H3PO4','phosphoric acid','phosphate','PO4'],['HClO4','perchloric acid','perchlorate','ClO4'],['HClO3','chloric acid','chlorate','ClO3'],['HClO2','chlorous acid','chlorite','ClO2'],['HClO','hypochlorous acid','hypochlorite','ClO'],['HC2H3O2','acetic acid','acetate','C2H3O2']];
+/* ---------- Substances with everyday uses, and names for reading aloud ---------- */
+Object.assign(NM,{H2O:'water',CO2:'carbon dioxide',CO:'carbon monoxide',NaCl:'sodium chloride',C12H22O11:'sucrose',C6H12O6:'glucose',C8H10N4O2:'caffeine',C9H8O4:'aspirin',NaHCO3:'sodium hydrogen carbonate',CaCO3:'calcium carbonate',NH3:'ammonia',CH4:'methane',C3H8:'propane',C4H10:'butane',C2H6:'ethane',C2H6O:'ethanol',C2H5OH:'ethanol',C8H18:'octane',H2SO4:'sulfuric acid',HCl:'hydrochloric acid',Al2O3:'aluminum oxide',Fe2O3:'iron(III) oxide',KNO3:'potassium nitrate',TiO2:'titanium(IV) oxide',N2O:'dinitrogen monoxide',H2O2:'hydrogen peroxide',C6H8O6:'vitamin C',C13H18O2:'ibuprofen',C8H9NO2:'acetaminophen',MgO:'magnesium oxide',CaO:'calcium oxide',NaOH:'sodium hydroxide',KOH:'potassium hydroxide',O2:'oxygen',H2:'hydrogen',N2:'nitrogen',Cl2:'chlorine',Br2:'bromine',F2:'fluorine',I2:'iodine',O3:'ozone',SO2:'sulfur dioxide',SO3:'sulfur trioxide',HNO3:'nitric acid',NO:'nitrogen monoxide',NO2:'nitrogen dioxide',C2H2:'acetylene',C2H4:'ethylene',C3H6O:'acetone',CH3OH:'methanol',KClO3:'potassium chlorate',KCl:'potassium chloride',AgNO3:'silver nitrate',AgCl:'silver chloride',BaCl2:'barium chloride',BaSO4:'barium sulfate',Na2SO4:'sodium sulfate',PbI2:'lead(II) iodide',KI:'potassium iodide','Pb(NO3)2':'lead(II) nitrate','Ca3(PO4)2':'calcium phosphate','(NH4)2SO4':'ammonium sulfate',NH4NO3:'ammonium nitrate',CaCl2:'calcium chloride',ZnCl2:'zinc chloride',AlCl3:'aluminum chloride',FeCl3:'iron(III) chloride',Na2CO3:'sodium carbonate','Ca(OH)2':'calcium hydroxide','Mg(OH)2':'magnesium hydroxide',H3PO4:'phosphoric acid',KMnO4:'potassium permanganate',CuSO4:'copper(II) sulfate',KHP:'potassium hydrogen phthalate',NaF:'sodium fluoride',MgCl2:'magnesium chloride',PCl3:'phosphorus trichloride',PCl5:'phosphorus pentachloride',P4:'phosphorus',S8:'sulfur',CS2:'carbon disulfide',CCl4:'carbon tetrachloride',NaN3:'sodium azide',Li3N:'lithium nitride',LiOH:'lithium hydroxide',Li2CO3:'lithium carbonate',HF:'hydrogen fluoride',SF6:'sulfur hexafluoride',C6H6:'benzene',C2H4O2:'acetic acid',HC2H3O2:'acetic acid',CaSO4:'calcium sulfate',Cr2O3:'chromium(III) oxide',CuO:'copper(II) oxide',ZnO:'zinc oxide',Na2O:'sodium oxide',NaBr:'sodium bromide'});
+
+/* ============================================================
+   Balanced equations, used by several chapters
+   ============================================================ */
+function parseRx(t){
+  const side=x=>x.split(' + ').map(s=>{ const m=s.trim().match(/^(\d*)\s*(.+?)(?:\((s|l|g|aq)\))?$/); return {n:+(m[1]||1),f:m[2],st:m[3]||''}; });
+  const [a,b]=t.split(' -> ').map(side); return {L:a,R:b,all:a.concat(b)};
+}
+const rxOK=r=>{ const c={}; const add=(x,k)=>{ const a=atomsOf(x.f); for(const s in a) c[s]=(c[s]||0)+k*a[s]*x.n; const q=x.f.split('^')[1]; if(q){ const m=q.match(/^(\d*)([+-])$/); c.charge=(c.charge||0)+k*x.n*(m[1]?+m[1]:1)*(m[2]==='+'?1:-1); } }; r.L.forEach(x=>add(x,1)); r.R.forEach(x=>add(x,-1)); return Object.values(c).every(v=>v===0); };
+const stH=s=>s?'(<i>'+s+'</i>)':'';
+const spH=(x,co)=>(co!==false&&x.n>1?x.n+' ':'')+fh(x.f)+stH(x.st);
+const rxH=(r,co)=>'<span class="rxn"><span class="sr">'+[r.L,r.R].map(S=>S.map(x=>(co!==false&&x.n>1?x.n+' ':'')+nm(x.f)).join(' and ')).join(' yields ')+'. </span><span aria-hidden="true">'+r.L.map(x=>spH(x,co)).join(' + ')+' → '+r.R.map(x=>spH(x,co)).join(' + ')+'</span></span>';
+const rxFig=r=>'<span class="eqline">'+rxH(r)+'</span>';
+const chargeOf=f=>{ const q=f.split('^')[1]; if(!q) return 0; const m=q.match(/^(\d*)([+-])$/); return (m[1]?+m[1]:1)*(m[2]==='+'?1:-1); };
+const eqPart=(r,label)=>{ const T=x=>{ const a=Object.assign({},atomsOf(x.f)), q=chargeOf(x.f); if(r.all.some(y=>chargeOf(y.f))) a.charge=q; return {h:fh(x.f)+stH(x.st),w:nm(x.f),a}; }; return {type:'eq',label:label||'Fill in every coefficient. A box left empty counts as 1.',left:r.L.map(T),right:r.R.map(T),answer:r.all.map(x=>x.n),show:rxH(r)}; };
+const co=(r,f)=>r.all.find(x=>x.f===f).n;
+// Mole ratio between two substances in a balanced equation, as a conversion factor with a on top.
+const rat=(r,a,b)=>ratio(co(r,a),molU(a),co(r,b),molU(b),'the equation relates '+co(r,a)+' mol '+fh(a)+' and '+co(r,b)+' mol '+fh(b));
+
+
+// uses: compounds.js rx.js
+/* ============================================================
+   Chapter 9 problems
+   ============================================================ */
+const PTABLE=true;
+unit('M','M','moles per liter');
+/* ---------- Solubility ---------- */
+const G1=['Li','Na','K','Rb','Cs','NH4'];
+function solWhy(c,a){ const m=c[0], x=a[0];
+  if(G1.indexOf(m)>=0) return [true,'Every compound of '+(m==='NH4'?'NH<sub>4</sub><sup>+</sup>':'the group 1 ions')+' is soluble.'];
+  if(['NO3','C2H3O2','ClO3','ClO4'].indexOf(x)>=0) return [true,'Every '+a[2]+' is soluble.'];
+  if(['Cl','Br','I'].indexOf(x)>=0) return ['Ag','Pb'].indexOf(m)>=0?[false,cap(a[2])+'s are soluble, except with Ag<sup>+</sup>, Hg<sub>2</sub><sup>2+</sup>, and Pb<sup>2+</sup>.']:[true,cap(a[2])+'s are soluble, and this is not one of the exceptions.'];
+  if(x==='SO4') return ['Ag','Ca','Sr','Ba','Pb'].indexOf(m)>=0?[false,'Sulfates are soluble, except with Ag<sup>+</sup>, Ca<sup>2+</sup>, Sr<sup>2+</sup>, Ba<sup>2+</sup>, Hg<sub>2</sub><sup>2+</sup>, and Pb<sup>2+</sup>.']:[true,'Sulfates are soluble, and this is not one of the exceptions.'];
+  if(x==='OH') return m==='Ba'?[true,'Ba(OH)<sub>2</sub> is one of the few soluble hydroxides.']:[false,'Hydroxides are insoluble, except with group 1 ions and Ba<sup>2+</sup>.'];
+  return [false,cap(a[2])+'s are insoluble, except with group 1 ions and NH<sub>4</sub><sup>+</sup>.']; }
+const C_of=(s,q)=>CAT.find(c=>c[0]===s&&(!q||c[1]===q)), A_of=s=>ANI.find(a=>a[0]===s);
+const SRULE=ul(['<b>Always soluble:</b> group 1 ions, NH<sub>4</sub><sup>+</sup>, nitrates, acetates, chlorates, and perchlorates.','<b>Usually soluble:</b> chlorides, bromides, and iodides (not with Ag<sup>+</sup>, Hg<sub>2</sub><sup>2+</sup>, or Pb<sup>2+</sup>), and sulfates (not with Ag<sup>+</sup>, Ca<sup>2+</sup>, Sr<sup>2+</sup>, Ba<sup>2+</sup>, Hg<sub>2</sub><sup>2+</sup>, or Pb<sup>2+</sup>).','<b>Usually insoluble:</b> carbonates, phosphates, chromates, sulfides, and hydroxides (soluble with group 1, and Ba(OH)<sub>2</sub> is soluble too).']);
+const SCAT=[['Na'],['K'],['NH4'],['Ag'],['Pb',2],['Ba'],['Ca'],['Mg'],['Cu',2],['Fe',3],['Fe',2],['Zn'],['Ni']], SAN=['Cl','Br','I','NO3','SO4','CO3','PO4','OH','S','CrO4','C2H3O2'];
+function solB(){
+  const Y=[],N1=[]; while(Y.length<3||N1.length<3){ const c=C_of(...pick(SCAT)), a=A_of(pick(SAN)); if(!okPair(c,a)||c[0]==='Ag'&&a[0]==='OH'||(a[0]==='CrO4'&&['Na','K','Ag','Pb','Ba'].indexOf(c[0])<0)||(['Mg','Ca','Ba'].indexOf(c[0])>=0&&a[0]==='S')) continue; const w=solWhy(c,a), f=ionicF(c,a), T=w[0]?Y:N1; if(T.length<3&&!T.some(x=>x[0]===fh(f))) T.push([fh(f),w[0]?'y':'n',w[1]]); }
+  return {q:'Is each compound soluble or insoluble in water?',min:2,opts:[['y','Soluble'],['n','Insoluble']],hint:'Look at the cation first. Group 1 and NH<sub>4</sub><sup>+</sup> are always soluble. Then look at the anion.',rule:SRULE,items:Y.concat(N1)};
+}
+const ELB={q:'Is each one a strong electrolyte, a weak electrolyte, or a nonelectrolyte in water?',min:3,opts:[['s','Strong electrolyte'],['w','Weak electrolyte'],['n','Nonelectrolyte']],hint:'Is it a soluble ionic compound or a strong acid? Is it a weak acid or a weak base? If neither, it stays as whole molecules.',rule:ul(['<b>Strong:</b> soluble ionic compounds, strong acids, and strong bases. They come apart completely.','<b>Weak:</b> weak acids and weak bases. Only a few molecules form ions.','<b>Non:</b> other molecular compounds, such as sugars and alcohols.']),
+  items:[['NaCl','s','It is a soluble ionic compound.'],['HCl','s','It is a strong acid.'],['KNO<sub>3</sub>','s','It is a soluble ionic compound.'],['HNO<sub>3</sub>','s','It is a strong acid.'],['NaOH','s','It is a strong base.'],['CaCl<sub>2</sub>','s','It is a soluble ionic compound.'],['HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub>, acetic acid','w','It is a weak acid.'],['NH<sub>3</sub>, ammonia','w','It is a weak base.'],['HF','w','It is a weak acid.'],['H<sub>2</sub>CO<sub>3</sub>','w','It is a weak acid.'],['C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>, sucrose','n','Its molecules stay whole in water.'],['C<sub>2</sub>H<sub>5</sub>OH, ethanol','n','Its molecules stay whole in water.'],['CH<sub>3</sub>OH, methanol','n','Its molecules stay whole in water.'],['C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, glucose','n','Its molecules stay whole in water.']]};
+function mkIons(){
+  let c,a; do{ c=C_of(...pick([['Na'],['K'],['NH4'],['Ba'],['Ca'],['Mg'],['Cu',2],['Fe',3],['Zn'],['Ni'],['Al']])); a=A_of(pick(['Cl','Br','I','NO3','SO4','C2H3O2','ClO4','CO3','PO4','OH'])); }while(!okPair(c,a)||!solWhy(c,a)[0]); const f=ionicF(c,a), n=subs(c,a), t=n[0]+n[1], m=gN(0.115,2.95); unit('ions','mol ions','moles of ions');
+  return calcProblem({sub:'ions',key:f,note:null,question:'What ions form when <b>'+fh(f)+'</b> dissolves in water? How many moles of ions come from <b>'+m+' mol</b> of it?',hint:'It is a soluble ionic compound, so it comes apart completely. Polyatomic ions stay together.',
+    parts:[intPart(ionH(c[0],c[1])+' ions from each formula unit',n[0]),intPart(ionH(a[0],-a[1])+' ions from each formula unit',n[1]),numPart('Moles of ions in all','ions',Number(m)*t,3,{generic:'Not yet. Multiply by the number of ions in one formula unit.',errors:[[Number(m),'Each formula unit gives more than one ion.'],[Number(m)*Object.values(atomsOf(f)).reduce((x,y)=>x+y,0),'Count ions, not atoms. A polyatomic ion stays in one piece.']]})],
+    steps:[{n:'Take it apart',g:'Count each ion in the formula.',a:fh(f)+'(<i>s</i>) → '+(n[0]>1?n[0]+' ':'')+ionH(c[0],c[1])+'(<i>aq</i>) + '+(n[1]>1?n[1]+' ':'')+ionH(a[0],-a[1])+'(<i>aq</i>)'},{n:'Count the ions',e:[val(m,molU(f),{x:1}),'×',over(val(t,'ions',{k:'a',l:'ions from each formula unit'}),val('1',molU(f),{x:1})),'=',res(Number(m)*t,3,'ions')]}]});
+}
+
+/* ---------- Precipitation ---------- */
+const PPT=[['Ag',1,'Cl'],['Ag',1,'Br'],['Ag',1,'I'],['Ag',1,'CrO4'],['Ag',1,'PO4'],['Ag',1,'CO3'],['Pb',2,'I'],['Pb',2,'CrO4'],['Pb',2,'SO4'],['Pb',2,'Cl'],['Ba',2,'SO4'],['Ba',2,'CO3'],['Ca',2,'CO3'],['Ca',2,'PO4'],['Cu',2,'OH'],['Fe',3,'OH'],['Mg',2,'OH'],['Ni',2,'OH'],['Cu',2,'S'],['Cd',2,'S'],['Sr',2,'SO4'],['Mg',2,'PO4'],['Fe',2,'OH'],['Zn',2,'CO3']];
+function mkPair9(){
+  const p=pick(PPT), c1=C_of(p[0],p[1]), a2=A_of(p[2]), a1=A_of(p[0]==='Ag'||p[0]==='Pb'?'NO3':pick(['NO3','NO3','Cl'])), c2=C_of(p[2]==='OH'?pick(['Na','K']):p[2]==='S'?pick(['Na','NH4']):pick(['Na','K','NH4']));
+  const n=subs(c1,a2), F1=ionicF(c1,a1), F2=ionicF(c2,a2), P=ionicF(c1,a2), Q=ionicF(c2,a1), k=n[0]*c1[1], s=(x,f)=>(x>1?x:'')+f;
+  const mol=parseRx(s(n[0],F1)+'(aq) + '+s(n[1],F2)+'(aq) -> '+P+'(s) + '+s(k,Q)+'(aq)'), net=parseRx(s(n[0],ionS(c1[0],c1[1]))+'(aq) + '+s(n[1],ionS(a2[0],-a2[1]))+'(aq) -> '+P+'(s)');
+  [[F1,c1,a1],[F2,c2,a2],[P,c1,a2],[Q,c2,a1]].forEach(x=>{ NM[x[0]]=ionicN(x[1],x[2]); }); return {c1,a1,c2,a2,F1,F2,P,Q,mol,net,n,k};
+}
+const trade=(x)=>'Trade partners: '+fh(x.P)+' and '+fh(x.Q)+'.';
+function mkPpt(){
+  if(Math.random()<0.25){ for(;;){ const L=[['Na'],['K'],['NH4'],['Cu',2],['Mg'],['Zn'],['Ni']].map(c=>C_of(...c)), c1=pick(L), c2=pick(L), a1=A_of(pick(['Cl','NO3','SO4','C2H3O2'])), a2=A_of(pick(['Cl','NO3','SO4','C2H3O2'])); if(c1===c2||a1===a2) continue; const P=ionicF(c1,a2), Q=ionicF(c2,a1);
+      return mcProblem({sub:'ppt',key:'none',question:'Solutions of <b>'+ionicN(c1,a1)+'</b> and <b>'+ionicN(c2,a2)+'</b> are mixed. What solid forms?',opts:[['No solid forms'],[fh(P),'Check the solubility rules. '+solWhy(c1,a2)[1]],[fh(Q),'Check the solubility rules. '+solWhy(c2,a1)[1]]],hint:'Swap the ions to find the two possible products. Is either one insoluble?',hint2:'The two possible products are '+fh(P)+' and '+fh(Q)+'.',rule:SRULE,sol:['<b>Swap the ions.</b> The possible products are '+fh(P)+' and '+fh(Q)+'.','<b>Check each one.</b> '+solWhy(c1,a2)[1]+' '+solWhy(c2,a1)[1],'<b>Decide.</b> Both are soluble, so all of the ions stay in solution and <b>no solid forms</b>.']}); } }
+  const x=mkPair9(); return mcProblem({sub:'ppt',key:x.P,question:'Solutions of <b>'+ionicN(x.c1,x.a1)+'</b> and <b>'+ionicN(x.c2,x.a2)+'</b> are mixed. What solid forms?',opts:[[fh(x.P)],[fh(x.Q),'Check the solubility rules. '+solWhy(x.c2,x.a1)[1]],['No solid forms','One of the two possible products is insoluble. Check '+fh(x.P)+'.']],hint:'Swap the ions to find the two possible products. Is either one insoluble?',hint2:'The two possible products are '+fh(x.P)+' and '+fh(x.Q)+'.',rule:SRULE,sol:['<b>Swap the ions.</b> The possible products are '+fh(x.P)+' and '+fh(x.Q)+'.','<b>Check '+fh(x.P)+'.</b> '+solWhy(x.c1,x.a2)[1],'<b>Check '+fh(x.Q)+'.</b> '+solWhy(x.c2,x.a1)[1],'<b>Decide.</b> The solid is <b>'+fh(x.P)+'</b>, '+ionicN(x.c1,x.a2)+'.']});
+}
+function mkMolE(){ const x=mkPair9(); return calcProblem({sub:'mole',key:x.P,note:null,question:'Balance the equation for mixing solutions of '+ionicN(x.c1,x.a1)+' and '+ionicN(x.c2,x.a2)+'.',hint:'Balance the ions as whole units. A polyatomic ion that is on both sides can be counted in one piece.',hint2:txt('The solid, '+fh(x.P)+', needs '+x.n[0]+' '+ionH(x.c1[0],x.c1[1])+' and '+x.n[1]+' '+ionH(x.a2[0],-x.a2[1])+'.'),guide:lab('Start with the solid')+txt(fh(x.P)+' needs '+x.n[0]+' '+ionH(x.c1[0],x.c1[1])+' and '+x.n[1]+' '+ionH(x.a2[0],-x.a2[1])+'. Choose the first two coefficients to supply them.'),parts:[eqPart(x.mol)],steps:[{n:'Supply the solid',a:'One '+fh(x.P)+' takes '+plural(x.n[0],'unit')+' of '+fh(x.F1)+' and '+plural(x.n[1],'unit')+' of '+fh(x.F2)+'.'},{n:'Balance what is left',a:'The other ions make '+x.k+' '+fh(x.Q)+'.'+rxFig(x.mol)}]}); }
+function mkNie(){
+  const x=mkPair9(), sp=parseRx(ionS(x.c2[0],x.c2[1])+'(aq) + '+ionS(x.a1[0],-x.a1[1])+'(aq) -> '+x.Q+'(aq)'), o=[[rxH(x.net)],[rxH(x.mol),'That is the molecular equation. Write the dissolved compounds as ions and cross out the ones that do not change.'],[rxH(sp),'Those are the spectator ions. They stay in solution and do not react.']];
+  if(x.n[0]>1||x.n[1]>1) o.push([rxH(parseRx(x.net.L.map(y=>y.f+'(aq)').join(' + ')+' -> '+x.P+'(s)')),'The ions are right, but it is not balanced.']);
+  return mcProblem({sub:'nie',key:x.P,question:'Solutions of <b>'+ionicN(x.c1,x.a1)+'</b> and <b>'+ionicN(x.c2,x.a2)+'</b> are mixed, and '+fh(x.P)+' forms as a solid. What is the net ionic equation?',opts:o,hint:'Show only the ions that come together to make the solid. Leave out the ones that stay dissolved.',hint2:'The solid is made of '+ionH(x.c1[0],x.c1[1])+' and '+ionH(x.a2[0],-x.a2[1])+'.',
+    sol:['<b>Write the molecular equation.</b>'+rxFig(x.mol),'<b>Cross out the spectator ions.</b> '+ionH(x.c2[0],x.c2[1])+' and '+ionH(x.a1[0],-x.a1[1])+' are dissolved before and after.','<b>Write what is left.</b>'+rxFig(x.net)]});
+}
+function mkSpec(){ const x=mkPair9(), c=(p,q)=>p+' and '+q, A=ionH(x.c1[0],x.c1[1]), B=ionH(x.a1[0],-x.a1[1]), C=ionH(x.c2[0],x.c2[1]), D=ionH(x.a2[0],-x.a2[1]); return mcProblem({sub:'spec',key:x.P,question:'Which are the spectator ions in this reaction?'+rxFig(x.mol),opts:[[c(C,B)],[c(A,D),'Those two make the solid. Spectator ions stay dissolved.'],[c(A,B),'One of those ends up in the solid.'],[c(C,D),'One of those ends up in the solid.']],hint:'Spectator ions are dissolved, (<i>aq</i>), on both sides.',why:'The solid takes '+A+' and '+D+'. '+C+' and '+B+' are dissolved before and after.'}); }
+
+/* ---------- Acids and bases ---------- */
+const ASB={q:'Is each one a strong acid, a weak acid, a strong base, or a weak base?',min:3,opts:[['sa','Strong acid'],['wa','Weak acid'],['sb','Strong base'],['wb','Weak base']],hint:'Memorize the short lists of strong acids and strong bases. Anything else is weak.',rule:ul(['<b>Strong acids:</b> HCl, HBr, HI, HNO<sub>3</sub>, HClO<sub>3</sub>, HClO<sub>4</sub>, H<sub>2</sub>SO<sub>4</sub>.','<b>Strong bases:</b> hydroxides of group 1, and of Ca, Sr, and Ba.','<b>Weak base:</b> NH<sub>3</sub>.','<b>Weak acids:</b> all the other acids.']),
+  items:[['HCl','sa','It is on the list of strong acids.'],['HNO<sub>3</sub>','sa','It is on the list of strong acids.'],['H<sub>2</sub>SO<sub>4</sub>','sa','It is strong for its first H<sup>+</sup>.'],['HBr','sa','It is on the list of strong acids.'],['HClO<sub>4</sub>','sa','It is on the list of strong acids.'],['HF','wa','It is the only weak acid among the four hydrohalic acids.'],['HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub>','wa','Acetic acid is not on the strong list.'],['H<sub>3</sub>PO<sub>4</sub>','wa','It is not on the strong list.'],['HNO<sub>2</sub>','wa','Nitrous acid is weak. Nitric acid is the strong one.'],['H<sub>2</sub>CO<sub>3</sub>','wa','It is not on the strong list.'],['NaOH','sb','It is a group 1 hydroxide.'],['KOH','sb','It is a group 1 hydroxide.'],['Ba(OH)<sub>2</sub>','sb','It dissolves and comes apart completely.'],['NH<sub>3</sub>','wb','Only a few of its molecules take an H<sup>+</sup> from water.']]};
+const BLR=[['HCl(aq) + H2O(l) -> H3O^+(aq) + Cl^-(aq)','HCl','H2O'],['NH3(aq) + H2O(l) -> NH4^+(aq) + OH^-(aq)','H2O','NH3'],['HF(aq) + H2O(l) -> H3O^+(aq) + F^-(aq)','HF','H2O'],['HNO3(aq) + H2O(l) -> H3O^+(aq) + NO3^-(aq)','HNO3','H2O'],['NH4^+(aq) + OH^-(aq) -> NH3(aq) + H2O(l)','NH4^+','OH^-'],['CO3^2-(aq) + H2O(l) -> HCO3^-(aq) + OH^-(aq)','H2O','CO3^2-'],['HCO3^-(aq) + OH^-(aq) -> CO3^2-(aq) + H2O(l)','HCO3^-','OH^-'],['HCl(g) + NH3(g) -> NH4^+(s) + Cl^-(s)','HCl','NH3'],['HC2H3O2(aq) + NH3(aq) -> NH4^+(aq) + C2H3O2^-(aq)','HC2H3O2','NH3']];
+function mkBl(){ const x=pick(BLR.slice(0,7).concat(BLR.slice(8))), r=parseRx(x[0]); return calcProblem({sub:'blo',key:x[1]+x[2],question:'Identify the Brønsted acid and the Brønsted base among the reactants.'+rxFig(r),hint:'A Brønsted acid gives away an H<sup>+</sup>, and a Brønsted base takes one. Compare each reactant with what it becomes.',parts:[choicePart('Brønsted acid',x[1],r.L.map(y=>[y.f,fh(y.f)]),{wrong:'That one gains an H<sup>+</sup>, so it is the base.'}),choicePart('Brønsted base',x[2],r.L.map(y=>[y.f,fh(y.f)]),{wrong:'That one loses an H<sup>+</sup>, so it is the acid.'})],steps:[{n:'Follow the H⁺',g:'Which reactant has one fewer H afterward?',a:fh(x[1])+' loses an H<sup>+</sup>, so it is the <b>acid</b>. '+fh(x[2])+' gains it, so it is the <b>base</b>.'}],hint2:txt('Find the reactant that has one fewer H after the reaction.')}); }
+const NAC=[['HCl',1,'Cl'],['HBr',1,'Br'],['HNO3',1,'NO3'],['HClO4',1,'ClO4'],['H2SO4',2,'SO4'],['H3PO4',3,'PO4'],['HC2H3O2',1,'C2H3O2']], NBS=[['NaOH','Na',1],['KOH','K',1],['LiOH','Li',1],['Ca(OH)2','Ca',2],['Ba(OH)2','Ba',2],['Mg(OH)2','Mg',2],['Al(OH)3','Al',3]];
+function neut(){ for(;;){ const a=pick(NAC), b=pick(NBS); if(b[1]==='Al'&&a[1]===3||a[2]==='C2H3O2'&&b[1]==='Al') continue; const c=C_of(b[1]), an=A_of(a[2]), n=subs(c,an), S=ionicF(c,an), k=n[0]*b[2], s=(x,f)=>(x>1?x:'')+f; NM[S]=ionicN(c,an); NM[b[0]]=NM[b[0]]||c[2]+' hydroxide'; NM[a[0]]=ACIDS.find(z=>z[0]===a[0])[1]; const g=1, r=parseRx(s(n[1],a[0])+' + '+s(n[0],b[0])+' -> '+S+' + '+s(k,'H2O')); if(rxOK(r)) return {a,b,c,an,n,S,k,r}; } }
+function mkNeut(){ const x=neut(); return balP9(x); }
+const balP9=x=>calcProblem({sub:'neut',key:x.S,note:null,question:'Balance the neutralization of <b>'+nm(x.a[0])+'</b> with <b>'+nm(x.b[0])+'</b>.',hint:'Each H<sup>+</sup> from the acid needs one OH<sup>−</sup> from the base. Match the numbers of H<sup>+</sup> and OH<sup>−</sup> first.',hint2:txt(fh(x.a[0])+' gives '+plural(x.a[1],'H<sup>+</sup> ion')+', and '+fh(x.b[0])+' gives '+plural(x.b[2],'OH<sup>−</sup> ion')+'.'),guide:lab('Match H⁺ with OH⁻')+txt(fh(x.a[0])+' gives '+plural(x.a[1],'H<sup>+</sup> ion')+', and '+fh(x.b[0])+' gives '+plural(x.b[2],'OH<sup>−</sup> ion')+'. Choose the smallest coefficients that make them equal.'),parts:[eqPart(x.r)],steps:[{n:'Match H⁺ with OH⁻',a:(x.n[1])+' '+fh(x.a[0])+' gives '+(x.n[1]*x.a[1])+' H<sup>+</sup>, and '+x.n[0]+' '+fh(x.b[0])+' gives '+(x.n[0]*x.b[2])+' OH<sup>−</sup>.'},{n:'Make water and the salt',a:'That makes '+x.k+' H<sub>2</sub>O and one '+fh(x.S)+'.'+rxFig(x.r)}]});
+function mkSalt(){ const x=neut(), w={}; if(x.S!==ionicF([x.c[0],1],[x.an[0],1])) w[x.c[0]+x.an[0]]='Check the charges: '+ionH(x.c[0],x.c[1])+' and '+ionH(x.an[0],-x.an[1])+'.'; w['H2O']='Water forms too, but the salt comes from the other two ions.'; return calcProblem({sub:'salt',key:x.S,note:FNOTE,question:'What salt forms when <b>'+nm(x.a[0])+'</b> neutralizes <b>'+nm(x.b[0])+'</b>? Write its formula.',hint:'H<sup>+</sup> and OH<sup>−</sup> make water. The salt is what is left: the cation of the base and the anion of the acid.',hint2:txt('The ions are '+ionH(x.c[0],x.c[1])+' and '+ionH(x.an[0],-x.an[1])+'.'),parts:[formPart('Formula of the salt',x.S,w)],steps:[{n:'Find the ions of the salt',g:'Take the cation from the base and the anion from the acid.',a:ionH(x.c[0],x.c[1])+' comes from the base, and '+ionH(x.an[0],-x.an[1])+' comes from the acid.'},{n:'Balance the charges',g:'The charges have to add up to zero.',a:'<b>'+fh(x.S)+'</b>, '+ionicN(x.c,x.an)}]}); }
+
+/* ---------- Redox ---------- */
+const KNO={H:1,O:-2,F:-1,Li:1,Na:1,K:1,Mg:2,Ca:2,Ba:2,Al:3,Cl:-1,Br:-1,I:-1};
+const ONL=[['KMnO4','Mn'],['K2Cr2O7','Cr'],['H2SO4','S'],['SO2','S'],['H2S','S'],['NO3^-','N'],['NH3','N'],['NO2^-','N'],['N2O','N'],['ClO4^-','Cl'],['ClO3^-','Cl'],['ClO^-','Cl'],['H3PO4','P'],['CO2','C'],['CO3^2-','C'],['CH4','C'],['MnO2','Mn'],['Fe2O3','Fe'],['S2O3^2-','S'],['CrO4^2-','Cr'],['PCl5','P'],['Cr2O7^2-','Cr'],['NH4^+','N'],['H2C2O4','C'],['HNO3','N'],['SO3^2-','S'],['Na2SO3','S'],['MnO4^-','Mn'],['CuCl2','Cu'],['BrO3^-','Br'],['V2O5','V'],['H2CO3','C']];
+const sg=n=>n>0?'+'+n:minus(n);
+function mkOn(){
+  const [f,s]=pick(ONL), a=atomsOf(f), q=chargeOf(f), oth=Object.keys(a).filter(x=>x!==s), sum=oth.reduce((t,x)=>t+a[x]*KNO[x],0), n=(q-sum)/a[s];
+  const K='abcdef', e=[]; oth.forEach((x,i)=>{ if(i) e.push('+'); e.push({p:[val(a[x],x),'×',val(sg(KNO[x]).replace('−','-').replace('+',''),'',{k:K[i],l:'oxidation number of '+EL[x].n,m:{H:'H is +1 in most compounds.',O:'O is −2 in most compounds.'}[x]||(EL[x].g===1?'Group 1 metals are +1.':'A halogen is −1 when it is the more electronegative atom.')})]}); }); e.push('=',res(sum,0,'',{mid:1,txt:sg(sum)}));
+  return calcProblem({sub:'on',key:f,note:'Type a negative number as <b>-2</b>.',question:'What is the oxidation number of '+EL[s].n+' in <b>'+fh(f)+'</b>?',hint:'The oxidation numbers add up to the charge on the whole thing, which is '+(q?sg(q):'0')+' here. Fill in the ones you know first'+(oth.length?': '+oth.map(x=>x+' is '+sg(KNO[x])).join(', '):'')+'.',
+    parts:[intPart('Oxidation number of '+EL[s].n,n,{show:sg(n),errors:[[-n,'The size is right, but the sign is not.'],[q-sum,'That is the total for '+a[s]+' '+s+' atoms. Divide by '+a[s]+'.'],[-sum/a[s],'Now account for the charge of '+sg(q)+'.']].filter(z=>z[0]!==n)})],
+    steps:[{n:'Total for the atoms you know',e},{n:'Solve for '+EL[s].n,a:'Everything has to add up to '+(q?sg(q)+', the charge':'0')+'.',e:[over([val(q,'',{k:'q',l:'overall charge'}),'−',{h:'('+sg(sum)+')',w:sg(sum).replace('−','minus '),n:sum}],val(a[s],s,{})),'=',res(n,0,'',{txt:sg(n)})]}]});
+}
+const RDX=[['Zn(s) + Cu^2+(aq) -> Zn^2+(aq) + Cu(s)','Zn','Cu','Zn','Cu^2+'],['2Mg(s) + O2(g) -> 2MgO(s)','Mg','O','Mg','O2'],['Fe2O3(s) + 3CO(g) -> 2Fe(l) + 3CO2(g)','C','Fe','CO','Fe2O3'],['2Na(s) + Cl2(g) -> 2NaCl(s)','Na','Cl','Na','Cl2'],['Zn(s) + 2HCl(aq) -> ZnCl2(aq) + H2(g)','Zn','H','Zn','HCl'],['CH4(g) + 2O2(g) -> CO2(g) + 2H2O(g)','C','O','CH4','O2'],['2Al(s) + 3CuCl2(aq) -> 2AlCl3(aq) + 3Cu(s)','Al','Cu','Al','CuCl2'],['Cl2(g) + 2KBr(aq) -> 2KCl(aq) + Br2(l)','Br','Cl','KBr','Cl2'],['Mg(s) + 2AgNO3(aq) -> Mg(NO3)2(aq) + 2Ag(s)','Mg','Ag','Mg','AgNO3'],['4Fe(s) + 3O2(g) -> 2Fe2O3(s)','Fe','O','Fe','O2'],['CuO(s) + H2(g) -> Cu(s) + H2O(g)','H','Cu','H2','CuO']];
+const ONX={'Zn':['0','+2'],'Cu':['+2','0'],'Mg':['0','+2'],'O':['0','−2'],'Fe2O3(s) + 3CO':0};
+const ONC=[[['Zn','0','+2'],['Cu','+2','0']],[['Mg','0','+2'],['O','0','−2']],[['C','+2','+4'],['Fe','+3','0']],[['Na','0','+1'],['Cl','0','−1']],[['Zn','0','+2'],['H','+1','0']],[['C','−4','+4'],['O','0','−2']],[['Al','0','+3'],['Cu','+2','0']],[['Br','−1','0'],['Cl','0','−1']],[['Mg','0','+2'],['Ag','+1','0']],[['Fe','0','+3'],['O','0','−2']],[['H','0','+1'],['Cu','+2','0']]];
+RDX.concat(BLR).forEach(x=>{ if(!rxOK(parseRx(x[0]))) throw new Error('not balanced '+x[0]); });
+function mkRa(){
+  const i=rint(0,RDX.length-1), x=RDX[i], r=parseRx(x[0]), o=ONC[i][0], d=ONC[i][1], el=[x[1],x[2]].sort(), ag=r.L.map(y=>[y.f,fh(y.f)]), ox=el.map(s=>[s,s]);
+  return calcProblem({sub:'ra',key:x[0].slice(0,12),question:'Which element is oxidized, and which is reduced? Which reactant is the oxidizing agent, and which is the reducing agent?'+rxFig(r),hint:'Compare oxidation numbers before and after. Up is oxidation, a loss of electrons. Down is reduction, a gain of electrons.',hint2:txt(o[0]+' goes from '+o[1]+' to '+o[2]+'. '+d[0]+' goes from '+d[1]+' to '+d[2]+'.'),
+    parts:[choicePart('Oxidized',x[1],ox,{wrong:'Its oxidation number goes down. That is reduction.'}),choicePart('Reduced',x[2],ox,{wrong:'Its oxidation number goes up. That is oxidation.'}),choicePart('Oxidizing agent',x[4],ag,{wrong:'The oxidizing agent contains the element that is <b>reduced</b>.'}),choicePart('Reducing agent',x[3],ag,{wrong:'The reducing agent contains the element that is <b>oxidized</b>.'})],
+    steps:[{n:'Assign oxidation numbers',g:'An element by itself is 0. O is usually −2, and H is usually +1.',a:o[0]+' goes from '+o[1]+' to '+o[2]+'. '+d[0]+' goes from '+d[1]+' to '+d[2]+'.'},{n:'Up is oxidized, down is reduced',g:'Remember OIL RIG: oxidation is loss, reduction is gain (of electrons).',a:'<b>'+o[0]+'</b> is oxidized, and <b>'+d[0]+'</b> is reduced.'},{n:'Name the agents',g:'Each agent does the opposite to itself.',a:'<b>'+fh(x[4])+'</b> contains the element that is reduced, so it is the oxidizing agent. <b>'+fh(x[3])+'</b> contains the element that is oxidized, so it is the reducing agent.'}]});
+}
+const RDB={q:'Is each reaction a redox reaction?',min:2,opts:[['y','Redox'],['n','Not redox']],hint:'Does any element change its oxidation number? An element by itself, on one side only, is a sure sign.',rule:ul(['<b>Redox:</b> some oxidation numbers change. An uncombined element on one side is a sure sign.','<b>Not redox:</b> precipitation and acid–base reactions only trade ions.']),
+  items:[['2Na + Cl2 -> 2NaCl','y','Na goes from 0 to +1, and Cl goes from 0 to −1.'],['Zn + 2HCl -> ZnCl2 + H2','y','Zn goes from 0 to +2, and H goes from +1 to 0.'],['CH4 + 2O2 -> CO2 + 2H2O','y','C goes from −4 to +4, and O goes from 0 to −2.'],['2H2O2 -> 2H2O + O2','y','O goes from −1 to −2 and to 0.'],['2KClO3 -> 2KCl + 3O2','y','Cl goes from +5 to −1, and O goes from −2 to 0.'],['Cu + 2AgNO3 -> Cu(NO3)2 + 2Ag','y','Cu goes from 0 to +2, and Ag goes from +1 to 0.'],['HCl + NaOH -> NaCl + H2O','n','It is an acid–base reaction. No oxidation number changes.'],['AgNO3 + NaCl -> AgCl + NaNO3','n','It is a precipitation reaction. The ions only trade partners.'],['CaCO3 -> CaO + CO2','n','Every oxidation number stays the same.'],['BaCl2 + Na2SO4 -> BaSO4 + 2NaCl','n','It is a precipitation reaction. The ions only trade partners.'],['CaO + H2O -> Ca(OH)2','n','Every oxidation number stays the same.'],['NH3 + HCl -> NH4Cl','n','It is an acid–base reaction. An H<sup>+</sup> moves, but no oxidation number changes.']].map(x=>[rxH(parseRx(x[0])),x[1],x[2]])};
+const ACTS=['Li','K','Ba','Ca','Na','Mg','Al','Mn','Zn','Cr','Fe','Cd','Co','Ni','Sn','Pb','H','Cu','Ag','Hg','Pt','Au'];
+function actB(){
+  const pool=[['Mg',2],['Al',3],['Zn',2],['Fe',2],['Ni',2],['Sn',2],['Pb',2],['Cu',2],['Ag',1]], ix=s=>ACTS.indexOf(s), Y=[],N1=[]; const add=(T,x)=>{ if(T.length<2&&!T.some(y=>y[0]===x[0])) T.push(x); };
+  while(Y.length<2||N1.length<2){ if(Math.random()<0.25){ const m=pick(['Mg','Zn','Fe','Cu','Ag','Al']); const y=ix(m)<ix('H'); add(y?Y:N1,[EL[m].n+' metal in hydrochloric acid',y?'y':'n',cap(EL[m].n)+' is '+(y?'above':'below')+' hydrogen in the series.']); continue; } const a=pick(pool), b=pick(pool); if(a===b) continue; const y=ix(a[0])<ix(b[0]); add(y?Y:N1,[EL[a[0]].n+' metal in a solution of '+ionH(b[0],b[1]),y?'y':'n',cap(EL[a[0]].n)+' is '+(y?'above':'below')+' '+EL[b[0]].n+' in the series, so it '+(y?'gives up electrons more easily':'cannot push it out of solution')+'.']); }
+  return {q:'Does a reaction happen in each case?',min:2,facts:'Activity series, most active first: '+ACTS.join(', '),opts:[['y','Reaction'],['n','No reaction']],hint:'A metal reacts with the ions of anything below it in the activity series.',rule:ul(['<b>Reaction:</b> the metal is higher in the series than the element it would replace.','<b>No reaction:</b> the metal is lower.']),items:Y.concat(N1).map(x=>[cap(x[0]),x[1],x[2]])};
+}
+
+/* ---------- Concentration ---------- */
+// highest concentration used for salts that dissolve less, so that no problem asks for a solution that cannot be made
+const TOPM={KMnO4:0.345,CuSO4:1.15,Na2SO4:1.15,Na2CO3:1.65}, topM=(f,m)=>Math.min(m,TOPM[f]||m);
+const SOLN=['NaCl','NaOH','KNO3','CaCl2','AgNO3','CuSO4','KMnO4','C6H12O6','MgCl2','Na2SO4','Na2CO3','KI'], VOLF=['100.0','250.0','500.0','1000.0','50.00'], conc=(M,f)=>fac(M,molU(f),'1','L',{kind:'conc',why:M+' M means '+M+' mol in each liter'}), concI=(M,f)=>fac('1','L',M,molU(f),{kind:'conc',why:M+' M means '+M+' mol in each liter'}), mL2L=()=>fac('1','L','1000','mL');
+const molS=f=>molU(f);
+function mkMolar(){
+  const f=pick(SOLN), V=pick(VOLF), M0=0.055+Math.random()*topM(f,1.4), g=fmtN(M0*V/1000*mmV(f),3); if(!g) return mkMolar(); const C=mkC(start(g,gU(f)),[mmTo(f)],4,'a'), L=Number(V)/1000, M=C.ans/L;
+  return calcProblem({sub:'molar',key:f,question:'A solution contains <b>'+g+' g</b> of '+nm(f)+', '+fh(f)+', in <b>'+V+' mL</b> of solution. What is its molarity?',hint:'Molarity is moles of solute divided by <b>liters</b> of solution.',
+    parts:[numPart('Molarity','M',M,3,{generic:'Not yet. Change grams to moles and milliliters to liters, then divide.',errors:[[M/1000,'The volume has to be in liters. Divide the milliliters by 1000.'],[Number(g)/L,'That is grams per liter. Change grams to moles first.'],[1/M,'That is liters per mole. Moles go on top.'],[C.ans,'That is the number of moles. Divide by the volume in liters.']]})],
+    steps:[{n:'Moles of solute',c:C},{n:'Volume in liters',e:[val(V,'mL',{x:1}),'×',over(val('1','L'),val('1000','mL',{k:'v',x:1})),'=',res(L,0,'L',{txt:(L).toFixed(4),mid:1})]},{n:'Molarity',e:[over(val(sigS(C.ans,4),molU(f)),val(L.toFixed(4),'L')),'=',res(M,3,'M')]}]});
+}
+const mkGneed=()=>{ const f=pick(SOLN), V=pick(VOLF), M=gN(0.105,topM(f,1.95)); return chainProblem({sub:'gneed',key:f,question:'How many grams of '+nm(f)+', '+fh(f)+', do you need to make <b>'+V+' mL</b> of a <b>'+M+' M</b> solution?',start:start(V,'mL'),factors:[mL2L(),conc(M,f),mmFrom(f)],sf:3,sfWhy:'from the molarity',hint:'Volume times molarity gives moles. Then use the molar mass.'}); };
+const mkVneed=()=>{ const f=pick(SOLN), M=gN(0.105,topM(f,1.95)); let g; do{ g=gN(1.05,12.5); }while(Number(g)/mmV(f)/Number(M)>0.9||Number(g)/mmV(f)/Number(M)<0.01); return chainProblem({sub:'vneed',key:f,question:'What volume, in milliliters, of <b>'+M+' M</b> '+fh(f)+' contains <b>'+g+' g</b> of '+fh(f)+'?',start:start(g,gU(f)),factors:[mmTo(f),concI(M,f),fac('1000','mL','1','L')],sf:3,hint:'Change grams to moles. Then turn the molarity over, so that moles cancel.'}); };
+function mkDil(){
+  const f=pick(['HCl','NaOH','CaCl2','H2SO4','NaCl','HNO3']), Mc=gN(2.05,f==='NaCl'||f==='CaCl2'?4.95:11.9), Md=gN(0.105,0.985), Vd=pick(['100.0','250.0','500.0','1000.0']), Vc=Number(Md)*Vd/Number(Mc), t=Math.random()<0.5;
+  if(t) return calcProblem({sub:'dil',key:f,question:'How many milliliters of <b>'+Mc+' M</b> '+fh(f)+' do you need to make <b>'+Vd+' mL</b> of <b>'+Md+' M</b> '+fh(f)+'?',hint:'Adding water does not change the number of moles, so concentration × volume is the same before and after.',parts:[numPart('Volume of the concentrated solution','mL',Vc,3,{sfWhy:'from the two molarities',generic:'Not yet. Concentration × volume is the same before and after.',errors:[[Number(Mc)*Vd/Number(Md),'That is more than the final volume. You need only a little of the concentrated solution.'],[Vd-Vc,'That is the water to add.']]})],
+    steps:[{n:'Same moles before and after',e:[sym('<i>V</i>','volume'),'=',over([val(Md,'M',{x:1,k:'a',l:'final molarity'}),'×',val(Vd,'mL',{k:'b',l:'final volume in milliliters'})],val(Mc,'M',{x:1,k:'c',l:'starting molarity'})),'=',res(Vc,3,'mL')]}],sense:'The concentrated solution is '+(Number(Mc)/Number(Md)).toFixed(0)+' times as strong, so you need only a small part of the final volume.',solNote:f==='H2SO4'||f==='HCl'||f==='HNO3'?'In the lab, always add acid to water, slowly, never water to acid.':''});
+  const V1=pick(['10.00','25.00','50.00']), M2=Number(Mc)*V1/Vd; return calcProblem({sub:'dil',key:f,question:'A student dilutes <b>'+V1+' mL</b> of <b>'+Mc+' M</b> '+fh(f)+' to a total volume of <b>'+Vd+' mL</b>. What is the new concentration?',hint:'Adding water does not change the number of moles, so concentration × volume is the same before and after.',parts:[numPart('New concentration','M',M2,3,{sfWhy:'from the starting molarity',generic:'Not yet. Concentration × volume is the same before and after.',errors:[[Number(Mc)*Vd/V1,'Diluting makes a solution weaker, not stronger. Turn the volumes over.'],[Number(Mc)*V1/(Number(Vd)+Number(V1)),'The final volume is '+Vd+' mL in all. It already includes the '+V1+' mL.']]})],
+    steps:[{n:'Same moles before and after',e:[sym('<i>M</i>','molarity'),'=',over([val(Mc,'M',{k:'a',l:'starting molarity'}),'×',val(V1,'mL',{x:1,k:'b',l:'starting volume in milliliters'})],val(Vd,'mL',{x:1,k:'c',l:'final volume in milliliters'})),'=',res(M2,3,'M')]}],sense:'The volume grew by a factor of '+Number((Vd/V1).toPrecision(3))+', so the concentration should fall by the same factor.',solNote:f==='H2SO4'||f==='HCl'||f==='HNO3'?'In the lab, always add acid to water, slowly, never water to acid.':''});
+}
+function mkIonM(){
+  const x=pick([['CaCl2','Ca',2,1,'Cl',1,2],['Na2SO4','Na',1,2,'SO4',2,1],['Al(NO3)3','Al',3,1,'NO3',1,3],['MgCl2','Mg',2,1,'Cl',1,2],['K3PO4','K',1,3,'PO4',3,1],['Al2(SO4)3','Al',3,2,'SO4',2,3],['(NH4)2SO4','NH4',1,2,'SO4',2,1],['Fe(NO3)3','Fe',3,1,'NO3',1,3],['Na2CO3','Na',1,2,'CO3',2,1]]), M=gN(0.0515,0.985), a=ionH(x[1],x[2]), b=ionH(x[4],-x[5]);
+  return calcProblem({sub:'ionm',key:x[0],question:'What are the concentrations of '+a+' and '+b+' in <b>'+M+' M</b> '+fh(x[0])+'?',hint:'It comes apart completely. The subscripts tell you how many of each ion come from one formula unit.',parts:[numPart('['+a+']','M',Number(M)*x[3],3,{labelW:'concentration of the cation',sfWhy:'from the molarity',generic:'Not yet. Multiply the molarity by the number of '+a+' ions in one formula.'}),numPart('['+b+']','M',Number(M)*x[6],3,{labelW:'concentration of the anion',sfWhy:'from the molarity',generic:'Not yet. Multiply the molarity by the number of '+b+' ions in one formula.'})],
+    steps:[[a,x[3],'a'],[b,x[6],'b']].map(y=>({n:'Concentration of '+y[0],e:[val(M,'M'),'×',val(y[1],'',{k:y[2],l:'ions in one formula unit'}),'=',res(Number(M)*y[1],3,'M')]}))});
+}
+
+/* ---------- Titration and analysis ---------- */
+const TA=[['HCl',1],['HNO3',1],['H2SO4',2],['HC2H3O2',1]], TB=[['NaOH',1],['KOH',1]];
+function mkTit(){
+  const a=pick(TA), b=pick(TB), Va=pick(['10.00','20.00','25.00']), Mb=gN(0.0951,0.249,4)||'0.1250', Vb=(12+Math.random()*30).toFixed(2), r=1/a[1], C=mkC(start(Vb,'mL'),[mL2L(),conc(Mb,b[0]),ratio(1,molU(a[0]),a[1],molU(b[0]),'1 mol '+fh(a[0])+' reacts with '+a[1]+' mol '+fh(b[0]))],4,'a'), L=Number(Va)/1000, M=C.ans/L;
+  return calcProblem({sub:'tit',key:a[0],question:'It takes <b>'+Vb+' mL</b> of <b>'+Mb+' M</b> '+fh(b[0])+' to neutralize <b>'+Va+' mL</b> of '+fh(a[0])+'. What is the concentration of the acid?',hint:'Find the moles of base used. Use the balanced equation to get moles of acid, then divide by the liters of acid.',
+    parts:[numPart('Concentration of '+fh(a[0]),'M',M,4,{generic:'Not yet. Moles of base, mole ratio, then divide by the liters of acid.',errors:[[C.ans*a[1]*a[1]/L,'The mole ratio is upside down.'],[C.ans*a[1]/L,'Each '+fh(a[0])+' gives '+numWord(a[1])+' H<sup>+</sup>. Use the mole ratio.'],[C.ans/(Number(Vb)/1000),'Divide by the volume of the <b>acid</b>, '+Va+' mL.'],[M/1000,'The volume has to be in liters.']]})],
+    steps:[{n:'Moles of acid',c:C},{n:'Concentration',e:[over(val(sigS(C.ans,5),molU(a[0])),val(L.toFixed(5),'L',{k:'v',l:'volume of acid in liters',m:'Use the volume of the acid, in liters: '+Va+' mL ÷ 1000.'})),'=',res(M,4,'M')]}]});
+}
+const mkTitv=()=>{ const a=pick(TA), b=pick(TB), Va=pick(['10.0','20.0','25.0']), Ma=gN(0.105,0.295), Mb=gN(0.105,0.345); return chainProblem({sub:'titv',key:a[0],question:'How many milliliters of <b>'+Mb+' M</b> '+fh(b[0])+' does it take to neutralize <b>'+Va+' mL</b> of <b>'+Ma+' M</b> '+fh(a[0])+'?',start:start(Va,'mL'),factors:[mL2L(),conc(Ma,a[0]),ratio(a[1],molU(b[0]),1,molU(a[0]),'1 mol '+fh(a[0])+' reacts with '+a[1]+' mol '+fh(b[0])),concI(Mb,b[0]),fac('1000','mL','1','L')],sf:3,hint:'Milliliters of acid to moles of acid, to moles of base, to milliliters of base.'}); };
+function mkMma(){
+  const x=pick([['a solid acid with one acidic hydrogen',1,122.1],['a solid acid with one acidic hydrogen',1,204.2],['a solid acid with two acidic hydrogens',2,150.1],['a solid acid with two acidic hydrogens',2,90.0],['a solid acid with one acidic hydrogen',1,152.1],['a solid acid with two acidic hydrogens',2,118.1]]), Mb=gN(0.0951,0.149,4)||'0.1050', m=(0.18+Math.random()*0.35).toFixed(4), Vb=(Number(m)/x[2]*x[1]/Number(Mb)*1000).toFixed(2); if(Vb<8||Vb>48) return mkMma(); unit('mol:HA','mol acid','moles of acid'); unit('g:HA','g acid','grams of acid');
+  const C=mkC(start(Vb,'mL'),[mL2L(),conc(Mb,'NaOH'),ratio(1,'mol:HA',x[1],molU('NaOH'),'1 mol of acid reacts with '+x[1]+' mol NaOH')],4,'a'), M=Number(m)/C.ans;
+  return calcProblem({sub:'mma',key:String(x[2]),question:'A sample of <b>'+m+' g</b> of '+x[0]+' takes <b>'+Vb+' mL</b> of <b>'+Mb+' M</b> NaOH to neutralize. What is the molar mass of the acid?',hint:'Molar mass is grams divided by moles. You have the grams. The titration gives you the moles.',
+    parts:[numPart('Molar mass','gmol',M,4,{generic:'Not yet. Find the moles of acid from the titration, then divide the grams by it.',errors:[[Number(m)/(C.ans*x[1]),'Each molecule of acid uses '+x[1]+' NaOH, so there are fewer moles of acid than of base.'],[1/M,'That is moles per gram. Grams go on top.']]})],
+    steps:[{n:'Moles of acid',c:C},{n:'Molar mass',e:[over(val(m,'g',{k:'m',l:'mass of the acid in grams'}),val(sigS(C.ans,5),'mol')),'=',res(M,4,'gmol')]}]});
+}
+function mkGrav(){
+  const x=pick([['chloride','Cl','AgCl',1,'silver chloride','AgNO<sub>3</sub>'],['bromide','Br','AgBr',1,'silver bromide','AgNO<sub>3</sub>'],['barium','Ba','BaSO4',1,'barium sulfate','Na<sub>2</sub>SO<sub>4</sub>'],['lead','Pb','PbCrO4',1,'lead(II) chromate','K<sub>2</sub>CrO<sub>4</sub>']]), S=(0.45+Math.random()*0.8).toFixed(4), frac0=0.15+Math.random()*0.45, p=(Number(S)*frac0/Number(EL[x[1]].m)*mmV(x[2])).toFixed(4), C=mkC(start(p,gU(x[2])),[mmTo(x[2]),ratio(1,molU(x[1]),1,molU(x[2]),'1 mol '+fh(x[2])+' contains 1 mol '+x[1]),fac(EL[x[1]].m,gU(x[1]),'1',molU(x[1]),{kind:'mm',why:'1 mol '+x[1]+' = '+EL[x[1]].m+' g'})],4,'a'), P=C.ans/Number(S)*100; NM[x[2]]=x[4];
+  return calcProblem({sub:'grav',key:x[2],question:'A <b>'+S+' g</b> sample is dissolved, and extra '+x[5]+' is added. All of the '+x[0]+' comes out as <b>'+p+' g</b> of '+fh(x[2])+'. What percent of the sample is '+x[0]+', by mass?',hint:'All of the '+x[0]+' is in the solid. Find its mass there, and compare it with the mass of the sample.',
+    parts:[numPart('Percent '+x[0],'pct',P,4,{generic:'Not yet. Find the grams of '+x[0]+' in the solid, divide by the sample, and multiply by 100.',errors:[[Number(p)/Number(S)*100,'The solid is not all '+x[0]+'. Find how much of its mass is '+x[0]+' first.'],[P/100,'That is the fraction. Multiply by 100.']]})],
+    steps:[{n:'Grams of '+x[0]+' in the solid',c:C},{n:'Percent of the sample',e:[over(val(sigS(C.ans,5),'g',{x:1}),val(S,'g',{x:1,k:'s',l:'mass of the sample in grams'})),'×',val('100','pct'),'=',res(P,4,'pct')]}]});
+}
+const mkSst=()=>{ const x=pick([['AgNO3','NaCl','AgCl',1],['Pb(NO3)2','KI','PbI2',1],['BaCl2','Na2SO4','BaSO4',1],['Pb(NO3)2','K2CrO4','PbCrO4',1],['CaCl2','Na2CO3','CaCO3',1]]); NM.PbCrO4='lead(II) chromate'; NM.K2CrO4='potassium chromate'; const V=pick(['25.0','50.0','75.0','125']), M=gN(0.105,0.495); return chainProblem({sub:'sst',key:x[2],question:'How many grams of '+fh(x[2])+' form when <b>'+V+' mL</b> of <b>'+M+' M</b> '+fh(x[0])+' reacts with extra '+fh(x[1])+'?',start:start(V,'mL'),factors:[mL2L(),conc(M,x[0]),ratio(1,molU(x[2]),1,molU(x[0]),'1 mol '+fh(x[0])+' makes 1 mol '+fh(x[2])),mmFrom(x[2])],sf:3,hint:'Volume times molarity gives moles. Then it is an ordinary stoichiometry problem.'}); };
+function mkRdt(){
+  const r=parseRx('MnO4^-(aq) + 5Fe^2+(aq) + 8H^+(aq) -> Mn^2+(aq) + 5Fe^3+(aq) + 4H2O(l)'), V=(12+Math.random()*28).toFixed(2), M=gN(0.0105,0.0395,4)||'0.02050', F='Fe^2+', Q='MnO4^-'; NM[F]='iron(II) ion'; NM[Q]='permanganate ion'; const C=mkC(start(V,'mL'),[mL2L(),conc(M,Q),ratio(5,molU(F),1,molU(Q),'1 mol '+fh(Q)+' reacts with 5 mol '+fh(F)),fac('55.85',unit('g:Fe2','g Fe','grams of iron'),'1',molU(F),{kind:'mm',why:'1 mol Fe = 55.85 g'})],4,'a');
+  return calcProblem({sub:'rdt',key:'rdt',question:'Iron(II) in a sample is titrated with permanganate.'+rxFig(r)+'It takes <b>'+V+' mL</b> of <b>'+M+' M</b> '+fh('KMnO4')+' to reach the end point. How many grams of iron are in the sample?',hint:'Find the moles of permanganate. The equation says that each one reacts with five Fe<sup>2+</sup>.',parts:[numPart('Iron in the sample','g:Fe2',C.ans,4,{generic:'Not yet. Volume to moles of permanganate, times 5, times the molar mass of iron.',errors:[[C.ans/5,'Each '+fh(Q)+' reacts with <b>five</b> '+fh(F)+'.'],[C.ans/25,'The mole ratio is upside down.'],[C.ans*1000,'Change milliliters to liters first.']]})],steps:[{n:'Volume to grams of iron',c:C}],solNote:'No indicator is needed. The first extra drop of purple permanganate shows the end point.'});
+}
+
+const TITLE='Chapter 9 Practice Problems';
+const INTRO='Practice for Chapter 9, Chemical Reactions in Aqueous Solutions. Each section has worked examples and then problems to try. The numbers change every time, so do as many as you like. Nothing here is graded, and nothing you enter is saved or sent.';
+const SECTIONS=[
+  {id:'aq',label:'Electrolytes and solubility',lede:'When a compound dissolves, does it come apart into ions? And does it dissolve in the first place?'},
+  {id:'prec',label:'Precipitation reactions',lede:'Mix two solutions and swap the ions. If one of the new pairs is insoluble, a solid forms.'},
+  {id:'acid',label:'Acids and bases',lede:'An acid gives away H<sup>+</sup>, and a base takes it. Together they make water and a salt.'},
+  {id:'redox',label:'Oxidation and reduction',lede:'Electrons move from one element to another. Oxidation numbers show you where they went.'},
+  {id:'conc',label:'Molarity and dilution',lede:'Molarity is moles in each liter. It is a conversion factor between volume and moles.'},
+  {id:'titr',label:'Titration and analysis',lede:'A measured volume of a known solution tells you the moles. After that it is stoichiometry.'},
+  {id:'mixed',label:'Mixed practice',sec:'all sections',lede:'Problems from every section, in random order, as on an exam. Decide what kind of problem it is before you start.'}
+].map(s=>Object.assign({sec:''},s));
+const KINDS={
+  aq:[['el','Strong, weak, or not at all',()=>makeBank('aq','el',ELB)],['solb','Soluble or insoluble',()=>makeBank('aq','solb',solB())],['ions','Count the ions',mkIons]],
+  prec:[['ppt','Predict the solid',mkPpt],['mole','Balance the equation',mkMolE],['nie','Net ionic equation',mkNie],['spec','Spectator ions',mkSpec]],
+  acid:[['as','Strong or weak',()=>makeBank('acid','as',ASB)],['blo','Brønsted acid and base',mkBl],['neut','Balance a neutralization',mkNeut],['salt','Name the salt that forms',mkSalt]],
+  redox:[['on','Oxidation numbers',mkOn],['ra','Oxidized, reduced, and the agents',mkRa],['rdb','Redox or not',()=>makeBank('redox','rdb',RDB)],['act','Activity series',()=>makeBank('redox','act',actB())]],
+  conc:[['molar','Molarity from grams',mkMolar],['gneed','Grams to make a solution',mkGneed],['vneed','Volume that holds a mass',mkVneed],['dil','Dilution',mkDil],['ionm','Concentrations of ions',mkIonM]],
+  titr:[['tit','Concentration of an acid',mkTit],['titv','Volume of base needed',mkTitv],['mma','Molar mass of an unknown acid',mkMma],['sst','Grams of precipitate',mkSst],['grav','Percent by mass from a precipitate',mkGrav],['rdt','Redox titration',mkRdt]]
+};
+const MIX=['aq','prec','acid','redox','redox','conc','conc','titr','titr'], EX_TWICE=[];
+const REFERENCE='<h3>Solubility</h3>'+SRULE+'<h3>Strong acids and bases</h3>'+ASB.rule+'<h3>Oxidation numbers</h3>'+ul(['An element by itself is 0. A single-atom ion is its charge.','F is −1. Group 1 is +1, and group 2 is +2.','H is +1 with nonmetals, and O is usually −2.','They add up to the charge on the whole thing.'])+'<h3>Activity series</h3><p>'+ACTS.join(', ')+'</p><h3>Equations</h3><div class="refeq">'+mrow(q('molarity =')+frac('moles of solute','liters of solution'),'molarity equals moles of solute over liters of solution.')+mrow(q('<i>M</i><sub>1</sub><i>V</i><sub>1</sub> = <i>M</i><sub>2</sub><i>V</i><sub>2</sub>'),'first molarity times first volume equals second molarity times second volume.')+'</div>';
+
+/* ============================================================
+   Reading and grading answers
+   ============================================================ */
+// Reads what a student typed: 2.50, .25, 1.2e23, 1.2 x 10^23, with or without units after it.
+function parseInput(raw){
+  const s=String(raw).trim().replace(/,/g,'').replace(/[−–]/g,'-').replace(/^(\d+)\s*([+-])$/,'$2$1');   // a charge may be typed 2+ or 2-
+  const m=s.match(/^([+-]?\s*(?:\d+\.?\d*|\.\d+))(?:\s*(?:[eE]|[xX×*·]\s*10\s*(?:\^|\*\*)?\s*)([+-]?\d+))?/);
+  if(!m) return null;
+  const mant=m[1].replace(/\s+/g,'');
+  const value=Number(mant)*Math.pow(10, m[2] ? Number(m[2]) : 0);
+  if(!isFinite(value)) return null;
+  let d=mant.replace(/^[+-]/,''), sfMin, sfMax;
+  if(d.indexOf('.')>=0){
+    d=d.replace('.','').replace(/^0+/,'');
+    sfMin=sfMax=Math.max(d.length,1);
+  } else {
+    d=d.replace(/^0+/,'');
+    sfMax=Math.max(d.length,1);
+    sfMin=Math.max(d.replace(/0+$/,'').length,1);   // trailing zeros without a decimal point are ambiguous
+  }
+  return {value, sfMin, sfMax};
+}
+
+
+// status: 'empty', 'invalid', 'correct', 'sig' (right value, digits to fix), 'close' or 'wrong'.
+function gradePart(part, raw){
+  if(String(raw).trim()==='') return {status:'empty'};
+  if(part.type==='choice'){
+    if(raw===part.answer) return {status:'correct'};
+    return {status:'wrong', msg:(part.errs && part.errs[raw]) || part.wrong || 'Not quite.'};
+  }
+  if(part.type==='text'){ const r=part.accept(String(raw).trim()); return r.ok ? {status:'correct'} : {status:r.inv?'invalid':'wrong', msg:r.msg||part.wrong||'Not quite.'}; }
+  if(part.type==='eq') return gradeEq(part, raw);
+  const inp=parseInput(raw);
+  if(!inp) return {status:'invalid', msg:'Enter your answer as a number, such as 2.50 or 1.51e-3.'};
+  const v=inp.value, ans=part.answer, diff=Math.abs(v-ans);
+  if(part.strict) return gradeStrict(part, inp);
+  if(part.abs!==undefined){
+    if(diff<=part.abs) return {status:'correct'};
+    for(const e of part.errors) if(Math.abs(v-e.value)<=part.abs) return {status:'wrong', msg:e.msg};
+    if(ans!==0 && Math.abs(v+ans)<=part.abs && Math.abs(ans)>part.abs) return {status:'wrong', msg:'The number is right but the sign is not. Check it.'};
+    if(diff<=3*part.abs && !part.why) return {status:'close', msg:'Close. Keep extra digits through the middle steps and round only at the end.'};
+    return {status:'wrong', msg:part.generic};
+  }
+  let tol=0.01*Math.abs(ans);
+  // An answer correctly rounded to the required significant figures always counts.
+  if(part.sf) tol=Math.max(tol, 0.5001*Math.pow(10, Math.floor(Math.log10(Math.abs(ans)))-part.sf+1));
+  if(part.dec) tol=0.001;
+  if(diff<=tol) return {status: (!part.sf || (inp.sfMin<=part.sf && part.sf<=inp.sfMax)) ? 'correct' : 'sig'};
+  for(const e of part.errors) if(Math.abs(v-e.value)<=0.01*Math.abs(e.value)) return {status:'wrong', msg:e.msg};
+  if(diff<=3*tol) return {status:'close', msg:'Close. This is usually a rounding issue: keep extra digits through the middle steps and round only at the end.'};
+  if(v>0 && ans>0){
+    const lg=Math.log10(v/ans);
+    if(Math.round(lg)!==0 && Math.abs(lg-Math.round(lg))<0.005) return {status:'wrong', msg:'The digits are right but the power of ten is off. Check the exponents, and check how you typed the answer.'};
+  }
+  return {status:'wrong', msg:part.generic};
+}
+// A balanced equation: whole numbers, every element (and the charge) equal on both sides, lowest terms. An empty box counts as 1.
+function gradeEq(part, raw){
+  const c=String(raw).split(',').map(x=>x.trim()===''?1:Number(x)), n=part.left.length;
+  if(c.some(x=>!(x>0)||Math.round(x)!==x)) return {status:'invalid', msg:'Use whole numbers, 1 or larger.'};
+  const T=part.left.concat(part.right), els=[]; T.forEach(t=>{ for(const e in t.a) if(els.indexOf(e)<0) els.push(e); });
+  for(const e of els){ let L=0,R=0; T.forEach((t,j)=>{ const k=(t.a[e]||0)*c[j]; if(j<n) L+=k; else R+=k; });
+    if(L!==R) return {status:'wrong', msg: e==='charge' ? 'The atoms balance, but the charge does not: '+(L>0?'+':'')+L+' on the left and '+(R>0?'+':'')+R+' on the right.' : 'Not balanced yet. Count <b>'+e+'</b>: '+L+' on the left and '+R+' on the right.'}; }
+  const g=c.reduce((a,b)=>{ while(b){ [a,b]=[b,a%b]; } return a; });
+  if(g>1) return {status:'wrong', msg:'It is balanced. Now divide every number by '+g+' to get the smallest whole numbers.'};
+  return {status:'correct'};
+}
+// Significant figure problems: the value and the number of digits both have to be right.
+function gradeStrict(part, inp){
+  const same=(x,y)=>Math.abs(x-y)<=1e-9*Math.max(Math.abs(x),Math.abs(y)), v=inp.value;
+  if(same(v,part.answer)){
+    if(inp.sfMin<=part.sf && part.sf<=inp.sfMax){
+      return inp.sfMin===inp.sfMax || part.ansS.indexOf('e')<0 ? {status:'correct'} : {status:'wrong', msg:'The value is right, but the zeros at the end leave the number of significant figures unclear. Write it in scientific notation.'};
+    }
+    return {status:'wrong', msg:'The value is right, but it has '+(inp.sfMax<part.sf?'too few':'too many')+' digits. '+part.need};
+  }
+  for(const e of part.errors) if(e.exact ? same(v,e.value) : Math.abs(v-e.value)<=0.02*Math.abs(e.value)) return {status:'wrong', msg:e.msg};
+  // The arithmetic is right if the answer is the raw result rounded to however many digits were typed.
+  for(let n=inp.sfMin;n<=Math.max(inp.sfMax,inp.sfMin);n++){
+    const unit=Math.pow(10, Math.floor(Math.log10(Math.abs(part.raw)))-n+1);
+    if(Math.abs(v-part.raw)<=0.5001*unit) return {status:'wrong', msg:'The arithmetic is right, but the answer has '+(n>part.sf?'too many':'too few')+' digits. '+part.need};
+  }
+  if(Math.abs(v-part.raw)/Math.abs(part.raw)<0.02) return {status:'wrong', msg:'Very close. Check the last digit: if the next digit is 5 or more, round up. If it is 4 or less, leave it alone.'};
+  return {status:'wrong', msg:part.generic};
+}
+
+if(typeof module!=='undefined' && module.exports) Object.assign(module.exports,{parseInput,gradePart});
+
+/* ============================================================
+   Page
+   ============================================================ */
+if(typeof document!=='undefined'){
+
+const $ = (s,r) => (r||document).querySelector(s);
+const view=$('#view'), nav=$('#tabs');
+const LET='abcdef';
+const MODES=[
+  {id:'guided', label:'Guided setup'},
+  {id:'hint',   label:'Hints if I ask'},
+  {id:'solo',   label:'On my own'}
+];
+const TABS=[{id:'start',label:'Start'}].concat(SECTIONS.map((s,i)=>({id:s.id,label:s.label,n:i+1})));
+const state={tab:'start'};
+SECTIONS.forEach(s=>{ state[s.id]={mode:'guided', P:null, misses:0, hint:0, done:false, solved:0, streak:0, partDone:[], only:'', ex:null}; });
+
+/* ---------- Tabs: arrow keys move, as in any tab list ---------- */
+function renderTabs(){
+  nav.innerHTML=TABS.map(t=>{ const on=state.tab===t.id;
+    return '<button role="tab" id="tab-'+t.id+'" aria-controls="view" data-tab="'+t.id+'"'+(t.n?' data-n="'+t.n+'"':'')+' aria-selected="'+on+'" tabindex="'+(on?0:-1)+'">'+(t.n?'<span class="tn">'+t.n+'</span>':'')+t.label+'</button>'; }).join('');
+  view.setAttribute('aria-labelledby','tab-'+state.tab);
+}
+function go(id, focusTab){
+  state.tab=id; render();
+  if(focusTab) $('#tab-'+id).focus();
+  try{ history.replaceState(null,'', id==='start' ? location.pathname+location.search : '#'+id); }catch(e){}
+}
+nav.addEventListener('click',e=>{ const b=e.target.closest('button[data-tab]'); if(b) go(b.dataset.tab,true); });
+nav.addEventListener('keydown',e=>{
+  const i=TABS.findIndex(t=>t.id===state.tab), n=TABS.length;
+  const to={ArrowRight:(i+1)%n, ArrowDown:(i+1)%n, ArrowLeft:(i+n-1)%n, ArrowUp:(i+n-1)%n, Home:0, End:n-1}[e.key];
+  if(to===undefined) return; e.preventDefault(); go(TABS[to].id,true);
+});
+function render(){
+  renderTabs();
+  if(state.tab==='start') renderStart(); else renderPractice(state.tab);
+}
+
+/* ---------- Start ---------- */
+function renderStart(){
+  view.innerHTML='<section><h2>Choose a section</h2>'+
+    '<ul class="cards">'+SECTIONS.map((s,i)=>'<li><button type="button" data-go="'+s.id+'"><b>'+(i+1)+'. '+s.label+'</b><small>'+(!s.sec ? '' : (s.sec.indexOf(' ')<0 ? 'Section '+s.sec : s.sec==='all sections' ? 'All sections' : 'Sections '+s.sec)+' · ')+exCount(s.id)+' examples'+(state[s.id].solved ? ' · '+state[s.id].solved+' solved' : '')+'</small></button></li>').join('')+'</ul>'+
+    '<h2>How it works</h2><ul class="how"><li><b>Start with the worked examples</b> in any section. Open one to see every step.</li><li><b>Pick how much help you want:</b> a guided setup, hints only if you ask, or none.</li>'+
+    '<li><b>Miss a problem twice</b> and you can open the worked solution. Every problem also has one after you solve it.</li>'+
+    '<li><b>To type a power of ten,</b> enter 7.5 × 10<sup>−6</sup> as 7.5e-6 or 7.5 x 10^-6.</li></ul>'+
+    '<h2>Reference</h2>'+REFERENCE+'</section>';
+  view.onclick=e=>{ const b=e.target.closest('button[data-go]'); if(b){ view.onclick=null; go(b.dataset.go,false); const h=$('#sech'); if(h) h.focus(); } };
+}
+
+/* ---------- Periodic table ---------- */
+function ptable(){
+  const cell=e=>e ? '<td class="k-'+e.k+'"><abbr title="'+e.n+'"><small>'+e.z+'</small><b>'+e.s+'</b><small>'+e.m+'</small></abbr></td>' : '<td class="no"></td>';
+  let h='<div class="scroll" tabindex="0" role="region" aria-label="Periodic table"><table class="pt"><caption class="sr">Periodic table. Each cell gives the atomic number, the symbol, and the atomic mass in amu.</caption><thead><tr><td class="no"></td>'+Array.from({length:18},(_,i)=>'<th scope="col">'+(i+1)+'</th>').join('')+'</tr></thead><tbody>';
+  for(let p=1;p<=7;p++){ h+='<tr><th scope="row">'+p+'</th>'; for(let g=1;g<=18;g++) h+=cell(ELS.find(e=>e.p===p&&e.g===g)); h+='</tr>'; }
+  [6,7].forEach(p=>{ const L=ELS.filter(e=>e.p===p&&e.g===0); h+='<tr class="fb"><th scope="row">'+p+'</th><td class="no"></td><td class="no"></td>'+L.map(cell).join('')+Array(16-L.length).fill('<td class="no"></td>').join('')+'</tr>'; });
+  return h+'</tbody></table></div><p class="ptk"><span class="k-m">Metal</span> <span class="k-d">Metalloid</span> <span class="k-n">Nonmetal</span></p>';
+}
+
+/* ---------- Answer boxes ---------- */
+function partHTML(part, i, multi){
+  const nm = multi ? '('+LET[i]+') ' : '';
+  if(part.type==='choice'){
+    return '<li><fieldset class="part'+(part.stack||part.options.length>2?' stack':'')+'"><legend class="plab">'+nm+(part.label)+'</legend>'+
+      '<span class="pctl"><span class="choice" id="pc'+i+'">'+part.options.map(o=>'<label class="opt"><input type="radio" name="p'+i+'" value="'+o.v+'"><span>'+o.h+'</span></label>').join('')+
+      '</span><span class="pmark" id="pm'+i+'"></span></span><p class="why" id="why'+i+'"></p></fieldset></li>';
+  }
+  if(part.type==='eq'){
+    const term=(t,j)=>'<span class="eqt"><input class="blank" data-j="'+j+'" type="text" inputmode="numeric" autocomplete="off" aria-label="coefficient of '+t.w+'"><span>'+t.h+'</span></span>', n=part.left.length;
+    return '<li><fieldset class="part stack"><legend class="plab">'+nm+part.label+'</legend><span class="pctl"><span class="choice eqn" id="pc'+i+'">'+part.left.map(term).join('<span class="op">+</span>')+'<span class="op" role="img" aria-label="yields">→</span>'+part.right.map((t,j)=>term(t,j+n)).join('<span class="op">+</span>')+'</span><span class="pmark" id="pm'+i+'"></span></span></fieldset></li>';
+  }
+  const box='<input id="pin'+i+'" class="pin'+(part.type==='text'?' wide':'')+'" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="un'+i+'">'+
+    '<span class="unit" aria-hidden="true">'+(part.unit||'')+'</span><span class="sr" id="un'+i+'">'+(part.type==='text'||!part.unit ? part.unitW||'' : 'in '+part.unitW)+'</span><span class="pmark" id="pm'+i+'"></span>';
+  if(!multi) return '<div class="ansrow"><label for="pin0">'+part.label+'</label>'+box+'<button class="btn primary" type="submit">Check answer</button></div>';
+  return '<li class="part"><label class="plab" for="pin'+i+'">'+nm+(part.labelW ? '<span aria-hidden="true">'+part.label+'</span><span class="sr">'+part.labelW+'</span>' : part.label)+'</label><span class="pctl">'+box+'</span></li>';
+}
+
+/* ---------- Feedback and practice sections ---------- */
+function setFb(type, html){
+  const fb=$('#fb'), ic={ok:'✓',bad:'✗',warn:'!',info:'i'}[type];
+  fb.className='fb show '+type;
+  fb.innerHTML='<span class="ic" aria-hidden="true">'+ic+'</span><div>'+html+'</div>';
+}
+function lock(){
+  document.querySelectorAll('#ans input, #ans button').forEach(el=>{ el.disabled=true; });
+}
+function readPart(parts, i){
+  if(parts[i].type==='choice'){ const c=$('#ans input[name="p'+i+'"]:checked'); return c ? c.value : ''; }
+  if(parts[i].type==='eq'){ const v=[...$('#pc'+i).querySelectorAll('input')].map(x=>x.value.trim()); return v.every(x=>!x) ? '' : v.join(','); }
+  return $('#pin'+i).value;
+}
+function markPart(parts, i, good){
+  const box = parts[i].type==='choice'||parts[i].type==='eq', el = box ? $('#pc'+i) : $('#pin'+i), pm=$('#pm'+i);
+  el.classList.remove('ok','no'); el.classList.add(good?'ok':'no');
+  pm.className='pmark '+(good?'ok':'no'); pm.innerHTML='<span aria-hidden="true">'+(good?'✓':'✗')+'</span><span class="sr">'+(good?'Correct':'Not correct yet')+'</span>';
+  if(!box){ if(good) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid','true'); }
+  if(good){
+    if(box){ el.querySelectorAll('input').forEach(x=>{ x.disabled=true; }); const w=$('#why'+i); if(w && parts[i].why) w.innerHTML=parts[i].why; }
+    else el.disabled=true;
+  }
+}
+const sigMsg = (part, lead) => '<p>'+lead+'The value is right. Report it with '+part.sf+' significant figure'+(part.sf===1?'':'s')+', '+part.sfWhy+': <b>'+part.show+'</b>.</p>';
+
+/* ---------- Practice sections ---------- */
+function nextProblem(kind){
+  const S=state[kind];
+  S.P=makeProblem(kind, S.P, S.only); S.misses=0; S.hint=0; S.done=false; S.partDone=[];
+}
+function renderPractice(kind){
+  const S=state[kind], ix=SECTIONS.findIndex(x=>x.id===kind), m=SECTIONS[ix], n=ix+1;
+  if(!S.P) nextProblem(kind);
+  view.onclick=null;
+  view.innerHTML=
+    '<section>'+
+    '<h2 id="sech" tabindex="-1">'+n+'. '+m.label+'</h2>'+
+    '<p class="lede">'+m.lede+'</p>'+
+    '<div class="exbar"><h3 id="exh">Worked examples</h3><button type="button" class="btn" id="exnew">New examples</button></div>'+
+    '<p class="exnote">Open one to see every step.</p><div class="exs" id="exs"></div>'+
+    '<h3 class="turn">Your turn</h3>'+
+    (KINDS[kind] ? '<div class="kindbar"><label for="only">Kind of problem</label><select id="only"><option value="">All kinds, in random order</option>'+KINDS[kind].map(k=>'<option value="'+k[0]+'"'+(S.only===k[0]?' selected':'')+'>'+k[1]+'</option>').join('')+'</select></div>' : '')+
+    '<div class="modebar"><span class="modebar-label" id="ml">How much help</span>'+
+      '<div class="seg" role="group" aria-labelledby="ml">'+
+      MODES.map(o=>'<button type="button" data-mode="'+o.id+'" aria-pressed="'+(S.mode===o.id)+'">'+o.label+'</button>').join('')+
+      '</div></div>'+
+    '<div class="tools">'+(typeof PTABLE!=='undefined' ? '<details><summary>Periodic table</summary>'+ptable()+'</details>' : '')+'<details><summary>Reference</summary><div class="refin">'+REFERENCE+'</div></details></div>'+
+    '<article class="problem" id="problem"></article>'+
+    '<p class="tally" id="tally" role="status"></p>'+
+    '</section>';
+  $('.seg',view).addEventListener('click',e=>{
+    const b=e.target.closest('button[data-mode]'); if(!b) return;
+    setMode(kind, b.dataset.mode);
+  });
+  $('#problem').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-act]'); if(!b) return;
+    const act=b.dataset.act;
+    if(act==='hint'){ S.hint++; drawHelp(kind); drawActions(kind); }
+    else if(act==='solution'){ revealSolution(kind); }
+    else if(act==='next'){ nextProblem(kind); drawProblem(kind,true); }
+    else if(act==='levelup'){ setMode(kind, S.mode==='guided' ? 'hint' : 'solo'); const f=$('#problem .pin'); if(f) f.focus(); }
+  });
+  if(!S.ex) S.ex=makeExamples(kind);
+  drawExamples(kind);
+  $('#exnew').addEventListener('click',()=>{ const open=[...view.querySelectorAll('.exs details')].map(d=>d.open); S.ex=makeExamples(kind); drawExamples(kind,open); });
+  if($('#only')) $('#only').addEventListener('change',e=>{ S.only=e.target.value; nextProblem(kind); drawProblem(kind,false); });
+  drawProblem(kind,false);
+}
+function drawExamples(kind, open){
+  $('#exs').innerHTML=state[kind].ex.map((x,i)=>'<details'+(open&&open[i]?' open':'')+'><summary><span class="exn">'+(i+1)+'</span><span class="exq"><b>'+x.label+'</b><span>'+x.P.question+'</span></span></summary><div class="exbody">'+(x.P.fig||'')+(x.P.facts ? '<p class="facts">'+x.P.facts+'</p>' : '')+x.P.solution.replace('<h3>Worked solution</h3>','')+'</div></details>').join('');
+}
+// Changing the help level keeps whatever the student has already typed.
+function setMode(kind, mode){
+  const S=state[kind];
+  S.mode=mode; S.hint=0;
+  view.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mode===mode)));
+  if(S.done){ nextProblem(kind); drawProblem(kind,false); }
+  else { drawHelp(kind); drawActions(kind); }
+}
+function drawProblem(kind, focus){
+  const S=state[kind], P=S.P, multi=P.parts.length>1;
+  $('#problem').innerHTML=
+    '<p class="sect">'+P.ctx+'</p>'+
+    '<p class="q" id="q" tabindex="-1">'+P.question+'</p>'+(P.fig||'')+(P.facts ? '<p class="facts">'+P.facts+'</p>' : '')+
+    '<form id="ans" novalidate autocomplete="off">'+
+      '<div id="help" aria-live="polite"></div>'+
+      (multi ? '<ol class="parts">'+P.parts.map((p,i)=>partHTML(p,i,true)).join('')+'</ol>'+
+               '<div class="checkrow"><button class="btn primary" type="submit">Check answers</button></div>'
+             : P.parts[0].type==='choice'||P.parts[0].type==='eq' ? '<ol class="parts one">'+partHTML(P.parts[0],0,false)+'</ol><div class="checkrow"><button class="btn primary" type="submit">Check answer</button></div>' : partHTML(P.parts[0],0,false))+
+    '</form>'+(P.note ? '<p class="entry">'+P.note+'</p>' : '')+
+    '<div id="fb" class="fb" role="status" aria-live="polite"></div>'+
+    '<div id="sol"></div>'+
+    '<div class="actions" id="actions"></div>';
+  $('#ans').addEventListener('submit',e=>{ e.preventDefault(); check(kind); });
+  drawHelp(kind); drawActions(kind); drawTally(kind);
+  if(focus){ $('#q').focus(); }
+}
+function drawHelp(kind){
+  const S=state[kind], P=S.P; let out='';
+  if(S.mode==='guided') out=P.guided;
+  else if(S.mode==='hint') out=P.hints.slice(0,S.hint).join('');
+  $('#help').innerHTML=out;
+}
+function drawActions(kind){
+  const S=state[kind]; let out='';
+  if(S.mode==='hint' && !S.done && S.hint<2)
+    out+='<button type="button" class="btn" data-act="hint">'+(S.hint===0?'Show a hint':'Show another hint')+'</button>';
+  if(!S.done && S.misses>=2)
+    out+='<button type="button" class="btn" data-act="solution">Show worked solution</button>';
+  out+='<button type="button" class="btn'+(S.done?' primary':'')+'" data-act="next">'+(S.done?'Next problem':'Skip to a new problem')+'</button>';
+  $('#actions').innerHTML=out;
+}
+function drawTally(kind){
+  const S=state[kind];
+  $('#tally').textContent = S.solved===0 ? 'No problems solved yet this session.'
+    : 'Solved this session: '+S.solved+(S.streak>1 ? ' ('+S.streak+' in a row)' : '');
+}
+// Marks each filled blank right or wrong and returns the most useful message.
+function checkBlanks(P){
+  const res={any:false, allOK:true, msg:''}, got={};
+  Object.keys(P.blanks).forEach(k=>{
+    const i=$('#help input[data-k="'+k+'"]'); if(!i) return;
+    const raw=i.value.trim(), inp=parseInput(raw), v=inp ? inp.value : NaN;
+    i.classList.remove('ok','no'); i.removeAttribute('aria-invalid');
+    if(!raw){ res.allOK=false; got[k]={empty:true}; return; }
+    res.any=true;
+    const want=P.blanks[k].want;
+    const good=isFinite(v) && Math.abs(v-want)<=(P.blanks[k].tol===undefined ? 1e-6 : P.blanks[k].tol)*Math.abs(want)+1e-12;
+    i.classList.add(good?'ok':'no'); if(!good){ i.setAttribute('aria-invalid','true'); res.allOK=false; }
+    got[k]={v, good};
+  });
+  res.msg=P.blankMsg(got)||'';
+  return res;
+}
+function check(kind){
+  const S=state[kind], P=S.P; if(S.done) return;
+  const multi=P.parts.length>1, tagOf=i=> multi ? '<b>('+LET[i]+')</b> ' : '';
+  const bl = S.mode==='guided' ? checkBlanks(P) : {any:false, allOK:true, msg:''};
+  const res=P.parts.map((part,i)=> S.partDone[i] ? {status:'done'} : gradePart(part, readPart(P.parts,i)));
+  const open=res.filter(r=>r.status!=='done');
+
+  if(open.every(r=>r.status==='empty')){
+    if(bl.any && bl.msg) setFb('bad','<p>'+bl.msg+'</p>');
+    else if(bl.any && bl.allOK) setFb('info','<p>The setup is right. Now run the numbers and enter your answer'+(multi?'s':'')+'.</p>');
+    else if(bl.any) setFb('info','<p>Good so far. Fill in the remaining blanks, then calculate.</p>');
+    else setFb('info','<p>Enter your answer'+(multi?'s':'')+', then select Check answer'+(multi?'s':'')+'.</p>');
+    return;
+  }
+  const inv=res.findIndex(r=>r.status==='invalid');
+  if(inv>=0){ setFb('info','<p>'+tagOf(inv)+res[inv].msg+'</p>'); return; }
+
+  const wrong=[], sigs=[], newlyRight=[];
+  res.forEach((r,i)=>{
+    if(r.status==='correct' || r.status==='sig'){ S.partDone[i]=true; markPart(P.parts,i,true); newlyRight.push(i); if(r.status==='sig') sigs.push(i); }
+    else if(r.status==='wrong' || r.status==='close'){ markPart(P.parts,i,false); wrong.push(i); }
+  });
+  const sigNote=sigs.map(i=>sigMsg(P.parts[i], tagOf(i))).join('');
+
+  if(P.parts.every((p,i)=>S.partDone[i])){
+    S.done=true; S.solved++; S.streak++;
+    let html = multi
+      ? '<p><b>All parts correct.</b> '+P.parts.map((p,i)=>'('+LET[i]+') '+p.show).join('; ')+'</p>'+sigNote
+      : (sigs.length ? sigMsg(P.parts[0], '<b>Correct value.</b> ') : '<p><b>Correct.</b> '+P.parts[0].show+'</p>');
+    if(S.streak>=2 && S.mode!=='solo'){
+      html+='<p>That is '+S.streak+' in a row. Ready for less help?</p>'+
+            '<button type="button" class="btn inline" data-act="levelup">Try one '+(S.mode==='guided'?'with hints only if you ask':'on your own')+'</button>';
+    }
+    setFb('ok', html); lock();
+    $('#sol').innerHTML='<details class="soldet"><summary>See the worked solution</summary>'+P.solution+'</details>';
+    drawActions(kind); drawTally(kind);
+    const nx=$('#actions [data-act="next"]'); if(nx) nx.focus();
+    return;
+  }
+  if(wrong.length){
+    S.misses++; S.streak=0;
+    let msg;
+    if(!multi) msg='<p>'+(bl.msg || res[0].msg)+'</p>';
+    else msg=(bl.msg ? '<p><b>Setup.</b> '+bl.msg+'</p>' : '')+wrong.map(i=>'<p>'+tagOf(i)+res[i].msg+'</p>').join('')+sigNote;
+    if(S.misses===2) msg+='<p>You can try again or open the worked solution below.</p>';
+    const onlyClose = !bl.msg && wrong.every(i=>res[i].status==='close');
+    setFb(onlyClose ? 'warn' : 'bad', msg);
+  } else {
+    const todo=P.parts.map((p,i)=>i).filter(i=>!S.partDone[i]);
+    const rest='part'+(todo.length>1?'s ':' ')+todo.map(i=>'('+LET[i]+')').join(' and ');
+    const msg=(bl.msg ? '<p><b>Setup.</b> '+bl.msg+'</p>' : '')+
+      '<p>'+(newlyRight.length ? 'Right so far. ' : '')+'Now answer '+rest+'.</p>'+sigNote;
+    setFb(bl.msg ? 'bad' : 'info', msg);
+  }
+  drawActions(kind); drawTally(kind);
+}
+function revealSolution(kind){
+  const S=state[kind];
+  S.done=true; S.streak=0; lock();
+  $('#sol').innerHTML=S.P.solution;
+  setFb('info','<p>Read through each step, then try a new problem with different numbers.</p>');
+  drawActions(kind); drawTally(kind);
+}
+
+window.addEventListener('hashchange',()=>{ const id=location.hash.slice(1); if(TABS.some(t=>t.id===id) && id!==state.tab) go(id,false); });
+if(TABS.some(t=>t.id===location.hash.slice(1))) state.tab=location.hash.slice(1);
+render();
+}
+</script>
+</body>
+</html>

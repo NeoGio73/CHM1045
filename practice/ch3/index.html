@@ -1,0 +1,1219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 Practice Problems</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --ink:#13223D; --muted:#44546F; --line:#d6dbe3; --soft:#F3F6FA;
+  --a-bg:#FFF6CC; --a-line:#C79B00; --a-ink:#5C4500;
+  --b-bg:#EAF3FB; --b-line:#2F7FC1; --b-ink:#003087;
+  --r-bg:#ebe7f8; --r-line:#7560c4; --r-ink:#3e2c85;
+  --navy:#003087; --navy-d:#001B4E;
+  --ok:#17693f; --ok-bg:#e4f4ea;
+  --bad:#a3241d; --bad-bg:#fcebe9;
+  --warn:#6f4b00; --warn-bg:#fff5d9;
+  --info:#274b7a; --info-bg:#e9f0fa;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 var(--sans);-webkit-text-size-adjust:100%}
+.app{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+sub{font-size:.72em;line-height:0}
+sup{font-size:.72em;line-height:0}
+:focus-visible{outline:3px solid #1460E0;outline-offset:2px}
+
+/* Header */
+.top h1{font-family:var(--serif);font-weight:600;font-size:2rem;line-height:1.15;letter-spacing:-.01em;margin:0 0 .4rem}
+.top p{margin:0;color:var(--muted);max-width:64ch}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.tabs button{appearance:none;font:inherit;font-size:.92rem;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tabs button:not([data-n]){padding-left:14px}
+.tabs .tn{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--soft);font-size:.82rem}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button[aria-selected="true"] .tn{background:#fff;color:var(--navy)}
+.tabs button:not([aria-selected="true"]):hover{border-color:var(--navy)}
+
+/* Section heading */
+h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;line-height:1.2;margin:0 0 .35rem}
+.lede{margin:0 0 18px;max-width:66ch}
+h3{font-size:1rem;margin:0 0 .4rem}
+
+/* Substance colors: given (A) and wanted (B) */
+.sa{color:var(--a-ink);font-weight:600}
+.sb{color:var(--b-ink);font-weight:600}
+
+/* Buttons */
+.btn{appearance:none;font:inherit;font-weight:600;font-size:.95rem;border-radius:8px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);padding:8px 14px;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy-d)}
+.btn.inline{padding:4px 10px;font-size:.9rem;margin-top:8px}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* Help level */
+.modebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px}
+.modebar-label{font-size:.9rem;font-weight:600}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{appearance:none;font:inherit;font-size:.9rem;border:0;background:#fff;color:var(--ink);padding:7px 12px;cursor:pointer;border-left:1.5px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;font-weight:600}
+.seg button:focus-visible{outline-offset:-3px}
+
+/* Problem */
+.problem{border:1.5px solid var(--line);border-radius:14px;padding:20px 20px 18px}
+.ctx{margin:0 0 10px;color:var(--muted)}
+.eqwrap{background:var(--soft);border-radius:10px;padding:14px 16px 10px;margin:0 0 12px}
+.eq{font-family:var(--serif);font-size:1.4rem;line-height:1.35;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .45em}
+.eq .coef{margin-right:.2em}
+.eq .plus,.eq .arrow{color:var(--muted)}
+.eq .sp{font-weight:400;color:var(--ink);padding:0 .15em;border-radius:5px;white-space:nowrap}
+.eq .sp.sa{background:var(--a-bg);color:var(--a-ink);box-shadow:0 2px 0 var(--a-line)}
+.eq .sp.sb{background:var(--b-bg);color:var(--b-ink);box-shadow:0 2px 0 var(--b-line)}
+.eq .st{font-size:.6em;font-family:var(--sans);margin-left:.1em;opacity:.8}
+.keys{display:flex;gap:14px;margin-top:8px;font-size:.8rem}
+.key{display:inline-flex;align-items:center;gap:6px}
+.key::before{content:"";width:.9em;height:.9em;border-radius:3px;border:1.5px solid}
+.key.a{color:var(--a-ink)} .key.a::before{background:var(--a-bg);border-color:var(--a-line)}
+.key.b{color:var(--b-ink)} .key.b::before{background:var(--b-bg);border-color:var(--b-line)}
+.am{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
+.q{font-size:1.1rem;margin:0 0 14px;max-width:62ch}
+
+/* Route strip and per-reactant trails */
+.helplab{font-size:.88rem;font-weight:600;margin:14px 0 6px}
+.helptext{font-size:.95rem;margin:4px 0 6px;max-width:64ch}
+.rn{border:1.5px solid;border-radius:8px;padding:3px 10px;font-weight:600;font-size:.95rem;white-space:nowrap}
+.rn.a{background:var(--a-bg);border-color:var(--a-line);color:var(--a-ink)}
+.rn.b{background:var(--b-bg);border-color:var(--b-line);color:var(--b-ink)}
+.rn .sa,.rn .sb{color:inherit}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 4px;padding:0;list-style:none}
+.route .rs{font-size:.82rem;color:var(--muted);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.route .rs::after{content:"\2192";font-size:1.1rem;color:var(--ink)}
+.route .rs.ratio{color:var(--r-ink);font-weight:600}
+.trail{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.trail .arw{font-size:1.1rem;margin-right:2px}
+.trail .tq{white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+
+/* Dimensional analysis chain */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:10px 10px;font-size:1.02rem;margin:4px 0 6px}
+.chain .op{color:var(--muted);font-size:1.15rem}
+.chain .qty{white-space:nowrap}
+.chain .grp{display:inline-flex;align-items:center;gap:10px}
+.chain.cells{gap:10px 22px}
+.frac{display:inline-flex;flex-direction:column;text-align:center}
+.frac>span{padding:3px 8px;white-space:nowrap}
+.frac>.t{border-bottom:2px solid var(--ink)}
+.cx{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--bad)}
+.blank{font:inherit;width:2.8em;text-align:center;border:1.5px solid #8b95a3;border-radius:6px;padding:2px 4px;background:#fff;color:var(--ink)}
+.blank.wide{width:5.2em}
+.blank.ok,.pin.ok{border:2px solid var(--ok);background:var(--ok-bg)}
+.blank.no,.pin.no{border:2px dashed var(--bad);background:var(--bad-bg)}
+.ph{display:inline-grid;place-items:center;min-width:2.2em;height:1.7em;border:1.5px dashed #8b95a3;border-radius:6px;color:var(--muted)}
+.ans-final{font-weight:700}
+
+/* Answers */
+.ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.ansrow label{font-weight:600}
+.pin{font:inherit;font-size:1.05rem;width:8.5em;padding:7px 10px;border:1.5px solid #8b95a3;border-radius:8px;color:var(--ink);background:#fff}
+.pin:disabled,.blank:disabled{color:var(--ink);opacity:1;-webkit-text-fill-color:var(--ink)}
+.unit{font-size:1.05rem}
+.parts{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:14px}
+.part{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.part .plab{font-weight:600;flex:1 1 15em}
+.part .pctl{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.pmark{font-weight:700;min-width:1em}
+.pmark.ok{color:var(--ok)} .pmark.no{color:var(--bad)}
+.checkrow{margin-top:14px}
+.choice{display:inline-flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.opt span{display:inline-block;border:1.5px solid #8b95a3;border-radius:8px;padding:6px 14px;font-size:1.05rem;background:#fff}
+.opt input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.opt input:focus-visible+span{outline:3px solid #1460E0;outline-offset:2px}
+.choice.ok .opt input:checked+span{background:var(--ok);border-color:var(--ok)}
+.choice.no .opt input:checked+span{background:var(--bad-bg);color:var(--bad);border:2px dashed var(--bad)}
+
+/* Feedback */
+.fb{display:none;margin-top:14px;padding:11px 14px;border-radius:10px;border-left:5px solid;gap:10px;align-items:flex-start}
+.fb.show{display:flex}
+.fb .ic{font-weight:700;font-size:1.05rem;line-height:1.5}
+.fb p{margin:0}
+.fb p+p{margin-top:6px}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok);color:#0f4a2c}
+.fb.bad{background:var(--bad-bg);border-color:var(--bad);color:#6f1712}
+.fb.warn{background:var(--warn-bg);border-color:#c98f12;color:var(--warn)}
+.fb.info{background:var(--info-bg);border-color:#5a86c4;color:var(--info)}
+.fb .sa,.fb .sb{color:inherit}
+
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tally{font-size:.9rem;color:var(--muted);margin:12px 2px 0}
+
+/* Worked solution */
+.solution{margin-top:16px;padding:14px 16px 6px;border-radius:10px;background:var(--soft)}
+.solution ol{margin:0;padding-left:1.3em}
+.solution li{margin-bottom:10px}
+.solution .note{font-size:.9rem;color:var(--muted);margin:0 0 10px}
+details.soldet{margin-top:14px}
+details.soldet summary{cursor:pointer;font-weight:600;color:var(--navy)}
+
+
+@media (max-width:560px){ .map .node{padding:8px 2px} .map .node small{font-size:.62rem} .map .node b{font-size:.72rem} .conn{padding:5px 3px;font-size:.66rem} }
+
+@media (max-width:560px){
+  .top h1{font-size:1.6rem}
+  .problem{padding:16px 14px}
+  .eq{font-size:1.15rem}
+  .node b{font-size:.82rem} .node small{font-size:.7rem}
+  .conn{font-size:.7rem;padding:5px 4px}
+  .map{gap:8px 3px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Added for the chapter practice pages */
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;color:var(--navy);padding:8px 14px;border:2px solid var(--navy);border-radius:8px;z-index:9}
+.skip:focus{top:10px}
+body{border-top:8px solid var(--navy)}
+.top{border-bottom:0}
+.course{font-size:.9rem;font-weight:600;color:var(--navy);margin:0 0 .3rem}
+.chain{position:relative}
+.vis{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}
+.chain .blank{margin:2px 0}
+.facts{margin:0 0 10px;padding:9px 14px;border-left:4px solid var(--a-line);background:var(--a-bg);border-radius:8px;font-size:.95rem}
+.sect{font-size:.85rem;font-weight:600;color:var(--navy);margin:0 0 8px}
+.rn.c{background:#fff;border-color:#8b95a3;color:var(--ink)}
+.route .rs::after{content:none}
+.route .rs{font-size:1.1rem;color:var(--ink)}
+.rlab{font-size:.85rem;font-weight:600;margin:8px 0 4px;color:var(--muted)}
+.plain{margin:4px 0 10px;padding-left:1.2em;max-width:66ch}
+.plain li{margin-bottom:5px}
+.solution .route{margin:6px 0}
+.solution .helptext{margin:4px 0}
+.part.stack{display:block}
+.part.stack .plab{display:block;margin-bottom:7px}
+fieldset.part{border:0;margin:0;padding:0;min-width:0}
+fieldset.part legend{padding:0}
+.opt span{font-size:1rem}
+.why{font-size:.95rem;margin:6px 0 0;color:var(--muted)}
+table.sum{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+table.sum th{font-weight:400;text-align:left;color:var(--muted);padding:3px 18px 3px 0}
+table.sum td{text-align:right;padding:3px 18px 3px 0;white-space:nowrap}
+table.sum td:last-child{text-align:left;color:var(--muted)}
+table.sum .tot th,table.sum .tot td{border-top:2px solid var(--ink)}
+.pad{color:transparent}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:14px 0 26px;padding:0;list-style:none}
+.cards button{appearance:none;font:inherit;text-align:left;width:100%;height:100%;background:#fff;border:1.5px solid var(--line);border-left:6px solid var(--navy);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--ink)}
+.cards button:hover{background:var(--b-bg);border-color:var(--navy)}
+.cards b{display:block;font-size:1.05rem;color:var(--navy)}
+.cards small{display:block;font-size:.88rem;color:var(--muted);margin-top:2px}
+.refeq .chain{padding:8px 12px;background:var(--soft);border-radius:8px;margin:0 0 8px}
+.scroll{overflow-x:auto;max-width:100%}
+table.ref{border-collapse:collapse;margin:6px 0 10px}
+table.ref th,table.ref td{border:1px solid var(--line);padding:5px 16px;text-align:left}
+table.ref thead th{background:var(--navy);color:#fff}
+.how{max-width:66ch;padding-left:1.3em}.how li{margin-bottom:6px}
+.foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+.foot a{color:var(--navy)}
+@media (max-width:560px){.chain{font-size:.95rem;gap:8px 6px}.vis{gap:8px 6px}.chain .grp{gap:6px}.frac>span{padding:3px 5px}.sum td,.sum th{padding-right:8px!important}}
+@media print{.tabs,.modebar,.actions,.skip,.tally{display:none}}
+
+/* Worked examples */
+.exbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:22px}
+.exbar h3,h3.turn{margin:0;font-size:1.25rem}
+h3.turn{margin:34px 0 10px}
+.exnote{margin:2px 0 12px;color:#44546F}
+.exs{border:1px solid #C9DAEC;border-radius:10px;overflow:hidden}
+.exs details+details{border-top:1px solid #C9DAEC}
+.exs summary{display:flex;align-items:flex-start;gap:12px;padding:12px 40px 12px 14px;cursor:pointer;list-style:none;position:relative}
+.exs summary::-webkit-details-marker{display:none}
+.exs summary::after{content:"";position:absolute;right:18px;top:20px;width:9px;height:9px;border:solid #003087;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.exs details[open] summary::after{transform:rotate(-135deg);top:24px}
+.exs summary:hover,.exs details[open] summary{background:#F1F6FC}
+.exs summary:focus-visible{outline:3px solid #003087;outline-offset:-3px}
+.exn{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#EAF3FB;color:#003087;font-weight:700;font-size:.9rem}
+.exq{display:grid;gap:2px;min-width:0}
+.exq>b{color:#003087}
+.exbody{padding:4px 16px 14px 52px}
+.exbody .solution{margin-top:4px}
+.kindbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
+.kindbar label{font-weight:600}
+.kindbar select{font:inherit;color:inherit;max-width:100%;min-height:42px;padding:6px 10px;border:1.5px solid #5F7A9C;border-radius:8px;background:#fff}
+.kindbar select:focus-visible{outline:3px solid #003087;outline-offset:2px}
+@media (max-width:560px){.exbody{padding:4px 12px 12px}.exs summary{padding-left:10px}}
+
+/* Pictures, tables, and longer answers */
+.fig{margin:10px 0 14px;overflow-x:auto}
+.fig svg{display:block;max-width:100%;height:auto;font-family:inherit}
+.figs{display:flex;flex-wrap:wrap;gap:12px}
+.pin.wide{width:min(19rem,100%);text-align:left}
+.rt{display:inline-flex;align-items:stretch}.rs2{font-size:1.5em;line-height:1}.rb{border-top:2px solid currentColor;padding:2px 4px 0;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.par{font-size:1.35em;line-height:1}
+.eqn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-radius:10px;padding:6px 8px;border:1.5px solid transparent}
+.eqn.ok{border-color:#1B7F4B}.eqn.no{border-color:#B3261E}
+.eqt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.eqt .blank{width:3em}
+.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 0 14px}
+.tools details{border:1px solid #C9DAEC;border-radius:8px}
+.tools summary{cursor:pointer;padding:8px 14px;font-weight:600;color:#003087}
+.tools summary:focus-visible{outline:3px solid #003087;outline-offset:2px}
+.refin{padding:0 14px 12px}
+.pt{border-collapse:separate;border-spacing:2px;font-size:.8rem;margin:0 10px 6px}
+.pt td,.pt th{padding:2px 1px;text-align:center;min-width:40px;line-height:1.15}
+.pt th{color:#44546F;font-weight:600;min-width:20px}
+.pt td{border-radius:4px;background:#fff}
+.pt abbr{text-decoration:none;display:block}
+.pt b{display:block;font-size:1.02rem}
+.pt small{display:block;font-size:.7rem;color:#1B2A41}
+.pt td.no{background:none}
+.pt tr.fb:nth-last-child(2) td,.pt tr.fb:nth-last-child(2) th{border-top:8px solid transparent;background-clip:padding-box}
+.k-m{background:#EAF3FB!important}.k-d{background:#E3F2E6!important}.k-n{background:#FFF4CC!important}
+.ptk{margin:0 12px 10px;font-size:.85rem}.ptk span{padding:2px 8px;border-radius:4px;margin-right:4px}
+.k-u{background:#F1F1F1!important}
+table.data{border-collapse:collapse;margin:6px 0;font-size:.95rem}
+table.data th,table.data td{border:1px solid #C9DAEC;padding:5px 10px;text-align:left}
+table.data thead th{background:#EAF3FB}
+.nuc{white-space:nowrap}.nuc .nz{display:inline-flex;flex-direction:column;align-items:flex-end;vertical-align:middle;font-size:.72em;line-height:1.15;margin-right:1px}
+.sup1{font-size:.75em;vertical-align:super;line-height:0}
+.frac .op{margin:0 .3em}.frac .t,.frac .b{white-space:nowrap}
+.cfg sup{font-size:.72em}
+.eqline{display:block;margin:4px 0 14px;padding:10px 14px;border:1.5px solid #C9DAEC;border-radius:10px;background:#fff;font-size:1.05rem;overflow-x:auto}
+.nb{white-space:nowrap}.hess td{white-space:nowrap}
+.exs,.exs details,.exbody,.exq,.tools details{min-width:0}.exq{grid-template-columns:minmax(0,1fr)}
+.exbody .chain,.refin .chain{max-width:100%}
+@media (max-width:560px){table.data{font-size:.85rem}table.data th,table.data td{padding:4px 6px}.solution ol{padding-left:1.1em}.exs summary{padding-right:30px;gap:8px}.exs summary::after{right:12px}.refin{padding:0 8px 10px}.exbody{padding:4px 8px 10px}.solution{padding:12px 10px 4px}table.sum td,table.sum th{padding-left:4px;padding-right:4px}}
+@media (max-width:560px){.qty.lg,.refeq .qty{white-space:normal}.frac .t,.frac .b{white-space:normal}.rt,.rb{min-width:0}}
+.prev{display:inline-block;padding:0 7px;border-radius:6px;background:#EAF3FB;border:1px dashed #003087;color:#003087;font-size:.88em;font-weight:600}
+</style>
+</head>
+<body>
+<a class="skip" href="#view">Skip to the problems</a>
+<div class="app">
+  <header class="top">
+    <p class="course">General Chemistry I</p>
+    <h1>Chapter 3 Practice Problems</h1>
+    <p>Practice for Chapter 3, Quantum Theory and the Electronic Structure of Atoms. Each section has worked examples and then problems to try. The numbers change every time, so do as many as you like. Nothing here is graded, and nothing you enter is saved or sent.</p>
+  </header>
+  <nav aria-label="Sections"><div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div></nav>
+  <main><div id="view" role="tabpanel" tabindex="-1"></div></main>
+  <noscript><p>These problems need JavaScript turned on.</p></noscript>
+  <footer class="foot"><p>Prof. John Picione. Section numbers follow Burdge and Overby, <i>Chemistry: Atoms First</i>, 5th edition. The problems here are original.</p></footer>
+</div>
+<script>
+'use strict';
+/* ============================================================
+   Shared by every chapter: numbers, units, conversion chains, and
+   the pieces a problem is built from. No page elements are used here,
+   so test.js can run it on its own.
+   ============================================================ */
+
+/* ---------- Units: [as shown, as read aloud] ---------- */
+const UNITS = {
+  Tm:['Tm','terameters'], Gm:['Gm','gigameters'], Mm:['Mm','megameters'], km:['km','kilometers'], m:['m','meters'], cm:['cm','centimeters'], mm:['mm','millimeters'],
+  um:['µm','micrometers'], nm:['nm','nanometers'], pm:['pm','picometers'],
+  kg:['kg','kilograms'], g:['g','grams'], mg:['mg','milligrams'], ug:['µg','micrograms'],
+  L:['L','liters'], dL:['dL','deciliters'], mL:['mL','milliliters'], uL:['µL','microliters'],
+  s:['s','seconds'], ms:['ms','milliseconds'], us:['µs','microseconds'], min:['min','minutes'], h:['h','hours'],
+  in:['in','inches'], ft:['ft','feet'], mi:['mi','miles'], lb:['lb','pounds'], gal:['gal','gallons'], drop:['drops','drops'],
+  m2:['m<sup>2</sup>','square meters'], cm2:['cm<sup>2</sup>','square centimeters'],
+  m3:['m<sup>3</sup>','cubic meters'], cm3:['cm<sup>3</sup>','cubic centimeters'], ft2:['ft<sup>2</sup>','square feet'], in2:['in<sup>2</sup>','square inches'], d:['days','days'], ft3:['ft<sup>3</sup>','cubic feet'], in3:['in<sup>3</sup>','cubic inches'],
+  C:['°C','degrees Celsius'], F:['°F','degrees Fahrenheit'], K:['K','kelvins']
+};
+const uh = u => UNITS[u][0], uw = u => UNITS[u][1];
+const unitH = (t,b) => uh(t)+(b ? '/'+uh(b) : '');
+const unitW = (t,b) => uw(t)+(b ? ' per '+uw(b).replace(/^(cubic |square )?feet\b/,'$1foot').replace(/^inches\b/,'inch').replace(/^((?:cubic |square )?\w+?)s\b/,'$1') : '');
+
+/* ---------- Numbers ---------- */
+const minus = s => String(s).replace(/^-/,'−');
+const sciH = (m,e) => minus(m)+' × 10<sup>'+minus(e)+'</sup>';
+// A number written as text ('2.54' or '1e-3'), ready to show, to read aloud and to use.
+function N(s){
+  s=String(s);
+  const p=s.split('e');
+  return p.length>1 ? {v:Number(s), h:sciH(p[0],p[1]), w:p[0].replace(/^-/,'minus ')+' times 10 to the '+p[1].replace('-','minus ')}
+                    : {v:Number(s), h:minus(s), w:s.replace(/^-/,'minus ')};
+}
+// x with n significant figures, in a form where every digit's meaning is clear.
+function sigS(x,n){
+  if(x===0) return '0';
+  const e=Number(Number(x).toExponential(n-1).split('e')[1]);
+  const s=Number(x).toPrecision(n);
+  if(e<-3 || e>=n || (s.indexOf('.')<0 && /0$/.test(s) && n>1)){ const p=Number(x).toExponential(n-1).split('e'); return p[0]+'e'+Number(p[1]); }
+  return s;
+}
+const sig = (x,n) => N(sigS(x,n)).h;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const rint = (a,b) => a+Math.floor(Math.random()*(b-a+1));
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=rint(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+// Text with exactly n clear significant figures and no power of ten, or null.
+function fmtN(v,n){
+  const s=Number(v).toPrecision(n);
+  if(s.indexOf('e')>=0 || (s.indexOf('.')<0 && /0$/.test(s))) return null;
+  return s;
+}
+function gN(lo,hi,n){ for(;;){ const s=fmtN(lo+(hi-lo)*Math.random(),n||3); if(s && Number(s)>=lo && Number(s)<=hi) return s; } }
+// How many significant figures a written number has (no ambiguous trailing zeros are ever passed in).
+function countSF(s){
+  s=String(s).split('e')[0].replace('-','');
+  return s.indexOf('.')>=0 ? s.replace('.','').replace(/^0+/,'').length : s.replace(/^0+/,'').length;
+}
+const decimals = s => { const i=String(s).indexOf('.'); return i<0 ? 0 : String(s).length-i-1; };
+const numWord = n => ['zero','one','two','three','four','five','six','seven','eight'][n] || String(n);
+const plural = (n,w) => numWord(n)+' '+w+(n===1?'':'s');
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+// True when a rounding step would land exactly on a 5 (those problems are thrown away).
+function isTie(x,n){ const e=Math.floor(Math.log10(Math.abs(x)))-n+1, q=Math.abs(x)/Math.pow(10,e); return Math.abs(q-Math.floor(q)-0.5)<1e-6; }
+
+/* ---------- Small HTML builders ---------- */
+const sr = t => '<span class="sr">'+t+'</span>';
+const frac = (t,b) => '<span class="frac"><span class="t">'+t+'</span><span class="b">'+b+'</span></span>';
+const XOP = '<span class="op" aria-hidden="true">×</span>';
+const PH = '<span class="ph" role="img" aria-label="blank">?</span>';
+const cx = t => '<span class="cx">'+t+'</span>';
+const lab = t => '<p class="helplab">'+t+'</p>';
+const txt = t => '<p class="helptext">'+t+'</p>';
+const blankIn = (k,label,wide) => '<input class="blank'+(wide?' wide':'')+'" data-k="'+k+'" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="'+label+'">';
+const row = inner => '<div class="chain">'+inner+'</div>';
+// Math that is only looked at: shown as symbols, read aloud as words.
+const mrow = (inner,words) => '<div class="chain">'+sr(words)+'<span class="vis" aria-hidden="true">'+inner+'</span></div>';
+const q = s => '<span class="qty'+(s.replace(/<[^>]+>/g,'').length>26 ? ' lg' : '')+'">'+s+'</span>';
+const eqs = s => '<span class="op">=</span>'+s;
+const solWrap = (items,note) => '<div class="solution"><h3>Worked solution</h3><ol>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ol>'+(note ? '<p class="note">'+note+'</p>' : '')+'</div>';
+const SCI_NOTE = 'To type a power of ten, enter 7.5 × 10<sup>−6</sup> as <b>7.5e-6</b> or <b>7.5 x 10^-6</b>.';
+
+/* ---------- Unit chains ---------- */
+// One conversion factor. p = 2 or 3 squares or cubes the whole fraction. exact: a definition.
+function fac(nt,ut,nb,ub,o){
+  o=o||{};
+  return {t:N(nt), ut, b:N(nb), ub, p:o.p||1, blank:o.blank!==false, why:o.why||'', kind:o.kind||'unit'};
+}
+const tok = (u,p) => p>1 ? u+p : u;
+const PREFIX = {T:12,G:9,M:6,k:3,d:-1,c:-2,m:-3,u:-6,n:-9,p:-12};
+const PNAME = {T:'tera',G:'giga',M:'mega',k:'kilo',d:'deci',c:'centi',m:'milli',u:'micro',n:'nano',p:'pico'};
+const baseOf = u => u.length>1 && PREFIX[u[0]]!==undefined ? u.slice(1) : u;
+const pre = u => baseOf(u)===u ? '' : u[0];
+// Prefixed unit to base unit, or back, the way the slides write it: 1 mm = 1 × 10^-3 m.
+const toBase = u => fac('1e'+PREFIX[pre(u)], baseOf(u), '1', u, {why:PNAME[pre(u)]+' means 1 × 10<sup>'+minus(PREFIX[pre(u)])+'</sup>'});
+const fromBase = u => fac('1', u, '1e'+PREFIX[pre(u)], baseOf(u), {why:PNAME[pre(u)]+' means 1 × 10<sup>'+minus(PREFIX[pre(u)])+'</sup>'});
+const K1000 = {kmFromM:()=>fac('1','km','1000','m'), mFromCm:p=>fac('1','m','100','cm',{p}), cmFromM:p=>fac('100','cm','1','m',{p}), LfromML:()=>fac('1','L','1000','mL'), mLfromL:()=>fac('1000','mL','1','L'), kgFromG:()=>fac('1','kg','1000','g')};
+
+function chainMath(C, mode){
+  const live=mode==='live', full=mode==='full', kp=C.pre||'', s=C.start, gone=[];
+  // Which places hold the units that survive: 's' for the starting value, or the number of a factor.
+  let top=s.ut, bot=s.b?s.ub:null, kt='s', kb='s'; C.factors.forEach((f,i)=>{ const a=tok(f.ut,f.p), b=tok(f.ub,f.p); if(b===top){ top=a; kt=i; } else if(bot&&a===bot){ bot=b; kb=i; } });
+  const u=(t,shown,stay)=>{ if(!full||stay) return shown; if(gone.indexOf(uw(t))<0) gone.push(uw(t)); return cx(shown); };
+  const num=(o,k,label)=> o.v===1 && o.h==='1' ? '1' : live ? blankIn(k,label,o.h.indexOf('sup')>0||o.h.length>5) : mode==='ph' ? PH : o.h;
+  const side=(o,un,p,k,stay)=>{ const inner=num(o,k,'number of '+uw(un)+(p>1 ? ' inside the parentheses' : ''))+' '+u(tok(un,p),one(o.h,uh(un)),stay);
+    return p>1 ? '('+inner+')<sup>'+p+'</sup>' : inner; };
+  let out = s.b ? frac(s.t.h+' '+u(s.ut,one(s.t.h,uh(s.ut)),kt==='s'), s.b.h+' '+u(s.ub,uh(s.ub),kb==='s')) : q((C.sd&&!full?prevH(C.sd):s.t.h)+' '+u(s.ut,one(s.t.h,uh(s.ut)),kt==='s'));
+  let words = s.b ? 'the fraction '+s.t.w+' '+uw(s.ut)+' over '+s.b.w+' '+uw(s.ub) : (C.sd&&!full?prevW(C.sd):s.t.w)+' '+uw(s.ut);
+  const pw = p => p===3 ? ' cubed' : p===2 ? ' squared' : '';
+  C.factors.forEach((f,i)=>{
+    out+=XOP+frac(side(f.t,f.ut,f.p,kp+'t'+i,kt===i), side(f.b,f.ub,f.p,kp+'b'+i,kb===i));
+    const W=(o,un)=> (f.p>1 ? 'the quantity ' : '')+((mode==='ph' && o.h!=='1') ? 'blank' : o.w)+' '+uw(un)+pw(f.p);
+    words+=' times the fraction '+W(f.t,f.ut)+' over '+W(f.b,f.ub);
+  });
+  const an = full ? sig(C.ans,C.sf) : '?', anw = full ? N(sigS(C.ans,C.sf)).w : 'what';
+  out+='<span class="grp"><span class="op">=</span><span class="qty'+(full?' ans-final':'')+'">'+an+' '+unitH(C.end.t,C.end.b)+'</span></span>';
+  words+=' equals '+anw+' '+unitW(C.end.t,C.end.b)+'.'+(full&&gone.length ? ' Units that cancel: '+gone.join(', ')+'.' : '');
+  return live ? row(out) : mrow(out,words);
+}
+const node = (t,c) => '<li class="rn '+c+'">'+t+'</li>';
+const ARR = '<li class="rs" aria-hidden="true">→</li>';
+// Follow the units through the chain. Throws if a factor does not cancel anything.
+function track(start,factors){
+  let top=start.ut, bot=start.b ? start.ub : null; const T=[top], B=bot?[bot]:[];
+  factors.forEach(f=>{
+    const a=tok(f.ut,f.p), b=tok(f.ub,f.p);
+    if(b===top){ top=a; T.push(a); } else if(bot && a===bot){ bot=b; B.push(b); } else throw new Error('factor does not cancel: '+a+'/'+b+' after '+top+'/'+bot);
+  });
+  return {top,bot,T,B};
+}
+function routeHTML(tr){
+  const line=(L,name)=>'<ol class="route" aria-label="'+name+'">'+L.map((u,i)=>node(uh(u), i===0 ? 'a' : i===L.length-1 ? 'b' : 'c')).join(ARR)+'</ol>';
+  if(tr.B.length>1) return '<p class="rlab">On top</p>'+line(tr.T,'Route for the unit on top')+'<p class="rlab">On the bottom</p>'+line(tr.B,'Route for the unit on the bottom');
+  return line(tr.T,'Route');
+}
+function chainProblem(o){
+  const tr=track(o.start,o.factors), C={start:o.start, factors:o.factors, end:{t:tr.top,b:tr.bot}, sf:o.sf||countSF(o.start.s)};
+  const r=f=>Math.pow(f.t.v/f.b.v,f.p); let v=o.start.t.v/(o.start.b ? o.start.b.v : 1); const part=[];
+  o.factors.forEach(f=>{ v*=r(f); part.push(v); }); C.ans=v;
+  const err=[], n=o.factors.length;
+  o.factors.forEach(f=>{ if(f.p>1){ const one=f.t.v/f.b.v; err.push({value:v/Math.pow(one,f.p-1), msg:'It looks like '+(f.p===3?'a cubed':'a squared')+' unit got a plain factor. '+(f.p===3?'Cube':'Square')+' everything inside the parentheses, the number as well as the unit.'}); } });
+  o.factors.forEach(f=>{ const x=r(f), a=uh(f.ut), b=uh(f.ub); if(Math.abs(x-1)>1e-9){
+    err.push({value:v/(x*x), msg:'One factor looks upside down. Check the one with '+a+' and '+b+': the unit you want to lose goes on the opposite side from where it is now.'}); } });
+  o.factors.forEach((f,i)=>{ if(i<n-1){ const t2=track(o.start,o.factors.slice(0,i+1)); err.push({value:part[i], msg:'That is the value in '+unitH(t2.top,t2.bot)+'. Keep going until only '+unitH(tr.top,tr.bot)+' is left.'}); } });
+  o.factors.forEach(f=>{ const x=r(f); if(n>1 && Math.abs(x-1)>1e-9) err.push({value:v/x, msg:'One step seems to be missing: the factor that connects '+uh(f.ub)+' and '+uh(f.ut)+'.'}); });
+  (o.errors||[]).forEach(e=>err.push(e));
+  const U=unitH(tr.top,tr.bot), show=sig(v,C.sf)+' '+U;
+  const P={type:'num', label:o.label||'Your answer', unit:U, unitW:unitW(tr.top,tr.bot), answer:v, sf:C.sf, sfWhy:o.sfWhy||'the same as the measured value you started with', errors:cleanErr(err,v), show,
+    generic:o.generic||'Not yet. Write each factor so the unit you want to lose cancels, then multiply across the top and divide by everything on the bottom.'};
+  const blanks={}; o.factors.forEach((f,i)=>{ if(!(f.t.h==='1')) blanks['t'+i]={want:f.t.v,f,u:f.ut}; if(!(f.b.h==='1')) blanks['b'+i]={want:f.b.v,f,u:f.ub}; });
+  const facts=o.factors.filter(f=>f.why).map(f=>f.why).filter((x,i,a)=>a.indexOf(x)===i);
+  const blankMsg=got=>{ for(const k in got){ const g=got[k]; if(g && !g.empty && !g.good){ const f=blanks[k].f;
+      if(Math.abs(g.v*blanks[k].want-1)<1e-6 && f.kind==='unit') return 'That power of ten has the wrong sign. '+cap(f.why)+'.';
+      return 'Check the number next to <b>'+uh(blanks[k].u)+'</b>. '+eqText(f); } } return ''; };
+  const route=routeHTML(tr);
+  const note=o.note!==undefined ? o.note : /<sup>/.test(sig(v,C.sf)) ? SCI_NOTE : null;
+  return {kind:o.kind, type:o.type||o.sub, key:o.key||o.sub, sub:o.sub||null, ctx:o.ctx||'', fig:o.fig||null, facts:o.facts||null, note, question:o.question, parts:[P], blanks, blankMsg, C,
+    guided:lab('Your route')+route+lab('Fill in the blanks, then calculate. The units are already arranged so that they cancel.')+chainMath(C,'live'),
+    hints:[lab('Hint 1: your route')+route+(o.hint ? txt(o.hint) : facts.length ? txt(cap(facts.join('; '))+'.') : ''), lab('Hint 2: the setup')+chainMath(C,'ph')],
+    solution:solWrap(['<b>Map the route.</b>'+route+(facts.length ? txt(cap(facts.join('; '))+'.') : ''), '<b>Write one factor for each step.</b> The lines show the units that cancel.'+chainMath(C,'full'),
+      '<b>Round.</b> '+(C.sf ? cap(plural(C.sf,'significant figure'))+', '+P.sfWhy+': <b>'+show+'</b>.' : '')].concat(o.sense ? ['<b>Does it make sense?</b> '+(typeof o.sense==='function' ? o.sense(v) : o.sense)] : []), o.solNote||'')};
+}
+const LEAD={density:'The density is ',given:'The problem says ',mm:'From the periodic table: ',av:'Avogadro’s number: ',ratio:'From the formula or the balanced equation: ',conc:'The concentration is '};
+const eqText = f => (LEAD[f.kind]||'Remember: ')+(f.b.h==='1' ? f.b.h+' '+uh(f.ub)+' = '+f.t.h+' '+uh(f.ut) : f.t.h+' '+uh(f.ut)+' = '+f.b.h+' '+uh(f.ub))+'.';
+const cleanErr = (e,ans) => e.filter((x,i,a)=> isFinite(x.value) && Math.abs(x.value-ans)/Math.abs(ans)>0.02 && a.findIndex(y=>Math.abs(y.value-x.value)<=0.011*Math.abs(x.value))===i);
+const start = (s,ut,b,ub) => ({s:String(s), t:N(s), ut, b:b?N(b):null, ub:ub||null});
+
+
+/* ---------- Elements: symbol, name, atomic mass (Burdge and Overby), period, group, kind, family ---------- */
+const ELS='H Hydrogen 1.008 1 1 n -;He Helium 4.003 1 18 n noble;Li Lithium 6.941 2 1 m alkali;Be Beryllium 9.012 2 2 m earth;B Boron 10.81 2 13 d -;C Carbon 12.01 2 14 n -;N Nitrogen 14.01 2 15 n -;O Oxygen 16.00 2 16 n chalc;F Fluorine 19.00 2 17 n halo;Ne Neon 20.18 2 18 n noble;Na Sodium 22.99 3 1 m alkali;Mg Magnesium 24.31 3 2 m earth;Al Aluminum 26.98 3 13 m -;Si Silicon 28.09 3 14 d -;P Phosphorus 30.97 3 15 n -;S Sulfur 32.07 3 16 n chalc;Cl Chlorine 35.45 3 17 n halo;Ar Argon 39.95 3 18 n noble;K Potassium 39.10 4 1 m alkali;Ca Calcium 40.08 4 2 m earth;Sc Scandium 44.96 4 3 m trans;Ti Titanium 47.87 4 4 m trans;V Vanadium 50.94 4 5 m trans;Cr Chromium 52.00 4 6 m trans;Mn Manganese 54.94 4 7 m trans;Fe Iron 55.85 4 8 m trans;Co Cobalt 58.93 4 9 m trans;Ni Nickel 58.69 4 10 m trans;Cu Copper 63.55 4 11 m trans;Zn Zinc 65.41 4 12 m -;Ga Gallium 69.72 4 13 m -;Ge Germanium 72.64 4 14 d -;As Arsenic 74.92 4 15 d -;Se Selenium 78.96 4 16 n chalc;Br Bromine 79.90 4 17 n halo;Kr Krypton 83.80 4 18 n noble;Rb Rubidium 85.47 5 1 m alkali;Sr Strontium 87.62 5 2 m earth;Y Yttrium 88.91 5 3 m trans;Zr Zirconium 91.22 5 4 m trans;Nb Niobium 92.91 5 5 m trans;Mo Molybdenum 95.95 5 6 m trans;Tc Technetium 98 5 7 m trans;Ru Ruthenium 101.1 5 8 m trans;Rh Rhodium 102.9 5 9 m trans;Pd Palladium 106.4 5 10 m trans;Ag Silver 107.9 5 11 m trans;Cd Cadmium 112.4 5 12 m -;In Indium 114.8 5 13 m -;Sn Tin 118.7 5 14 m -;Sb Antimony 121.8 5 15 d -;Te Tellurium 127.6 5 16 d chalc;I Iodine 126.9 5 17 n halo;Xe Xenon 131.3 5 18 n noble;Cs Cesium 132.9 6 1 m alkali;Ba Barium 137.3 6 2 m earth;La Lanthanum 138.9 6 3 m trans;Ce Cerium 140.1 6 0 m -;Pr Praseodymium 140.9 6 0 m -;Nd Neodymium 144.2 6 0 m -;Pm Promethium 145 6 0 m -;Sm Samarium 150.4 6 0 m -;Eu Europium 152.0 6 0 m -;Gd Gadolinium 157.3 6 0 m -;Tb Terbium 158.9 6 0 m -;Dy Dysprosium 162.5 6 0 m -;Ho Holmium 164.9 6 0 m -;Er Erbium 167.3 6 0 m -;Tm Thulium 168.9 6 0 m -;Yb Ytterbium 173.0 6 0 m -;Lu Lutetium 175.0 6 0 m -;Hf Hafnium 178.5 6 4 m trans;Ta Tantalum 180.9 6 5 m trans;W Tungsten 183.8 6 6 m trans;Re Rhenium 186.2 6 7 m trans;Os Osmium 190.2 6 8 m trans;Ir Iridium 192.2 6 9 m trans;Pt Platinum 195.1 6 10 m trans;Au Gold 197.0 6 11 m trans;Hg Mercury 200.6 6 12 m -;Tl Thallium 204.4 6 13 m -;Pb Lead 207.2 6 14 m -;Bi Bismuth 209.0 6 15 m -;Po Polonium 209 6 16 d chalc;At Astatine 210 6 17 d halo;Rn Radon 222 6 18 n noble;Fr Francium 223 7 1 m alkali;Ra Radium 226 7 2 m earth;Ac Actinium 227 7 3 m trans;Th Thorium 232.0 7 0 m -;Pa Protactinium 231.0 7 0 m -;U Uranium 238.0 7 0 m -;Np Neptunium 237 7 0 m -;Pu Plutonium 239 7 0 m -;Am Americium 243 7 0 m -;Cm Curium 247 7 0 m -;Bk Berkelium 249 7 0 m -;Cf Californium 252 7 0 m -;Es Einsteinium 252 7 0 m -;Fm Fermium 257 7 0 m -;Md Mendelevium 258 7 0 m -;No Nobelium 259 7 0 m -;Lr Lawrencium 262 7 0 m -;Rf Rutherfordium 261 7 4 m trans;Db Dubnium 262 7 5 m trans;Sg Seaborgium 266 7 6 m trans;Bh Bohrium 272 7 7 m trans;Hs Hassium 277 7 8 m trans;Mt Meitnerium 276 7 9 m trans;Ds Darmstadtium 281 7 10 m trans;Rg Roentgenium 280 7 11 m trans;Cn Copernicium 285 7 12 m -;Nh Nihonium 285 7 13 u -;Fl Flerovium 287 7 14 u -;Mc Moscovium 289 7 15 u -;Lv Livermorium 291 7 16 u -;Ts Tennessine 293 7 17 u -;Og Oganesson 294 7 18 u -'.split(';').map((r,i)=>{ const a=r.split(' '); return {s:a[0],n:a[1].toLowerCase(),m:a[2],p:+a[3],g:+a[4],k:a[5],fam:a[6],z:i+1}; });
+const EL=Object.fromEntries(ELS.map(e=>[e.s,e]));
+
+/* ---------- Formulas ---------- */
+// Counts the atoms in a formula, with parentheses and a dot for a hydrate: Fe2(SO4)3, CuSO4·5H2O.
+function atomsOf(f){
+  const out={}; const add=(o,k)=>{ for(const s in o) out[s]=(out[s]||0)+o[s]*k; };
+  f.replace(/\^.*$/,'').split('·').forEach(piece=>{ const lead=piece.match(/^\d+/), k=lead?+lead[0]:1; const s=lead?piece.slice(lead[0].length):piece, st=[{}]; const re=/([A-Z][a-z]?)(\d*)|(\()|\)(\d*)/g; let m;
+    while((m=re.exec(s))){ if(m[1]){ const t=st[st.length-1]; t[m[1]]=(t[m[1]]||0)+(m[2]?+m[2]:1); } else if(m[3]) st.push({}); else { const t=st.pop(), n=m[4]?+m[4]:1, u=st[st.length-1]; for(const x in t) u[x]=(u[x]||0)+t[x]*n; } }
+    add(st[0],k); });
+  return out;
+}
+// Formula as shown: subscripts, and a charge after ^ (SO4^2-).
+function fh(f){ const p=f.split('^'); return p[0].replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>')+(p[1]?'<sup>'+p[1].replace('-','−')+'</sup>':''); }
+const r3 = x => Math.round(x*1e6)/1e6;
+const mmV = f => { const a=atomsOf(f); return r3(Object.keys(a).reduce((t,s)=>t+a[s]*Number(EL[s].m),0)); };
+const mmS = f => { const v=mmV(f); return v<10 ? (Math.round(v*1000)/1000).toFixed(3) : (Math.round(r3(v*100))/100).toFixed(2); };   // molar mass, as written
+const NM={};   // names of substances, for reading aloud
+const nm = f => NM[f] || (EL[f] ? EL[f].n : f.replace('^',' ').replace(/-$/,' minus ion').replace(/\+$/,' plus ion'));
+function unit(id,shown,words){ UNITS[id]=[shown,words]; return id; }
+const gU = f => unit('g:'+f,'g '+fh(f),'grams of '+nm(f)), molU = f => unit('mol:'+f,'mol '+fh(f),'moles of '+nm(f));
+const partU = (f,w) => unit(w+':'+f,w+' '+fh(f),w+' of '+nm(f));     // atoms, molecules, formula units, ions
+const AV='6.022e23';
+const mmTo = f => fac('1',molU(f),mmS(f),gU(f),{kind:'mm',why:'1 mol '+fh(f)+' = '+mmS(f)+' g'}), mmFrom = f => fac(mmS(f),gU(f),'1',molU(f),{kind:'mm',why:'1 mol '+fh(f)+' = '+mmS(f)+' g'});
+const avTo = (f,w) => fac(AV,partU(f,w),'1',molU(f),{kind:'av',why:'1 mol = 6.022 × 10<sup>23</sup> '+w}), avFrom = (f,w) => fac('1',molU(f),AV,partU(f,w),{kind:'av',why:'1 mol = 6.022 × 10<sup>23</sup> '+w});
+const ratio = (nt,ut,nb,ub,why) => fac(String(nt),ut,String(nb),ub,{kind:'ratio',why:why||''});
+function mmShow(f){ const a=atomsOf(f), k=Object.keys(a); return k.map(s=>a[s]+'('+EL[s].m+')').join(' + ')+' = '+mmS(f)+' g/mol'; }
+
+/* ---------- Math written once and shown three ways: with blanks, with question marks, and worked out ---------- */
+// {v,u,k,x}: a number with a unit; k makes it a blank, x strikes the unit. {t,x}: a unit alone. {f:[top,bottom]}: a fraction.
+// {p:[...],pow}: parentheses. {r}: a square root. {res,u}: the result. {h,w}: anything else, with words. A string is a sign.
+unit('J','J','joules'); unit('kJ','kJ','kilojoules'); unit('Hz','s<sup>−1</sup>','per second'); unit('Js','J·s','joule seconds'); unit('ms1','m/s','meters per second'); unit('amu','amu','atomic mass units'); unit('mol','mol','moles'); unit('gmol','g/mol','grams per mole'); unit('kJmol','kJ/mol','kilojoules per mole'); unit('pct','%','percent'); unit('nm','nm','nanometers'); unit('photon','photons','photons'); unit('photon1','photon','photons');
+const PI={h:'π',w:'pi',n:Math.PI};
+const an = w => (/^[aeiou]/i.test(w)?'an ':'a ')+w;
+const sym = (h,w) => ({h,w:w||h});
+const OPW={'×':'times','+':'plus','−':'minus','=':'equals','≈':'is about','≥':'is at least','·':'','(':'the quantity',')':'','ln':''};
+const val=(v,u,o)=>Object.assign({v:String(v),u:u||''},o||{});
+const un=(t,x)=>({t,x});
+const over=(a,b)=>({f:[[].concat(a),[].concat(b)]});
+const res=(v,sf,u,o)=>Object.assign({res:v,sf,u:u||''},o||{});
+// One of something: 1 electron, not 1 electrons.
+const one = (v,u) => String(v).replace('-','')==='1' ? u.replace(/^(<[^>]+>)?((?:[a-z]+ )*[a-z]{3,})s\b(?! of)/,'$1$2') : u;
+const uH = u => u ? (UNITS[u] ? uh(u) : u) : '', uW = u => u ? (UNITS[u] ? uw(u) : u) : '';
+const resH = t => t.txt!==undefined ? t.txt : t.sf ? sig(t.res,t.sf) : minus(String(t.res)), resW = t => t.txt!==undefined ? t.txt.replace(/<[^>]+>/g,'').replace('−','minus ') : t.sf ? N(sigS(t.res,t.sf)).w : String(t.res).replace('-','minus ');
+function ex(T,mode){
+  let h='', w='';
+  T.forEach(t=>{
+    if(typeof t==='string'){ h+= t==='×' ? XOP : t==='·' ? '·' : '<span class="op">'+t+'</span>'; w+=' '+(OPW[t]!==undefined?OPW[t]:t); }
+    else if(t.f){ const a=ex(t.f[0],mode), b=ex(t.f[1],mode); h+=frac(a.h,b.h); w+=' the fraction'+a.w+' over'+b.w; }
+    else if(t.r){ const a=ex(t.r,mode); h+='<span class="rt"><span class="rs2">√</span><span class="rb">'+a.h+'</span></span>'; w+=' the square root of'+a.w; }
+    else if(t.p){ const a=ex(t.p,mode); h+='<span class="par">(</span>'+a.h+'<span class="par">)</span>'+(t.pow?'<sup>'+t.pow+'</sup>':''); w+=' the quantity'+a.w+(t.pow===2?' squared':t.pow===3?' cubed':''); }
+    else if(t.t!==undefined){ h+='<span class="uo">'+(t.x&&mode==='full'?cx(uH(t.t)):uH(t.t))+'</span>'; w+=' '+uW(t.t).replace(/^(\w+)s\b/,'$1'); }
+    else if(t.res!==undefined){ h+='<span class="qty'+(t.mid?'':' ans-final')+'">'+(mode==='full'?resH(t):'?')+(t.u?(t.u==='pct'?'':' ')+(t.x&&mode==='full'?cx(one(t.txt||t.res,uH(t.u))):one(t.txt||t.res,uH(t.u))):'')+'</span>'; w+=' '+(mode==='full'?resW(t):'what')+(t.u?' '+uW(t.u):''); }
+    else if(t.h!==undefined){ h+=q(t.h); w+=' '+t.w; }
+    else { const n=N(t.v), U=t.u ? (t.u==='pct'?'':' ')+(t.xu&&mode==='full'?t.xu:t.x&&mode==='full'?cx(one(t.v,uH(t.u))):one(t.v,uH(t.u))) : '';
+      const num=t.d&&mode!=='full' ? prevH(t.d) : t.k&&mode==='live' ? blankIn(t.k,t.l||('number'+(t.u?' of '+uW(t.u):'')),t.v.length>4) : t.k&&mode==='ph' ? PH : n.h;
+      h+='<span class="qty">'+num+U+(t.pow?'<sup>'+t.pow+'</sup>':'')+'</span>'; w+=' '+(t.d&&mode!=='full'?prevW(t.d):t.k&&mode==='ph'?'blank':n.w)+(t.u?' '+uW(t.u):'')+(t.pow===2?' squared':''); }
+  });
+  return {h,w};
+}
+const exRow=(T,mode)=>{ const r=ex(T,mode); return mode==='live' ? row(r.h) : mrow(r.h,cap(r.w.trim().replace(/ +/g,' '))+'.'); };
+const blanksOf=(T,out)=>{ T.forEach(t=>{ if(typeof t==='string') return; if(t.f){ blanksOf(t.f[0],out); blanksOf(t.f[1],out); } else if(t.r) blanksOf(t.r,out); else if(t.p) blanksOf(t.p,out); else if(t.k) out[t.k]={want:Number(t.v),tol:t.tol,m:t.m,u:t.u}; }); return out; };
+// A number to type. errors: [[value, message], ...]
+function numPart(label,u,ans,sf,o){
+  o=o||{}; const U=uH(u);
+  return Object.assign({type:'num',label,unit:U,unitW:uW(u)||'a number',answer:ans,sf:sf||null,sfWhy:'the same as the measured values',show:(sf?sig(ans,sf):minus(String(ans)))+(U?(u==='pct'?'':' ')+U:''),generic:''},o,
+    {errors:(o.abs!==undefined ? (o.errors||[]).map(e=>({value:e[0],msg:e[1]})).filter((e,i,a)=>isFinite(e.value)&&Math.abs(e.value-ans)>2*o.abs+1e-9&&a.findIndex(y=>Math.abs(y.value-e.value)<=o.abs)===i) : cleanErr((o.errors||[]).map(e=>({value:e[0],msg:e[1]})),ans))});
+}
+const intPart=(label,ans,o)=>numPart(label,'',ans,null,Object.assign({abs:0.01},o||{}));
+function choicePart(label,answer,opts,o){ o=o||{}; return Object.assign({type:'choice',label,answer:String(answer),options:opts.map(x=>({v:String(x[0]),h:x[1]})),show:opts.find(x=>String(x[0])===String(answer))[1]},o); }
+const textPart=(label,typed,accept,o)=>Object.assign({type:'text',label,typed,accept,show:typed},o||{});
+// A chain used as one step of a longer problem. pre keeps its blanks apart from those of other chains.
+function mkC(start,factors,sf,pre){ const tr=track(start,factors); let v=start.t.v/(start.b?start.b.v:1); factors.forEach(f=>{ v*=Math.pow(f.t.v/f.b.v,f.p); }); return {start,factors,end:{t:tr.top,b:tr.bot},sf,ans:v,pre:pre||''}; }
+const chBlanks=(C,out)=>{ C.factors.forEach((f,i)=>{ if(f.t.h!=='1') out[(C.pre||'')+'t'+i]={want:f.t.v,u:f.ut,m:'Check the number next to <b>'+uh(f.ut)+'</b>. '+eqText(f)}; if(f.b.h!=='1') out[(C.pre||'')+'b'+i]={want:f.b.v,u:f.ub,m:'Check the number next to <b>'+uh(f.ub)+'</b>. '+eqText(f)}; }); return out; };
+// A value found in an earlier step. The guided setup names the step and does not give the value away.
+const prevH=n=>'<span class="prev">step '+n+'</span>', prevW=n=>'your answer from step '+n;
+function markPrev(o){
+  const given=(o.question+' '+(o.facts||'')+' '+(o.fig||'')).replace(/ × 10<sup>(.*?)<\/sup>/g,'e$1').replace(/−/g,'-').replace(/<[^>]+>/g,' '), R=[]; let no=0;
+  const has=v=>new RegExp('(^|[^\\d.])'+String(v).replace(/[.+*]/g,'\\$&')+'($|[^\\d.]|\\.(?!\\d))').test(given);
+  const find=v=>{ const x=Math.abs(Number(v)); if(!x||x===1||has(v)) return 0; const r=R.find(r=>Math.abs(x-r.v)<=0.004*r.v); return r?r.n:0; };
+  const walk=T=>T.forEach(t=>{ if(typeof t==='string') return; if(t.f){ walk(t.f[0]); walk(t.f[1]); } else if(t.r) walk(t.r); else if(t.p) walk(t.p); else if(t.v!==undefined&&!t.k) t.d=find(t.v); });
+  o.steps.forEach(s=>{ if(!(s.e||s.c||s.g)) return; s.no=++no; if(s.e){ const at=s.e.lastIndexOf('='); walk(s.e); s.e.slice(at+1).forEach(t=>{ if(t.res!==undefined&&t.res) R.push({v:Math.abs(t.res),n:no}); }); } if(s.c){ s.c.sd=find(s.c.start.s); R.push({v:Math.abs(s.c.ans),n:no}); } });
+  return no;
+}
+function calcProblem(o){
+  o.parts.forEach(p=>{ if(p.type==='num'&&!p.generic) p.generic='Not yet. '+o.hint; }); const bl=o.steps.reduce((a,s)=>s.c?chBlanks(s.c,a):s.e?blanksOf(s.e,a):a,{}), sci=o.parts.some(p=>p.type==='num'&&/10<sup>/.test(p.show));
+  const many=markPrev(o)>1, nl=s=>(s.n?lab((many&&s.no?'Step '+s.no+': ':'')+s.n):'');
+  return {kind:o.kind,type:o.type||o.sub,sub:o.sub,key:o.key||o.sub,ctx:o.ctx||'',fig:o.fig||null,facts:o.facts||null,note:o.note!==undefined?o.note:sci?SCI_NOTE:null,question:o.question,parts:o.parts,blanks:bl,steps:o.steps,
+    blankMsg:g=>{ for(const k in g) if(g[k]&&!g[k].empty&&!g[k].good) return bl[k].m || (Math.abs(g[k].v*bl[k].want-1)<1e-6||(g[k].v&&bl[k].want&&Math.abs(Math.log10(Math.abs(g[k].v/bl[k].want))%1)<1e-6) ? 'Check the power of ten or the decimal point in one of the blanks.' : 'Check the number'+(bl[k].u?' next to <b>'+uH(bl[k].u)+'</b>':' in the red blank')+'.'); return ''; },
+    guided:(o.guide||'')+o.steps.map(s=>s.c?nl(s)+chainMath(s.c,'live'):s.e?nl(s)+exRow(s.e,'live'):s.g?nl(s)+txt(s.g):'').join(''),
+    hints:[lab('Hint 1')+txt(o.hint), o.hint2 ? lab('Hint 2')+o.hint2 : lab('Hint 2: the setup')+o.steps.map(s=>s.c?(many?nl(s):'')+chainMath(s.c,'ph'):s.e?(many?nl(s):'')+exRow(s.e,'ph'):'').join('')],
+    solution:solWrap(o.steps.map(s=>'<b>'+(s.n||'Work it out')+(/[?.:]$/.test(s.n||'')?'':'.')+'</b>'+(s.a?' '+s.a:'')+(s.c?chainMath(s.c,'full'):s.e?exRow(s.e,'full'):'')+(s.b||'')).concat(o.sense?['<b>Does it make sense?</b> '+o.sense]:[]),o.solNote||'')};
+}
+
+/* ---------- Banks of short items to sort ---------- */
+function makeBank(kind,key,B){
+  let L; const want=B.min||Math.min(B.opts.length,3), n=B.n||4;
+  for(let i=0;;i++){ L=shuffle(B.items).slice(0,n); if(new Set(L.map(x=>x[1])).size>=Math.min(want,n)||i>400) break; }
+  const name=v=>B.opts.find(o=>o[0]===v)[1];
+  const parts=L.map(it=>({type:'choice',stack:true,label:it[0],answer:it[1],options:B.opts.map(o=>({v:o[0],h:o[1]})),show:B.keep?name(it[1]):name(it[1]).charAt(0).toLowerCase()+name(it[1]).slice(1),errs:null,wrong:'Not quite. '+B.hint,why:it[2]}));
+  return {kind,type:key,sub:key,key,ctx:B.sec||'',fig:null,note:null,facts:B.facts||null,question:B.q,parts,blanks:{},blankMsg:()=>'',guided:lab('How to decide')+B.rule,hints:[lab('Hint 1')+txt(B.hint),lab('Hint 2')+B.rule],
+    solution:solWrap(parts.map(p=>p.label.replace(/\.$/,'')+': <b>'+p.show+'</b>. '+p.why))};
+}
+const ul=L=>'<ul class="plain">'+L.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+// One question with its own choices. o: {q, opts:[[html, message if chosen]], a: index of the right one, why, hint, rule}
+function mcProblem(o){
+  const L=o.opts.map((x,i)=>({v:'o'+i,h:Array.isArray(x)?x[0]:x,m:Array.isArray(x)?x[1]:''})), S=o.keep?L:shuffle(L), A=L[o.a||0];
+  return {kind:o.kind,type:o.sub,sub:o.sub,key:o.key||o.sub,ctx:o.ctx||'',fig:o.fig||null,facts:o.facts||null,note:null,question:o.question,blanks:{},blankMsg:()=>'',
+    parts:[{type:'choice',stack:true,label:o.label||'Choose one',answer:A.v,options:S.map(x=>({v:x.v,h:x.h})),show:o.show||A.h,errs:Object.fromEntries(L.map(x=>[x.v,x.m||('Not that one. '+o.hint)])),figs:o.figs}],
+    guided:lab('How to decide')+(o.rule||txt(o.hint)),hints:[lab('Hint 1')+txt(o.hint),lab('Hint 2')+(o.rule||txt(o.hint2||o.hint))],solution:solWrap(o.sol||['<b>'+(o.show?cap(o.show):A.h)+'</b>',o.why])};
+}
+
+/* ---------- Pictures ---------- */
+const svg=(w,h,alt,inner,o)=>'<div class="fig"><svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img" aria-label="'+alt.replace(/"/g,'&quot;')+'">'+inner+'</svg></div>';
+const T_=(x,y,t,o)=>{ o=o||{}; return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||15)+'" text-anchor="'+(o.a||'middle')+'" fill="'+(o.c||'#14213D')+'"'+(o.b?' font-weight="700"':'')+'>'+t+'</text>'; };
+const L_=(x1,y1,x2,y2,c,w,d)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||'#14213D')+'" stroke-width="'+(w||2)+'"'+(d?' stroke-dasharray="'+d+'"':'')+' stroke-linecap="round"/>';
+
+/* ---------- Choosing problems. A chapter file supplies SECTIONS, KINDS ([id, label, maker] for each section) and MIX. ---------- */
+const subOf = P => P.sub||P.type;
+function makeKind(section,id,avoid){
+  const K=KINDS[section].find(k=>k[0]===id);
+  for(let i=0;i<5000;i++){ const P=K[2](id); if(subOf(P)===id && !(i<60 && avoid && avoid.indexOf(P.key+'|'+id)>=0 && P.key!==id && P.key!==P.type)){ P.kind=section; P.question=P.question.replace(/\b([Aa]) (<b>)?(?=(?:8\d*(?:\.\d+)?|11(?:\.\d+)?|18(?:\.\d+)?)(?![\d.]))/g,(m,a,b)=>a+'n '+(b||'')); if(!P.ctx) P.ctx=K[3]||SECTIONS.find(s=>s.id===section).label; return P; } }
+  throw new Error('no problem of kind '+section+' '+id);
+}
+function makeProblem(kind,prev,only){
+  if(kind==='mixed'){
+    const from=prev&&prev.from, k=pick(MIX.filter(x=>x!==from)), P=makeKind(k,pick(KINDS[k])[0]); P.kind='mixed'; P.from=k; return P;
+  }
+  const last=prev ? subOf(prev) : null, id=only || pick(KINDS[kind].map(k=>k[0]).filter(x=>x!==last));
+  return makeKind(kind,id,prev ? [prev.key+'|'+id] : null);
+}
+// Worked examples for a section: at least one of every kind.
+function makeExamples(kind){
+  if(kind==='mixed') return Array.from({length:8},(_,i)=>{ const k=SECTIONS[i%(SECTIONS.length-1)].id, K=pick(KINDS[k]); return {label:SECTIONS.find(s=>s.id===k).label+': '+K[1].charAt(0).toLowerCase()+K[1].slice(1), P:makeKind(k,K[0])}; });
+  const n=EX_TWICE.indexOf(kind)>=0||KINDS[kind].length<4 ? 2 : 1, used=[], out=[];
+  KINDS[kind].forEach(K=>{ for(let i=0;i<n;i++){ const P=makeKind(kind,K[0],used); used.push(P.key+'|'+K[0]); out.push({label:K[1],P}); } });
+  return out;
+}
+const exCount=id=>id==='mixed'?8:KINDS[id].length*(EX_TWICE.indexOf(id)>=0||KINDS[id].length<4?2:1);
+
+
+
+/* ============================================================
+   Chapter 3 problems
+   ============================================================ */
+const H='6.63e-34', C_='3.00e8', RH='2.18e-18', hv=6.63e-34, cv=3.00e8, rh=2.18e-18;
+const PHYS='Constants: <i>c</i> = 3.00 × 10<sup>8</sup> m/s; <i>h</i> = 6.63 × 10<sup>−34</sup> J·s';
+unit('kgu','kg·m<sup>2</sup>/s','kilogram square meters per second'); unit('kgu2','kg·m<sup>2</sup>/s<sup>2</sup>','kilogram square meters per second squared');
+const Hs=val(H,'Js',{xu:'J·'+cx('s')}), Cf=o=>over(val(C_,'m',Object.assign({x:1},o||{})),val('1','s',{x:1}));
+const lam=sym('λ','wavelength'), nu=sym('ν','frequency'), Es=sym('E','energy');
+const nmToM=(L,k)=>[val(L,'nm',{x:1}),'×',over(val('1e-9','m',k?{k:k,l:'meters in 1 nanometer',m:'Nano means 1 × 10<sup>−9</sup>.'}:{}),val('1','nm',{x:1})),'=',res(Number(L)*1e-9,3,'m',{mid:1})];
+const mTo=(m)=>N(sigS(m,3)).h;
+const NOTM='The wavelength has to be in meters, because the speed of light is in meters per second.';
+
+/* ---------- Energy ---------- */
+const MOV=[['An electron','9.11e-31',1.05,8.95,'e6'],['A helium atom','6.65e-27',1.05,2.45,'e3'],['A baseball','0.145',25.5,44.5,''],['A motorcycle with its rider','285',12.5,31.5,''],['A surfer on a board','82.5',5.15,11.5,''],['A nitrogen molecule','4.65e-26',4.15,6.95,'e2'],['A car','1.45e3',11.5,29.5,''],['A golf ball','0.0459',45.5,72.5,'']];
+const spd=c=>gN(c[2],c[3])+c[4];
+const FIXU=u=>{ const v=Number(u); return sigS(v,3); };
+function mkKE(){
+  const c=pick(MOV), u=FIXU(spd(c)), m=c[1], E=0.5*Number(m)*Number(u)*Number(u);
+  return calcProblem({sub:'ke',key:c[0],question:c[0]+' has a mass of <b>'+N(m).h+' kg</b> and moves at <b>'+N(u).h+' m/s</b>. What is its kinetic energy in joules?',hint:'Kinetic energy is one half of the mass times the speed squared. Square the speed only.',
+    parts:[numPart('Kinetic energy','J',E,3,{generic:'Not yet. Use one half × mass × speed squared.',errors:[[2*E,'It looks like the one half was left out.'],[0.5*m*u,'The speed has to be squared.'],[0.25*m*m*u*u,'Square only the speed, not the mass.'],[Math.pow(0.5*m*u,2),'Square only the speed, not the whole product.']]})],
+    steps:[{n:'Kinetic energy = ½ × mass × speed squared',e:[over(val('1'),val('2')),'×',val(m,'kg',{k:'a'}),'×',{p:[val(u,'m/s',{k:'b',l:'speed in meters per second'})],pow:2},'=',res(E,3,'J')],b:txt('1 J = 1 kg·m<sup>2</sup>/s<sup>2</sup>, so the units come out in joules.')}]});
+}
+function mkSpeed(){
+  const c=pick(MOV), u0=Number(FIXU(spd(c))), m=c[1], E=sigS(0.5*Number(m)*u0*u0,3), u=Math.sqrt(2*Number(E)/Number(m)), nmv=c[0].charAt(0).toLowerCase()+c[0].slice(1);
+  return calcProblem({sub:'speed',key:c[0],question:'How fast is '+nmv+' moving if its mass is <b>'+N(m).h+' kg</b> and its kinetic energy is <b>'+N(E).h+' J</b>?',hint:'Solve kinetic energy = ½ × mass × speed squared for the speed: double the energy, divide by the mass, and take the square root.',
+    parts:[numPart('Speed','m/s',u,3,{unitW:'meters per second',generic:'Not yet. Speed is the square root of (2 × energy ÷ mass).',errors:[[u*u,'That is the speed squared. Take the square root.'],[u/Math.SQRT2,'It looks like the 2 was left out.'],[u/2,'Double the energy, rather than halving it.']]})],
+    steps:[{n:'Solve for the speed',e:[sym('speed'),'=',{r:[over([val('2'),'×',val(E,'J',{k:'a'})],val(m,'kg',{k:'b'}))]},'=',res(u,3,'m/s')],b:txt('1 J = 1 kg·m<sup>2</sup>/s<sup>2</sup>. Dividing by kilograms leaves m<sup>2</sup>/s<sup>2</sup>, and the square root is m/s.')}]});
+}
+const KPB={q:'Is each one kinetic energy or potential energy?',min:2,opts:[['k','Kinetic energy'],['p','Potential energy']],hint:'Is the energy there because something is moving, or because of where it is or how it is held together?',rule:ul(['<b>Kinetic:</b> the energy of motion. Thermal energy is one form of it.','<b>Potential:</b> stored energy, from position or from attraction and repulsion. Chemical energy is one form of it.']),
+  items:[['A skateboarder rolls along a flat path','k','The skateboarder is moving.'],['Gas molecules fly around a room','k','The molecules are moving.'],['The random motion of particles in a hot cup of coffee','k','Thermal energy is the motion of particles.'],['An electron moves through a wire','k','The electron is moving.'],['Water is held behind a dam','p','Its height stores energy.'],['A battery sits on a shelf','p','Its chemicals store energy.'],['A sandwich has 500 Calories','p','The energy is stored in chemical bonds.'],['A proton and an electron are held apart','p','Opposite charges attract, so their positions store energy.'],['A stretched rubber band is held still','p','Stretching it stores energy.'],['A roller coaster stops for a moment at the very top','p','It is not moving, but its height stores energy.']]};
+function mkCoul(){
+  let a,b,A,B,r; for(;;){ a=[pick([1,2,3]),-pick([1,2,3])]; b=[pick([1,2]),-pick([1,2])]; A=100*rint(1,4); B=100*rint(1,4); r=(a[0]*-a[1]/A)/(b[0]*-b[1]/B); if(Math.abs(r-1)>0.2&&a[0]*-a[1]!==b[0]*-b[1]) break; }
+  const c=x=>Math.abs(x)+(x>0?'+':'−'), P=a[0]*-a[1], Q=b[0]*-b[1];
+  return calcProblem({sub:'coul',key:'coul',note:null,question:'Pair 1 has charges of <b>'+c(a[0])+'</b> and <b>'+c(a[1])+'</b>, <b>'+A+' pm</b> apart. Pair 2 has charges of <b>'+c(b[0])+'</b> and <b>'+c(b[1])+'</b>, <b>'+B+' pm</b> apart. How many times as large is the electrostatic energy of attraction in pair 1 as in pair 2?',hint:'Electrostatic energy depends on the product of the charges divided by the distance between them. Find that for each pair, then compare.',
+    parts:[numPart('Pair 1 ÷ pair 2','',r,null,{abs:0.02*r,show:String(Number(r.toPrecision(3))),unitW:'times',generic:'Not yet. For each pair, multiply the charges and divide by the distance.',errors:[[1/r,'That is pair 2 divided by pair 1. Turn it over.'],[P/Q,'That compares only the charges. Divide by the distances as well.'],[(P/(A*A))/(Q/(B*B)),'Energy depends on the distance, not on the distance squared. The square goes with force.'],[P*A/(Q*B),'A larger distance makes the energy smaller, so divide by the distance.']]})],
+    steps:[{n:'Compare charge × charge ÷ distance',a:'The signs show attraction, so compare sizes only.',e:[over([val(a[0]),'×',val(-a[1],'',{k:'a',l:'size of the negative charge in pair 1'})],val(A,'pm',{k:'b',x:1})),'×',over(val(B,'pm',{x:1}),[val(b[0]),'×',val(-b[1],'',{k:'c',l:'size of the negative charge in pair 2'})]),'=',res(r,0,'',{txt:String(Number(r.toPrecision(3)))})]}],
+    sense:'Larger charges and shorter distances both make the attraction stronger.'});
+}
+
+/* ---------- Light ---------- */
+const VIS=[['A green laser pointer','nm',515,535],['A sodium street lamp','nm',588,590],['A red traffic light','nm',625,690],['A blue LED','nm',452,478],['A violet laser in a disc player','nm',404,406]];
+const LWAV=[['green laser pointer','nm',521,543],['sodium street lamp','nm',588,590],['red traffic light','nm',625,689],['blue LED','nm',452,479],['violet laser','nm',402,411],['tanning lamp','nm',315,389],['germ-killing ultraviolet lamp','nm',251,257],['medical X-ray tube','nm',0.0215,0.0985],['TV remote control','nm',921,959]];
+const lw=()=>{ const c=pick(LWAV); let s; for(let i=0;i<200;i++){ s=gN(c[2],c[3]); if(s) break; } return {n:c[0],s}; };
+function mkL2F(){
+  const w=lw(), L=Number(w.s)*1e-9, f=cv/L;
+  return calcProblem({sub:'lf',key:w.n,question:'Light from a '+w.n+' has a wavelength of <b>'+w.s+' nm</b>. What is its frequency?',hint:'Wavelength × frequency = the speed of light. '+NOTM,facts:'<i>c</i> = 3.00 × 10<sup>8</sup> m/s',
+    parts:[numPart('Frequency','Hz',f,3,{generic:'Not yet. Divide the speed of light by the wavelength in meters.',errors:[[cv/Number(w.s),NOTM+' Convert nanometers first.'],[L/cv,'That is upside down. Divide the speed of light by the wavelength.'],[L*cv,'It looks like you multiplied. Divide the speed of light by the wavelength.']]})],
+    steps:[{n:'Wavelength in meters',e:nmToM(w.s,'a')},{n:'Frequency = speed of light ÷ wavelength',e:[nu,'=',over(val(C_,'m',{x:1,k:'b',l:'speed of light'}),val('1','s')),'×',over(val('1'),val(sigS(L,3),'m',{x:1})),'=',res(f,3,'Hz')]}],sense:'Light waves are very short, so an enormous number of them pass each second.'});
+}
+const FS=[['An FM radio station broadcasts at {}.','m',0.885e8,1.075e8,'m'],['A microwave oven runs at {}.','cm',2.44e9,2.46e9,'cm'],['A Wi-Fi router sends a signal at {}.','cm',5.15e9,5.85e9,'cm'],['A yellow light has a frequency of {}.','nm',5.05e14,5.25e14,'nm'],['A blue light has a frequency of {}.','nm',6.15e14,6.65e14,'nm'],['An ultraviolet lamp has a frequency of {}.','nm',8.05e14,1.19e15,'nm']];
+function mkF2L(){
+  const c=pick(FS), f=sigS(c[2]+(c[3]-c[2])*Math.random(),3), L=cv/Number(f), k={m:1,cm:1e-2,nm:1e-9}[c[1]], A=L/k;
+  const st=[{n:'Wavelength = speed of light ÷ frequency',e:[lam,'=',over(val(C_,'m',{k:'a',l:'speed of light'}),val('1','s',{x:1})),'×',over(val('1','s',{x:1}),val(f,'',{k:'b',l:'frequency',m:'Use the frequency from the question.'})),'=',res(L,3,'m',{mid:c[1]!=='m'})]}];
+  if(c[1]!=='m') st.push({n:'Convert the unit',e:[val(sigS(L,3),'m',{x:1}),'×',over(val('1',c[1]),val(c[1]==='nm'?'1e-9':'1e-2','m',{k:'c',x:1})),'=',res(A,3,c[1])]});
+  return calcProblem({sub:'fl',key:c[0],question:c[0].replace('{}','<b>'+N(f).h+' s<sup>−1</sup></b>')+' What is its wavelength in '+uw(c[1])+'?',facts:'<i>c</i> = 3.00 × 10<sup>8</sup> m/s',hint:'Wavelength × frequency = the speed of light, so divide the speed of light by the frequency. The answer comes out in meters.',
+    parts:[numPart('Wavelength',c[1],A,3,{generic:'Not yet. Divide the speed of light by the frequency'+(c[1]==='m'?'.':', then convert meters to '+uw(c[1])+'.'),errors:[[L,'That is in meters. Convert it to '+uw(c[1])+'.'],[L*k,'The last conversion went the wrong way. There are many '+uw(c[1])+' in a meter.'],[Number(f)/cv,'That is upside down. Divide the speed of light by the frequency.']]})],steps:st});
+}
+const REG=[['gamma','Gamma rays'],['x','X rays'],['uv','Ultraviolet'],['vis','Visible'],['ir','Infrared'],['mw','Microwaves'],['rad','Radio waves']];
+const REGV={gamma:['nm',0.0012,0.0085],x:['nm',0.05,1.9],uv:['nm',105,345],vis:['nm',425,675],ir:['um',1.5,95],mw:['cm',0.5,12],rad:['m',2.5,350]};
+function mkOrder(){
+  const L=shuffle(REG).slice(0,4), ix=x=>REG.indexOf(x), by=pick(['w','f','e']), top=L.slice().sort((a,b)=>by==='w'?ix(b)-ix(a):ix(a)-ix(b))[0], low=L.slice().sort((a,b)=>by==='w'?ix(a)-ix(b):ix(b)-ix(a))[0];
+  const what={w:'longest wavelength',f:'highest frequency',e:'most energy in each photon'}[by];
+  return mcProblem({sub:'order',key:'order',question:'Which kind of light has the <b>'+what+'</b>?',opts:[top].concat(L.filter(x=>x!==top)).map(x=>[x[1],x===top?'':x===low?'That one is at the opposite end. Short wavelength goes with high frequency and high energy.':'Not that one. Put all four in order first.']),hint:'From short wavelength to long: gamma, X rays, ultraviolet, visible, infrared, microwaves, radio.',hint2:'Short wavelength means high frequency and high energy. Long wavelength means low frequency and low energy.',
+    sol:['<b>Put them in order.</b> From short wavelength to long: '+L.slice().sort((a,b)=>ix(a)-ix(b)).map(x=>x[1].charAt(0)==='X'?x[1]:x[1].toLowerCase()).join(', ')+'.','<b>Choose.</b> '+(by==='w'?'The longest wavelength is at the radio end':'High '+(by==='f'?'frequency':'energy')+' goes with short wavelength, at the gamma end')+': <b>'+top[1]+'</b>.']});
+}
+function mkRegion(){
+  const L=shuffle(REG).slice(0,4).map(r=>{ const v=REGV[r[0]], s=sigS(v[1]+(v[2]-v[1])*Math.random(),2); return [N(s).h+' '+uh(v[0]),r[0],r[1]+': the wavelength is in the usual range for this kind of light.']; });
+  const P=makeBank('light','region',{q:'Which kind of light has each wavelength?',keep:true,opts:REG,items:L,hint:'Visible light runs from about 400 nm to 700 nm. Decide whether the wavelength is shorter or longer than that, and by how much.',
+    rule:ul(['<b>Gamma:</b> below about 0.01 nm. <b>X rays:</b> about 0.01 nm to 10 nm.','<b>Ultraviolet:</b> about 10 nm to 400 nm. <b>Visible:</b> 400 nm to 700 nm.','<b>Infrared:</b> 700 nm to about 1 mm.','<b>Microwaves:</b> about 1 mm to 1 m. <b>Radio:</b> longer than about 1 m.'])}); return P;
+}
+
+/* ---------- Quantum theory ---------- */
+const EofL=(L,ks)=>[Es,'=',val(H,'Js',Object.assign({xu:'J·'+cx('s')},ks?{k:ks[0],l:'Planck’s constant'}:{})),'×',over(val(C_,'m',Object.assign({x:1},ks?{k:ks[1],l:'speed of light'}:{})),val('1','s',{x:1})),'×',over(val('1'),val(sigS(L,3),'m',{x:1}))];
+function mkPh(){
+  const w=lw(), L=Number(w.s)*1e-9, E=hv*cv/L;
+  return calcProblem({sub:'pl',key:w.n,facts:PHYS,question:'Light from a '+w.n+' has a wavelength of <b>'+w.s+' nm</b>. What is the energy of one photon?',hint:'The energy of a photon is Planck’s constant times the speed of light, divided by the wavelength in meters.',
+    parts:[numPart('Energy of one photon','J',E,3,{generic:'Not yet. Multiply <i>h</i> by <i>c</i> and divide by the wavelength in meters.',errors:[[hv*cv/Number(w.s),NOTM+' Convert nanometers first.'],[cv/L,'That is the frequency. Multiply it by Planck’s constant.'],[hv*cv*L,'It looks like you multiplied by the wavelength. Divide by it.'],[hv/L,'The speed of light seems to be missing.']]})],
+    steps:[{n:'Wavelength in meters',e:nmToM(w.s,'a')},{n:'Energy of one photon',e:EofL(L,['b','c']).concat(['=',res(E,3,'J')])}],sense:'One photon carries a tiny amount of energy, so a very small number is right.'});
+}
+function mkPf(){
+  const c=pick(FS), f=sigS(c[2]+(c[3]-c[2])*Math.random(),3), E=hv*Number(f);
+  return calcProblem({sub:'pf',key:c[0],facts:'<i>h</i> = 6.63 × 10<sup>−34</sup> J·s',question:c[0].replace('{}','<b>'+N(f).h+' s<sup>−1</sup></b>')+' What is the energy of one of its photons?',hint:'The energy of a photon is Planck’s constant times the frequency.',
+    parts:[numPart('Energy of one photon','J',E,3,{generic:'Not yet. Multiply Planck’s constant by the frequency.',errors:[[hv/Number(f),'Multiply by the frequency rather than dividing.'],[cv/Number(f),'That is the wavelength. The energy is Planck’s constant times the frequency.']]})],
+    steps:[{n:'Energy = Planck’s constant × frequency',e:[Es,'=',val(H,'Js',{k:'a',l:'Planck’s constant',xu:'J·'+cx('s')}),'×',over(val(f,'',{k:'b',l:'frequency',m:'Use the frequency from the question.'}),val('1','s',{x:1})),'=',res(E,3,'J')]}]});
+}
+function mkPmol(){
+  const w=lw(), L=Number(w.s)*1e-9, E=hv*cv/L, A=E*6.022e23/1000;
+  return calcProblem({sub:'pmol',key:w.n,facts:PHYS,question:'What is the energy, in kilojoules, of <b>one mole of photons</b> from a '+w.n+' with a wavelength of <b>'+w.s+' nm</b>?',hint:'Find the energy of one photon first. Then multiply by Avogadro’s number, and change joules to kilojoules.',
+    parts:[numPart('Energy of one mole of photons','kJmol',A,3,{generic:'Not yet. Energy of one photon × 6.022 × 10<sup>23</sup>, then divide by 1000.',errors:[[A*1000,'That is in joules. Divide by 1000 to get kilojoules.'],[E,'That is the energy of one photon, in joules. A mole is 6.022 × 10<sup>23</sup> photons.'],[E/1000,'That is the energy of one photon, in kilojoules. Multiply by Avogadro’s number.']]})],
+    steps:[{n:'Wavelength in meters',e:nmToM(w.s,'a')},{n:'Energy of one photon',e:EofL(L).concat(['=',res(E,3,'J',{mid:1})])},{n:'Energy of one mole',e:[over(val(sigS(E,4),'J',{x:1}),val('1','photon1',{x:1})),'×',over(val(AV,'photon',{x:1,k:'b',l:'photons in one mole'}),val('1','mol')),'×',over(val('1','kJ'),val('1000','J',{x:1,k:'c'})),'=',res(A,3,'kJmol')]}],
+    sense:A>2000?'High-energy light like this carries far more than the energy of a chemical bond, a few hundred kJ/mol. That is why it can do damage.':'Chemical bonds take a few hundred kJ/mol to break, so this is '+(A>300?'enough to break some bonds.':'less than most bonds need.')});
+}
+function mkNph(){
+  const w=pick([['A green laser pointer','532'],['A red laser in a barcode scanner','655'],['A violet laser','405'],['An eye surgery laser','193']]), L=Number(w[1])*1e-9, E=hv*cv/L, P=gN(1.05,9.75)+'e-3', n=Number(P)/E;
+  return calcProblem({sub:'nph',key:w[0],facts:PHYS,question:w[0]+' with a wavelength of <b>'+w[1]+' nm</b> gives off a pulse of <b>'+N(P).h+' J</b>. How many photons are in the pulse?',hint:'Find the energy of one photon. Then ask how many of them add up to the pulse.',
+    parts:[numPart('Photons in the pulse','photon',n,3,{generic:'Not yet. Divide the energy of the pulse by the energy of one photon.',errors:[[1/n,'That is upside down. Divide the pulse by the energy of one photon.'],[E,'That is the energy of one photon. Now divide the pulse by it.'],[Number(P)*E,'It looks like you multiplied. Divide the pulse by the energy of one photon.']]})],
+    steps:[{n:'Wavelength in meters',e:nmToM(w[1],'a')},{n:'Energy of one photon',e:EofL(L).concat(['=',res(E,3,'J',{mid:1})])},{n:'Number of photons',e:[val(P,'J',{x:1,k:'b',l:'energy of the pulse'}),'×',over(val('1','photon1'),val(sigS(E,4),'J',{x:1})),'=',res(n,3,'photon')]}],sense:'Each photon is tiny, so even a weak pulse holds an enormous number of them.'});
+}
+const WF=[['cesium','3.43e-19'],['potassium','3.68e-19'],['sodium','4.41e-19'],['calcium','4.60e-19'],['magnesium','5.86e-19'],['zinc','6.94e-19'],['silver','7.43e-19']];
+function mkPE(){
+  let m,L,E,K; for(;;){ m=pick(WF); L=gN(155,480); E=hv*cv/(Number(L)*1e-9); K=E-Number(m[1]); if(K>0.6e-19&&K<9e-19&&Math.abs(K-Number(m[1]))>0.3e-19) break; }
+  const e4=sigS(E,4), W4=Number(m[1])/1e-19;
+  return calcProblem({sub:'pe',key:m[0],facts:PHYS,question:'Light with a wavelength of <b>'+L+' nm</b> shines on '+m[0]+' metal, which has a work function of <b>'+N(m[1]).h+' J</b>. What is the kinetic energy of the electrons that are ejected?',hint:'Each photon gives its energy to one electron. Part of it pays the cost of leaving the metal, the work function. The rest is kinetic energy.',
+    parts:[numPart('Energy of one photon','J',E,3,{generic:'Not yet. Use <i>hc</i> divided by the wavelength in meters.',errors:[[hv*cv/Number(L),NOTM+' Convert nanometers first.'],[cv/(Number(L)*1e-9),'That is the frequency. Multiply it by Planck’s constant.']]}),numPart('Kinetic energy of an electron','J',K,3,{dec:undefined,abs:Math.max(0.012*K,0.006e-19*1.2),sfWhy:'',generic:'Not yet. Subtract the work function from the energy of the photon.',errors:[[E+Number(m[1]),'Subtract the work function. It is the cost of leaving the metal.'],[E,'That is the energy of the whole photon. Subtract the work function.']]})],
+    steps:[{n:'Wavelength in meters',e:nmToM(L,'a')},{n:'Energy of one photon',e:EofL(Number(L)*1e-9).concat(['=',res(E,4,'J',{mid:1})])},{n:'Subtract the work function',e:[val(e4,'J'),'−',val(m[1],'J',{k:'b',l:'work function'}),'=',res(K,3,'J')]}],sense:'The photon has more energy than the work function, so electrons do come out, with a little energy to spare.'});
+}
+function mkThr(){
+  const m=pick(WF), L=hv*cv/Number(m[1]), A=L*1e9;
+  return calcProblem({sub:'thr',key:m[0],facts:PHYS,question:'The work function of '+m[0]+' is <b>'+N(m[1]).h+' J</b>. What is the longest wavelength of light, in nanometers, that can eject an electron?',hint:'At the longest wavelength, a photon has just enough energy: exactly the work function. Solve <i>E</i> = <i>hc</i>/λ for λ.',
+    parts:[numPart('Longest wavelength','nm',A,3,{note:null,generic:'Not yet. Divide <i>hc</i> by the work function, then change meters to nanometers.',errors:[[L,'That is in meters. Convert it to nanometers.'],[Number(m[1])/hv,'That is the lowest frequency. The question asks for a wavelength.']]})],
+    steps:[{n:'Solve for the wavelength',e:[lam,'=',val(H,'Js',{xu:cx('J·s'),k:'a',l:'Planck’s constant'}),'×',over(val(C_,'m',{k:'b',l:'speed of light'}),val('1','s',{x:1})),'×',over(val('1'),val(m[1],'J',{x:1})),'=',res(L,3,'m',{mid:1})]},{n:'Convert to nanometers',e:[val(sigS(L,4),'m',{x:1}),'×',over(val('1','nm'),val('1e-9','m',{x:1,k:'c'})),'=',res(A,3,'nm')]}],
+    sense:A>400&&A<700?'This is visible light. Any longer wavelength ejects nothing, however bright it is.':A<400?'This is ultraviolet light, so visible light cannot eject electrons from '+m[0]+', however bright it is.':'Any longer wavelength ejects nothing, however bright it is.'});
+}
+
+/* ---------- Bohr ---------- */
+const diffT=(nf,ni,ks)=>({p:[over(val('1'),val(nf,'',{pow:2,k:ks&&ks[0],l:'final n'})),'−',over(val('1'),val(ni,'',{pow:2,k:ks&&ks[1],l:'initial n'}))]});
+const BOHR='Constant: 2.18 × 10<sup>−18</sup> J for hydrogen';
+const levels=(ni,nf)=>{ const y=n=>n===7?30:30+170*(1/(n*n)), Y=n=>210-(1-1/(n*n))*180; let s=''; [1,2,3,4,5,6].forEach(n=>{ s+=L_(60,Y(n),250,Y(n),'#003087',2)+(n===4?T_(258,Y(n)+3,'n = 4',{a:'start',s:13}):n<4?T_(52,Y(n)+5,'n = '+n,{a:'end',s:13}):''); });
+  const up=nf>ni, x=155, a=Y(ni), b=Y(nf), c=up?'#8A5A00':'#B3261E'; s+=L_(x,a,x,b+(up?8:-8),c,3)+'<path d="M'+(x-6)+' '+(b+(up?10:-10))+'L'+(x+6)+' '+(b+(up?10:-10))+'L'+x+' '+b+'Z" fill="'+c+'"/>'; return svg(305,225,'Energy levels of hydrogen, with an arrow from n equals '+ni+' to n equals '+nf,s); };
+function jump(maxN){ let a,b; do{ a=rint(1,maxN); b=rint(1,maxN); }while(a===b); return [a,b]; }
+function mkDE(){
+  const [ni,nf]=jump(5), d=1/(nf*nf)-1/(ni*ni), E=-rh*d;
+  return calcProblem({sub:'de',key:ni+'-'+nf,facts:BOHR,fig:levels(ni,nf),question:'What is the energy change, Δ<i>E</i>, when the electron in a hydrogen atom goes from <b><i>n</i> = '+ni+'</b> to <b><i>n</i> = '+nf+'</b>? Include the sign.',hint:'Find 1/<i>n</i><sup>2</sup> for the final level and subtract 1/<i>n</i><sup>2</sup> for the initial level. Then multiply by −2.18 × 10<sup>−18</sup> J.',
+    parts:[numPart('ΔE','J',E,3,{sfWhy:'the same as the constant',generic:'Not yet. Final level first, then initial level, inside the parentheses.',errors:[[-E,'The size is right, but the sign is not. '+(E<0?'The electron drops to a lower level, so the atom loses energy.':'The electron climbs to a higher level, so the atom gains energy.')],[-rh*(1/nf-1/ni),'Square each <i>n</i> before you divide.']]})],
+    steps:[{n:'Energy change',e:[sym('ΔE','the change in energy'),'=','−',val(RH,'J',{k:'c',l:'constant for hydrogen in joules'}),'×',diffT(nf,ni,['a','b']),'=',res(E,3,'J')]}],sense:E<0?'The electron drops, so energy leaves the atom as a photon. The sign should be negative, and it is.':'The electron climbs, so the atom takes in energy. The sign should be positive, and it is.'});
+}
+function mkBL(){
+  const [nf,ni]=pick([[1,2],[1,3],[1,4],[2,3],[2,4],[2,5],[2,6],[3,4],[3,5],[3,6]]), d=1/(nf*nf)-1/(ni*ni), E=rh*d, L=hv*cv/E, A=L*1e9, reg=A<400?'ultraviolet':A<700?'visible':'infrared';
+  return calcProblem({sub:'bl',key:ni+'-'+nf,facts:PHYS+'; 2.18 × 10<sup>−18</sup> J for hydrogen',fig:levels(ni,nf),question:'What wavelength of light, in nanometers, does a hydrogen atom give off when its electron drops from <b><i>n</i> = '+ni+'</b> to <b><i>n</i> = '+nf+'</b>?',hint:'Two steps. First find the size of the energy change. That is the energy of the photon, so use it in λ = <i>hc</i>/<i>E</i>.',
+    parts:[numPart('Wavelength','nm',A,3,{sfWhy:'the same as the constants',generic:'Not yet. Find the energy of the photon first, then the wavelength.',errors:[[L,'That is in meters. Convert it to nanometers.'],[hv*cv/(rh*(1/nf-1/ni))*1e9,'Square each <i>n</i> before you divide.']]}),choicePart('This light is',reg,[['ultraviolet','Ultraviolet'],['visible','Visible'],['infrared','Infrared']],{errs:{ultraviolet:'Ultraviolet is shorter than 400 nm.',visible:'Visible light runs from about 400 nm to 700 nm.',infrared:'Infrared is longer than 700 nm.'}})],
+    steps:[{n:'Energy of the photon',e:[Es,'=',val(RH,'J'),'×',diffT(nf,ni,['a','b']),'=',res(E,3,'J',{mid:1})]},{n:'Wavelength',e:[lam,'=',val(H,'Js',{xu:cx('J·s'),k:'c',l:'Planck’s constant'}),'×',over(val(C_,'m',{k:'d',l:'speed of light'}),val('1','s',{x:1})),'×',over(val('1'),val(sigS(E,4),'J',{x:1})),'=',res(L,3,'m',{mid:1})]},{n:'In nanometers',e:[val(sigS(L,4),'m',{x:1}),'×',over(val('1','nm'),val('1e-9','m',{x:1})),'=',res(A,3,'nm')]}],
+    sense:'Drops to <i>n</i> = '+nf+' are '+{1:'the largest drops, and give ultraviolet light',2:'medium-sized drops. Most of these lines are visible',3:'small drops, and give infrared light'}[nf]+'.'});
+}
+function mkEA(){
+  const L=[]; while(L.length<4){ const j=jump(6); if(!L.some(x=>x[0]===j[0]&&x[1]===j[1])&&!(L.length===3&&new Set(L.map(x=>x[0]>x[1])).size===1&&(j[0]>j[1])===(L[0][0]>L[0][1]))) L.push(j); }
+  return makeBank('bohr','ea',{q:'Is light given off or taken in when the electron makes each jump?',min:2,opts:[['e','Given off'],['a','Taken in']],hint:'Down to a smaller <i>n</i>, the atom loses energy. Up to a larger <i>n</i>, it needs energy.',rule:ul(['<b>Down</b> (smaller <i>n</i>): a photon is given off.','<b>Up</b> (larger <i>n</i>): a photon is taken in.']),items:L.map(j=>['From <i>n</i> = '+j[0]+' to <i>n</i> = '+j[1],j[0]>j[1]?'e':'a',j[0]>j[1]?'The electron drops, and a photon carries the energy away.':'The electron climbs, and a photon supplies the energy.'])});
+}
+function mkLong(){
+  let L; for(;;){ L=shuffle([[2,1],[3,1],[3,2],[4,1],[4,2],[4,3],[5,2],[5,3],[5,4],[6,2],[6,3]]).slice(0,4).map(j=>({j,d:1/(j[1]*j[1])-1/(j[0]*j[0])})); const z=L.map(x=>x.d).sort((a,b)=>a-b); if(z[1]/z[0]>1.12&&z[3]/z[2]>1.08) break; }
+  const lg=Math.random()<0.5, s=L.slice().sort((a,b)=>lg?a.d-b.d:b.d-a.d), n=x=>'<i>n</i> = '+x.j[0]+' to <i>n</i> = '+x.j[1];
+  return mcProblem({sub:'long',key:'long',question:'Which drop in a hydrogen atom gives off light with the <b>'+(lg?'longest':'shortest')+' wavelength</b>?',opts:s.map((x,i)=>[n(x),i===3?'That one is the opposite: it has the '+(lg?'largest':'smallest')+' energy change.':'Not that one. Compare 1/<i>n</i><sup>2</sup> for the two levels in each drop.']),hint:'Long wavelength means a small energy change. The levels are far apart at the bottom and crowd together toward the top.',hint2:'For each drop, find 1/(final <i>n</i>)<sup>2</sup> − 1/(initial <i>n</i>)<sup>2</sup>. The '+(lg?'smallest':'largest')+' one is the answer.',
+    sol:['<b>Compare the energy changes.</b> The energy goes with 1/<i>n</i><sup>2</sup> (final) − 1/<i>n</i><sup>2</sup> (initial): '+s.map(x=>n(x)+', '+x.d.toFixed(3)).join('; ')+'.','<b>Choose.</b> '+(lg?'The smallest energy gives the longest wavelength':'The largest energy gives the shortest wavelength')+': <b>'+n(s[0])+'</b>.']});
+}
+
+/* ---------- Matter waves ---------- */
+function mkDB(){
+  const c=pick(MOV), u=FIXU(spd(c)), m=c[1], L=hv/(Number(m)*Number(u)), small=Number(m)>1e-20;
+  return calcProblem({sub:'db',key:c[0],facts:'<i>h</i> = 6.63 × 10<sup>−34</sup> kg·m<sup>2</sup>/s, the same as J·s',question:c[0]+' has a mass of <b>'+N(m).h+' kg</b> and moves at <b>'+N(u).h+' m/s</b>. What is its de Broglie wavelength?',hint:'The de Broglie wavelength is Planck’s constant divided by mass times speed.',
+    parts:[numPart('Wavelength','m',L,3,{generic:'Not yet. Divide Planck’s constant by the product of mass and speed.',errors:[[hv*Number(u)/Number(m),'Both mass and speed go on the bottom.'],[hv*Number(m)*Number(u),'Divide by mass times speed, rather than multiplying.'],[1/L,'That is upside down. Planck’s constant goes on top.']]})],
+    steps:[{n:'Wavelength = h ÷ (mass × speed)',e:[lam,'=',over(val(H,'kgu',{k:'a',l:'Planck’s constant',xu:cx('kg')+'·m<sup>2</sup>/'+cx('s')}),[val(m,'kg',{x:1,k:'b'}),'×',val(u,'m/s',{xu:'m/'+cx('s'),k:'c',l:'speed'})]),'=',res(L,3,'m')]}],
+    sense:small?'This is far smaller than an atom, or even a nucleus. For everyday objects, the wave is too small to notice.':'This is '+(L>5e-11&&L<1e-9?'about the size of an atom, which is why matter waves matter for something this light.':'a size that can be measured, which is why matter waves matter for something this light.')});
+}
+function mkDBu(){
+  const c=pick([['an electron','9.11e-31',0.105,0.985],['a neutron','1.67e-27',0.105,0.485],['a proton','1.67e-27',0.105,0.385]]), Ln=gN(c[2],c[3]), L=Number(Ln)*1e-9, u=hv/(Number(c[1])*L);
+  return calcProblem({sub:'dbu',key:c[0],facts:'<i>h</i> = 6.63 × 10<sup>−34</sup> kg·m<sup>2</sup>/s',question:'How fast does '+c[0]+', mass <b>'+N(c[1]).h+' kg</b>, have to move to have a wavelength of <b>'+Ln+' nm</b>?',hint:'Solve λ = <i>h</i>/(mass × speed) for the speed. The wavelength has to be in meters.',
+    parts:[numPart('Speed','m/s',u,3,{unitW:'meters per second',generic:'Not yet. Divide Planck’s constant by the product of mass and wavelength.',errors:[[hv/(Number(c[1])*Number(Ln)),'Convert the wavelength to meters first.'],[hv*L/Number(c[1]),'The wavelength goes on the bottom, with the mass.']]})],
+    steps:[{n:'Wavelength in meters',e:nmToM(Ln,'a')},{n:'Speed = h ÷ (mass × wavelength)',e:[sym('speed'),'=',over(val(H,'kgu',{k:'b',l:'Planck’s constant',xu:cx('kg')+'·m<sup>2</sup>/s'}),[val(c[1],'kg',{x:1,k:'c'}),'×',val(sigS(L,3),'m')]),'=',res(u,3,'m/s')]}],b:''});
+}
+function mkHU(){
+  const c=pick([['an electron','9.11e-31',1,1.05,9.75,['e4','e5','e6']],['a proton','1.67e-27',1,1.05,9.75,['e1','e2','e3']],['a baseball','0.145',1,1.05,9.75,['e-2','e-1']]]), du=sigS(Number(gN(c[3],c[4])+pick(c[5])),3), dx=hv/(4*Math.PI*Number(c[1])*Number(du));
+  return calcProblem({sub:'hu',key:c[0],facts:'<i>h</i> = 6.63 × 10<sup>−34</sup> kg·m<sup>2</sup>/s',question:'The speed of '+c[0]+', mass <b>'+N(c[1]).h+' kg</b>, is known to within <b>'+N(du).h+' m/s</b>. What is the smallest possible uncertainty in its position?',hint:'The uncertainty in position times the uncertainty in momentum is at least <i>h</i>/4π. The uncertainty in momentum is mass times the uncertainty in speed.',
+    parts:[numPart('Smallest uncertainty in position','m',dx,3,{generic:'Not yet. Divide <i>h</i> by 4π, by the mass, and by the uncertainty in speed.',errors:[[dx*4*Math.PI,'It looks like the 4π was left out.'],[dx*Math.PI,'Divide by 4π, not only by 4.'],[dx*4,'Divide by 4π, not only by π.'],[dx*16*Math.PI*Math.PI/4/4,'Put the π on the bottom, with the 4.'],[1/dx,'That is upside down. Planck’s constant goes on top.']]})],
+    steps:[{n:'Smallest uncertainty in position',e:[sym('Δx','the uncertainty in position'),'=',over(val(H,'kgu',{k:'a',l:'Planck’s constant',xu:cx('kg')+'·m<sup>2</sup>/'+cx('s')}),[val('4'),'×',PI,'×',val(c[1],'kg',{x:1,k:'b'}),'×',val(du,'m/s',{xu:'m/'+cx('s'),k:'c',l:'uncertainty in speed'})]),'=',res(dx,3,'m')]}],
+    sense:c[0]==='a baseball'?'This is unimaginably small. For everyday objects, the uncertainty principle makes no difference.':'An atom is about 1 × 10<sup>−10</sup> m across, so this is '+(dx>2e-10?'larger than an atom':dx>4e-11?'about the size of an atom':'smaller than an atom')+'. '+(dx>4e-11?'We cannot say exactly where the particle is.':'')});
+}
+const QMB={q:'Which idea does each statement describe?',opts:[['b','Bohr’s model'],['d','De Broglie’s hypothesis'],['h','Uncertainty principle'],['s','Schrödinger’s equation']],keep:true,hint:'Look for the key word: fixed circles, wave, both at once, or probability.',rule:ul(['<b>Bohr:</b> electrons in fixed circular orbits.','<b>De Broglie:</b> moving matter behaves like a wave.','<b>Heisenberg’s uncertainty principle:</b> position and momentum cannot both be known exactly.','<b>Schrödinger:</b> an equation whose answers give the probability of finding the electron.']),
+  items:[['An electron travels around the nucleus in one of a set of circles','b','It works for hydrogen and other one-electron ions, but not for larger atoms.'],['An electron gives off a photon when it drops from one allowed orbit to a lower one','b','This explained the lines of hydrogen.'],['A beam of electrons can be diffracted, as light can','d','Moving particles have wavelengths.'],['Wavelength equals Planck’s constant divided by mass times speed','d','This gives any moving object a wavelength.'],['The better you know where an electron is, the less you know about its momentum','h','The two uncertainties multiply to at least <i>h</i>/4π.'],['An exact path for an electron cannot be drawn','h','A path needs an exact position and an exact momentum at once.'],['Its solutions describe orbitals','s','Each wave function describes an orbital.'],['It gives the probability of finding the electron in a region of space','s','The probability comes from the square of the wave function.']]};
+
+/* ---------- Quantum numbers and orbitals ---------- */
+const LL='spdf', ell='<i>ℓ</i>', mls='<i>m<sub>ℓ</sub></i>', mss='<i>m<sub>s</sub></i>', pm1=x=>x>0?'+'+x:minus(x);
+function qset(kind){
+  let n,l,m,s=pick(['+½','−½']); 
+  if(kind==='l'){ n=rint(1,4); l=n+(Math.random()<0.7?0:1); m=rint(-Math.min(l,2),Math.min(l,2)); }
+  else if(kind==='m'){ n=rint(1,4); l=rint(0,n-1); m=pick([-1,1])*(l+1); }
+  else if(kind==='s'){ n=rint(1,4); l=rint(0,n-1); m=rint(-l,l); s=pick(['0','+1','−1']); }
+  else { n=rint(1,5); l=rint(0,Math.min(3,n-1)); m=rint(-l,l); }
+  return {n,l,m,s,kind};
+}
+function mkAllow(){
+  const W={ok:'Allowed',l:ell+' is not allowed',m:mls+' is not allowed',s:mss+' is not allowed'}, ks=shuffle(['ok','l','m','s','ok']).slice(0,3), L=ks.map(qset);
+  if(new Set(L.map(x=>[x.n,x.l,x.m,x.s].join())).size<3) return mkAllow();
+  const why=x=>x.kind==='ok'?'This is an electron in a '+x.n+LL[x.l]+' orbital.':x.kind==='l'?'With <i>n</i> = '+x.n+', '+ell+' can be '+(x.n===1?'only 0':'0 to '+(x.n-1))+'.':x.kind==='m'?'With '+ell+' = '+x.l+', '+mls+' can be '+(x.l===0?'only 0':'−'+x.l+' to +'+x.l)+'.':mss+' can be only +½ or −½.';
+  return makeBank('qn','allow',{q:'Is each set of quantum numbers allowed? If not, which number is the problem?',n:3,min:1,opts:Object.keys(W).map(k=>[k,W[k]]),keep:true,hint:'Check them in order: '+ell+' against <i>n</i>, then '+mls+' against '+ell+', then '+mss+'.',rule:ul([ell+' runs from 0 to <i>n</i> − 1.',mls+' runs from −'+ell+' to +'+ell+'.',mss+' is +½ or −½.']),items:L.map(x=>['<i>n</i> = '+x.n+', '+ell+' = '+x.l+', '+mls+' = '+pm1(x.m)+', '+mss+' = '+x.s,x.kind,why(x)])});
+}
+function mkName(){
+  const n=rint(2,6), l=rint(0,Math.min(3,n-1)), o=n+LL[l], opts=[[o]]; const add=(t,m)=>{ if(!opts.some(x=>x[0]===t)) opts.push([t,m]); };
+  add(n+LL[l===3?2:l+1],'The letter goes with '+ell+': 0 is s, 1 is p, 2 is d, 3 is f.'); if(l>0) add(n+LL[l-1],'The letter goes with '+ell+': 0 is s, 1 is p, 2 is d, 3 is f.'); add((n+1)+LL[l],'The number in front is <i>n</i> itself.'); if(opts.length<4) add((n-1)+LL[l],'The number in front is <i>n</i> itself.');
+  return mcProblem({sub:'name',key:o,question:'Which subshell has <b><i>n</i> = '+n+'</b> and <b>'+ell+' = '+l+'</b>?',opts:opts.slice(0,4),hint:'The number is <i>n</i>. The letter stands for '+ell+': 0 is s, 1 is p, 2 is d, and 3 is f.',why:'<i>n</i> = '+n+' gives the number, and '+ell+' = '+l+' is the letter '+LL[l]+'. It has '+plural(2*l+1,'orbital')+' and holds up to '+(4*l+2)+' electrons.'});
+}
+function mkQN(){
+  const n=rint(2,6), l=rint(0,Math.min(3,n-1)), k=2*l+1;
+  return calcProblem({sub:'qn',key:n+LL[l],question:'For the <b>'+n+LL[l]+'</b> subshell, find each of these.',hint:'The number is <i>n</i>. The letter gives '+ell+': s is 0, p is 1, d is 2, f is 3. Then '+mls+' runs from −'+ell+' to +'+ell+', one value for each orbital.',
+    parts:[intPart('The value of <i>n</i>',n),intPart('The value of '+ell,l,{labelW:'The value of l',errors:[[l+1,'Start counting at 0: s is 0, p is 1, d is 2, f is 3.']]}),intPart('Number of orbitals',k,{errors:[[4*l+2,'That is the number of electrons. Each orbital holds two.'],[l,'Count every value of '+mls+' from −'+ell+' to +'+ell+', with 0 included.'],[2*l,'Count 0 as one of the values of '+mls+'.']].filter(e=>e[0]!==k)}),intPart('Most electrons it can hold',2*k,{errors:[[k,'That is the number of orbitals. Each one holds two electrons.']]})],
+    steps:[{n:'n and ℓ',g:'Read the number, then turn the letter into a number.',a:'<i>n</i> = <b>'+n+'</b>. The letter '+LL[l]+' means '+ell+' = <b>'+l+'</b>.'},{n:'Orbitals',a:mls+' can be '+Array.from({length:k},(_,i)=>pm1(i-l)).join(', ').replace('+0','0')+'.',e:[val('2'),'×',val(l,'',{k:'a',l:'value of l'}),'+',val('1'),'=',res(k,0,k===1?'orbital':'orbitals')]},{n:'Electrons',e:[val(k,k===1?'orbital':'orbitals',{x:1}),'×',over(val('2','electrons',{k:'b',l:'electrons in each orbital'}),val('1','orbital',{x:1})),'=',res(2*k,0,'electrons')]}]});
+}
+function mkShell(){
+  const n=rint(1,5);
+  return calcProblem({sub:'shell',key:'n'+n,question:'For the shell with <b><i>n</i> = '+n+'</b>, find each of these.',hint:'The number of subshells is <i>n</i>. The number of orbitals is <i>n</i><sup>2</sup>. Each orbital holds two electrons.',
+    parts:[intPart('Number of subshells',n,{errors:[[n-1,ell+' runs from 0 to <i>n</i> − 1. Count the 0.']]}),intPart('Number of orbitals',n*n,{errors:[[2*n*n,'That is the number of electrons.'],[2*n,'Square <i>n</i>, rather than doubling it.']].filter(e=>e[0]!==n*n)}),intPart('Most electrons it can hold',2*n*n,{errors:[[n*n,'That is the number of orbitals. Each one holds two electrons.']]})],
+    steps:[{n:'Subshells',g:'Count the values of ℓ, from 0 to n − 1.',a:ell+' = '+Array.from({length:n},(_,i)=>i).join(', ')+', so there '+(n===1?'is':'are')+' <b>'+n+'</b>'+(n<5?': '+Array.from({length:n},(_,i)=>n+LL[i]).join(', '):'')+'.'},{n:'Orbitals',e:[{p:[val(n,'',{k:'a',l:'value of n'})],pow:2},'=',res(n*n,0,n===1?'orbital':'orbitals')]},{n:'Electrons',e:[val(n*n,n===1?'orbital':'orbitals',{x:1}),'×',over(val('2','electrons',{k:'b',l:'electrons in each orbital'}),val('1','orbital',{x:1})),'=',res(2*n*n,0,'electrons')]}]});
+}
+function mkNoSub(){
+  const bad=pick([['1p',1],['2d',2],['3f',3],['1d',1]]), good=shuffle(['1s','2s','2p','3s','3p','3d','4s','4p','4d','4f','5s','5p','5d','5f','6s','6p']).slice(0,3);
+  return mcProblem({sub:'nosub',key:bad[0],question:'Which of these subshells does <b>not</b> exist?',opts:[[bad[0]]].concat(good.map(g=>[g,'That one exists: '+ell+' = '+LL.indexOf(g[1])+' is smaller than <i>n</i> = '+g[0]+'.'])),hint:'The value of '+ell+' has to be smaller than <i>n</i>.',rule:ul(['s ('+ell+' = 0) starts at <i>n</i> = 1.','p ('+ell+' = 1) starts at <i>n</i> = 2.','d ('+ell+' = 2) starts at <i>n</i> = 3.','f ('+ell+' = 3) starts at <i>n</i> = 4.']),why:'With <i>n</i> = '+bad[1]+', '+ell+' can be '+(bad[1]===1?'only 0':'at most '+(bad[1]-1))+', and the letter '+bad[0][1]+' means '+ell+' = '+LL.indexOf(bad[0][1])+'.'});
+}
+const ORBB={q:'Which kind of orbital does each statement describe?',opts:[['s','s orbital'],['p','p orbital'],['d','d orbital']],hint:'Think of the shape and of how many there are: one s, three p, five d.',rule:ul(['<b>s:</b> a sphere, one in each shell.','<b>p:</b> two lobes, three in each shell from <i>n</i> = 2.','<b>d:</b> most have four lobes, five in each shell from <i>n</i> = 3.']),
+  items:[['It is shaped like a sphere','s','An s orbital looks the same from every direction.'],['There is only one of them in each shell','s',ell+' = 0 allows only '+mls+' = 0.'],['It is the only kind in the first shell','s','With <i>n</i> = 1, '+ell+' can be only 0.'],['It has two lobes, on opposite sides of the nucleus','p','The lobes lie along one axis.'],['The three of them point along the x, y, and z axes','p','They are labeled p<sub>x</sub>, p<sub>y</sub>, and p<sub>z</sub>.'],['They first appear in the second shell','p',ell+' = 1 needs <i>n</i> of at least 2.'],['Most of them have four lobes','d','One of the five looks different, with a ring around it.'],['There are five of them in a subshell','d',mls+' runs from −2 to +2.'],['They first appear in the third shell','d',ell+' = 2 needs <i>n</i> of at least 3.']]};
+
+const TITLE='Chapter 3 Practice Problems';
+const INTRO='Practice for Chapter 3, Quantum Theory and the Electronic Structure of Atoms. Each section has worked examples and then problems to try. The numbers change every time, so do as many as you like. Nothing here is graded, and nothing you enter is saved or sent.';
+const SECTIONS=[
+  {id:'energy',label:'Energy',sec:'3.1',lede:'Kinetic energy is the energy of motion. Potential energy is stored, and charged particles store it by where they are.'},
+  {id:'light',label:'Light',sec:'3.2',lede:'Every kind of light travels at the same speed. Long waves have low frequency, and short waves have high frequency.'},
+  {id:'quantum',label:'Photons',sec:'3.3',lede:'Light comes in packets called photons. The shorter the wavelength, the more energy each photon carries.'},
+  {id:'bohr',label:'The hydrogen atom',sec:'3.4',lede:'An electron in hydrogen can have only certain energies. When it drops, the difference leaves as one photon.'},
+  {id:'wave',label:'Matter waves',sec:'3.5 and 3.6',lede:'Moving particles also behave like waves. That matters for something as light as an electron, and not at all for a baseball.'},
+  {id:'qn',label:'Quantum numbers and orbitals',sec:'3.7 and 3.8',lede:'Four quantum numbers describe each electron. The rules for them decide which orbitals exist and how many electrons fit.'},
+  {id:'mixed',label:'Mixed practice',sec:'all sections',lede:'Problems from every section, in random order, as on an exam. Decide what kind of problem it is before you start.'}
+];
+const KINDS={
+  energy:[['ke','Kinetic energy',mkKE,'Section 3.1'],['speed','Speed from kinetic energy',mkSpeed,'Section 3.1'],['coul','Compare electrostatic energies',mkCoul,'Section 3.1'],['kp','Kinetic or potential',()=>makeBank('energy','kp',KPB),'Section 3.1']],
+  light:[['lf','Wavelength to frequency',mkL2F,'Section 3.2'],['fl','Frequency to wavelength',mkF2L,'Section 3.2'],['region','Name the kind of light',mkRegion,'Section 3.2'],['order','Compare kinds of light',mkOrder,'Section 3.2']],
+  quantum:[['pl','Photon energy from wavelength',mkPh,'Section 3.3'],['pf','Photon energy from frequency',mkPf,'Section 3.3'],['pmol','A mole of photons',mkPmol,'Section 3.3'],['nph','Count the photons',mkNph,'Section 3.3'],['pe','Photoelectric effect',mkPE,'Section 3.3'],['thr','Longest wavelength that works',mkThr,'Section 3.3']],
+  bohr:[['de','Energy change',mkDE,'Section 3.4'],['bl','Wavelength of a line',mkBL,'Section 3.4'],['ea','Given off or taken in',mkEA,'Section 3.4'],['long','Compare transitions',mkLong,'Section 3.4']],
+  wave:[['db','De Broglie wavelength',mkDB,'Section 3.5'],['dbu','Speed from a wavelength',mkDBu,'Section 3.5'],['hu','Uncertainty principle',mkHU,'Section 3.6'],['qm','Whose idea',()=>makeBank('wave','qm',QMB),'Sections 3.4 to 3.6']],
+  qn:[['allow','Allowed or not',mkAllow,'Section 3.7'],['name','Name the subshell',mkName,'Section 3.7'],['qn','Orbitals and electrons in a subshell',mkQN,'Sections 3.7 and 3.8'],['shell','Orbitals and electrons in a shell',mkShell,'Sections 3.7 and 3.8'],['nosub','Which one does not exist',mkNoSub,'Section 3.8'],['orb','s, p, and d orbitals',()=>makeBank('qn','orb',ORBB),'Section 3.8']]
+};
+const MIX=['energy','light','light','quantum','quantum','bohr','bohr','wave','qn','qn'], EX_TWICE=[];
+const REFERENCE='<div class="refeq">'+mrow(q('<i>E</i><sub>k</sub> = ½<i>mu</i><sup>2</sup>'),'kinetic energy equals one half times mass times speed squared.')+mrow(q('<i>c</i> = λν'),'speed of light equals wavelength times frequency.')+mrow(q('<i>E</i> = <i>h</i>ν =')+frac('<i>hc</i>','λ'),'energy equals h times frequency equals the fraction h c over wavelength.')+mrow(q('kinetic energy = <i>h</i>ν − <i>W</i>'),'kinetic energy of an ejected electron equals h times frequency minus the work function.')+mrow(q('Δ<i>E</i> = −2.18 × 10<sup>−18</sup> J')+'<span class="par">(</span>'+frac('1','<i>n</i><sub>f</sub><sup>2</sup>')+'<span class="op">−</span>'+frac('1','<i>n</i><sub>i</sub><sup>2</sup>')+'<span class="par">)</span>','delta E equals minus 2.18 times 10 to the minus 18 joules, times the quantity 1 over final n squared minus 1 over initial n squared.')+mrow(q('λ =')+frac('<i>h</i>','<i>mu</i>'),'wavelength equals h over the product of mass and speed.')+mrow(q('Δ<i>x</i> · <i>m</i>Δ<i>u</i> ≥')+frac('<i>h</i>','4π'),'uncertainty in position times mass times uncertainty in speed is at least h over 4 pi.')+'</div><p><i>c</i> = 3.00 × 10<sup>8</sup> m/s. <i>h</i> = 6.63 × 10<sup>−34</sup> J·s. 1 J = 1 kg·m<sup>2</sup>/s<sup>2</sup>.</p>';
+
+/* ============================================================
+   Reading and grading answers
+   ============================================================ */
+// Reads what a student typed: 2.50, .25, 1.2e23, 1.2 x 10^23, with or without units after it.
+function parseInput(raw){
+  const s=String(raw).trim().replace(/,/g,'').replace(/[−–]/g,'-').replace(/^(\d+)\s*([+-])$/,'$2$1');   // a charge may be typed 2+ or 2-
+  const m=s.match(/^([+-]?\s*(?:\d+\.?\d*|\.\d+))(?:\s*(?:[eE]|[xX×*·]\s*10\s*(?:\^|\*\*)?\s*)([+-]?\d+))?/);
+  if(!m) return null;
+  const mant=m[1].replace(/\s+/g,'');
+  const value=Number(mant)*Math.pow(10, m[2] ? Number(m[2]) : 0);
+  if(!isFinite(value)) return null;
+  let d=mant.replace(/^[+-]/,''), sfMin, sfMax;
+  if(d.indexOf('.')>=0){
+    d=d.replace('.','').replace(/^0+/,'');
+    sfMin=sfMax=Math.max(d.length,1);
+  } else {
+    d=d.replace(/^0+/,'');
+    sfMax=Math.max(d.length,1);
+    sfMin=Math.max(d.replace(/0+$/,'').length,1);   // trailing zeros without a decimal point are ambiguous
+  }
+  return {value, sfMin, sfMax};
+}
+
+
+// status: 'empty', 'invalid', 'correct', 'sig' (right value, digits to fix), 'close' or 'wrong'.
+function gradePart(part, raw){
+  if(String(raw).trim()==='') return {status:'empty'};
+  if(part.type==='choice'){
+    if(raw===part.answer) return {status:'correct'};
+    return {status:'wrong', msg:(part.errs && part.errs[raw]) || part.wrong || 'Not quite.'};
+  }
+  if(part.type==='text'){ const r=part.accept(String(raw).trim()); return r.ok ? {status:'correct'} : {status:r.inv?'invalid':'wrong', msg:r.msg||part.wrong||'Not quite.'}; }
+  if(part.type==='eq') return gradeEq(part, raw);
+  const inp=parseInput(raw);
+  if(!inp) return {status:'invalid', msg:'Enter your answer as a number, such as 2.50 or 1.51e-3.'};
+  const v=inp.value, ans=part.answer, diff=Math.abs(v-ans);
+  if(part.strict) return gradeStrict(part, inp);
+  if(part.abs!==undefined){
+    if(diff<=part.abs) return {status:'correct'};
+    for(const e of part.errors) if(Math.abs(v-e.value)<=part.abs) return {status:'wrong', msg:e.msg};
+    if(ans!==0 && Math.abs(v+ans)<=part.abs && Math.abs(ans)>part.abs) return {status:'wrong', msg:'The number is right but the sign is not. Check it.'};
+    if(diff<=3*part.abs && !part.why) return {status:'close', msg:'Close. Keep extra digits through the middle steps and round only at the end.'};
+    return {status:'wrong', msg:part.generic};
+  }
+  let tol=0.01*Math.abs(ans);
+  // An answer correctly rounded to the required significant figures always counts.
+  if(part.sf) tol=Math.max(tol, 0.5001*Math.pow(10, Math.floor(Math.log10(Math.abs(ans)))-part.sf+1));
+  if(part.dec) tol=0.001;
+  if(diff<=tol) return {status: (!part.sf || (inp.sfMin<=part.sf && part.sf<=inp.sfMax)) ? 'correct' : 'sig'};
+  for(const e of part.errors) if(Math.abs(v-e.value)<=0.01*Math.abs(e.value)) return {status:'wrong', msg:e.msg};
+  if(diff<=3*tol) return {status:'close', msg:'Close. This is usually a rounding issue: keep extra digits through the middle steps and round only at the end.'};
+  if(v>0 && ans>0){
+    const lg=Math.log10(v/ans);
+    if(Math.round(lg)!==0 && Math.abs(lg-Math.round(lg))<0.005) return {status:'wrong', msg:'The digits are right but the power of ten is off. Check the exponents, and check how you typed the answer.'};
+  }
+  return {status:'wrong', msg:part.generic};
+}
+// A balanced equation: whole numbers, every element (and the charge) equal on both sides, lowest terms. An empty box counts as 1.
+function gradeEq(part, raw){
+  const c=String(raw).split(',').map(x=>x.trim()===''?1:Number(x)), n=part.left.length;
+  if(c.some(x=>!(x>0)||Math.round(x)!==x)) return {status:'invalid', msg:'Use whole numbers, 1 or larger.'};
+  const T=part.left.concat(part.right), els=[]; T.forEach(t=>{ for(const e in t.a) if(els.indexOf(e)<0) els.push(e); });
+  for(const e of els){ let L=0,R=0; T.forEach((t,j)=>{ const k=(t.a[e]||0)*c[j]; if(j<n) L+=k; else R+=k; });
+    if(L!==R) return {status:'wrong', msg: e==='charge' ? 'The atoms balance, but the charge does not: '+(L>0?'+':'')+L+' on the left and '+(R>0?'+':'')+R+' on the right.' : 'Not balanced yet. Count <b>'+e+'</b>: '+L+' on the left and '+R+' on the right.'}; }
+  const g=c.reduce((a,b)=>{ while(b){ [a,b]=[b,a%b]; } return a; });
+  if(g>1) return {status:'wrong', msg:'It is balanced. Now divide every number by '+g+' to get the smallest whole numbers.'};
+  return {status:'correct'};
+}
+// Significant figure problems: the value and the number of digits both have to be right.
+function gradeStrict(part, inp){
+  const same=(x,y)=>Math.abs(x-y)<=1e-9*Math.max(Math.abs(x),Math.abs(y)), v=inp.value;
+  if(same(v,part.answer)){
+    if(inp.sfMin<=part.sf && part.sf<=inp.sfMax){
+      return inp.sfMin===inp.sfMax || part.ansS.indexOf('e')<0 ? {status:'correct'} : {status:'wrong', msg:'The value is right, but the zeros at the end leave the number of significant figures unclear. Write it in scientific notation.'};
+    }
+    return {status:'wrong', msg:'The value is right, but it has '+(inp.sfMax<part.sf?'too few':'too many')+' digits. '+part.need};
+  }
+  for(const e of part.errors) if(e.exact ? same(v,e.value) : Math.abs(v-e.value)<=0.02*Math.abs(e.value)) return {status:'wrong', msg:e.msg};
+  // The arithmetic is right if the answer is the raw result rounded to however many digits were typed.
+  for(let n=inp.sfMin;n<=Math.max(inp.sfMax,inp.sfMin);n++){
+    const unit=Math.pow(10, Math.floor(Math.log10(Math.abs(part.raw)))-n+1);
+    if(Math.abs(v-part.raw)<=0.5001*unit) return {status:'wrong', msg:'The arithmetic is right, but the answer has '+(n>part.sf?'too many':'too few')+' digits. '+part.need};
+  }
+  if(Math.abs(v-part.raw)/Math.abs(part.raw)<0.02) return {status:'wrong', msg:'Very close. Check the last digit: if the next digit is 5 or more, round up. If it is 4 or less, leave it alone.'};
+  return {status:'wrong', msg:part.generic};
+}
+
+if(typeof module!=='undefined' && module.exports) Object.assign(module.exports,{parseInput,gradePart});
+
+/* ============================================================
+   Page
+   ============================================================ */
+if(typeof document!=='undefined'){
+
+const $ = (s,r) => (r||document).querySelector(s);
+const view=$('#view'), nav=$('#tabs');
+const LET='abcdef';
+const MODES=[
+  {id:'guided', label:'Guided setup'},
+  {id:'hint',   label:'Hints if I ask'},
+  {id:'solo',   label:'On my own'}
+];
+const TABS=[{id:'start',label:'Start'}].concat(SECTIONS.map((s,i)=>({id:s.id,label:s.label,n:i+1})));
+const state={tab:'start'};
+SECTIONS.forEach(s=>{ state[s.id]={mode:'guided', P:null, misses:0, hint:0, done:false, solved:0, streak:0, partDone:[], only:'', ex:null}; });
+
+/* ---------- Tabs: arrow keys move, as in any tab list ---------- */
+function renderTabs(){
+  nav.innerHTML=TABS.map(t=>{ const on=state.tab===t.id;
+    return '<button role="tab" id="tab-'+t.id+'" aria-controls="view" data-tab="'+t.id+'"'+(t.n?' data-n="'+t.n+'"':'')+' aria-selected="'+on+'" tabindex="'+(on?0:-1)+'">'+(t.n?'<span class="tn">'+t.n+'</span>':'')+t.label+'</button>'; }).join('');
+  view.setAttribute('aria-labelledby','tab-'+state.tab);
+}
+function go(id, focusTab){
+  state.tab=id; render();
+  if(focusTab) $('#tab-'+id).focus();
+  try{ history.replaceState(null,'', id==='start' ? location.pathname+location.search : '#'+id); }catch(e){}
+}
+nav.addEventListener('click',e=>{ const b=e.target.closest('button[data-tab]'); if(b) go(b.dataset.tab,true); });
+nav.addEventListener('keydown',e=>{
+  const i=TABS.findIndex(t=>t.id===state.tab), n=TABS.length;
+  const to={ArrowRight:(i+1)%n, ArrowDown:(i+1)%n, ArrowLeft:(i+n-1)%n, ArrowUp:(i+n-1)%n, Home:0, End:n-1}[e.key];
+  if(to===undefined) return; e.preventDefault(); go(TABS[to].id,true);
+});
+function render(){
+  renderTabs();
+  if(state.tab==='start') renderStart(); else renderPractice(state.tab);
+}
+
+/* ---------- Start ---------- */
+function renderStart(){
+  view.innerHTML='<section><h2>Choose a section</h2>'+
+    '<ul class="cards">'+SECTIONS.map((s,i)=>'<li><button type="button" data-go="'+s.id+'"><b>'+(i+1)+'. '+s.label+'</b><small>'+(!s.sec ? '' : (s.sec.indexOf(' ')<0 ? 'Section '+s.sec : s.sec==='all sections' ? 'All sections' : 'Sections '+s.sec)+' · ')+exCount(s.id)+' examples'+(state[s.id].solved ? ' · '+state[s.id].solved+' solved' : '')+'</small></button></li>').join('')+'</ul>'+
+    '<h2>How it works</h2><ul class="how"><li><b>Start with the worked examples</b> in any section. Open one to see every step.</li><li><b>Pick how much help you want:</b> a guided setup, hints only if you ask, or none.</li>'+
+    '<li><b>Miss a problem twice</b> and you can open the worked solution. Every problem also has one after you solve it.</li>'+
+    '<li><b>To type a power of ten,</b> enter 7.5 × 10<sup>−6</sup> as 7.5e-6 or 7.5 x 10^-6.</li></ul>'+
+    '<h2>Reference</h2>'+REFERENCE+'</section>';
+  view.onclick=e=>{ const b=e.target.closest('button[data-go]'); if(b){ view.onclick=null; go(b.dataset.go,false); const h=$('#sech'); if(h) h.focus(); } };
+}
+
+/* ---------- Periodic table ---------- */
+function ptable(){
+  const cell=e=>e ? '<td class="k-'+e.k+'"><abbr title="'+e.n+'"><small>'+e.z+'</small><b>'+e.s+'</b><small>'+e.m+'</small></abbr></td>' : '<td class="no"></td>';
+  let h='<div class="scroll" tabindex="0" role="region" aria-label="Periodic table"><table class="pt"><caption class="sr">Periodic table. Each cell gives the atomic number, the symbol, and the atomic mass in amu.</caption><thead><tr><td class="no"></td>'+Array.from({length:18},(_,i)=>'<th scope="col">'+(i+1)+'</th>').join('')+'</tr></thead><tbody>';
+  for(let p=1;p<=7;p++){ h+='<tr><th scope="row">'+p+'</th>'; for(let g=1;g<=18;g++) h+=cell(ELS.find(e=>e.p===p&&e.g===g)); h+='</tr>'; }
+  [6,7].forEach(p=>{ const L=ELS.filter(e=>e.p===p&&e.g===0); h+='<tr class="fb"><th scope="row">'+p+'</th><td class="no"></td><td class="no"></td>'+L.map(cell).join('')+Array(16-L.length).fill('<td class="no"></td>').join('')+'</tr>'; });
+  return h+'</tbody></table></div><p class="ptk"><span class="k-m">Metal</span> <span class="k-d">Metalloid</span> <span class="k-n">Nonmetal</span></p>';
+}
+
+/* ---------- Answer boxes ---------- */
+function partHTML(part, i, multi){
+  const nm = multi ? '('+LET[i]+') ' : '';
+  if(part.type==='choice'){
+    return '<li><fieldset class="part'+(part.stack||part.options.length>2?' stack':'')+'"><legend class="plab">'+nm+(part.label)+'</legend>'+
+      '<span class="pctl"><span class="choice" id="pc'+i+'">'+part.options.map(o=>'<label class="opt"><input type="radio" name="p'+i+'" value="'+o.v+'"><span>'+o.h+'</span></label>').join('')+
+      '</span><span class="pmark" id="pm'+i+'"></span></span><p class="why" id="why'+i+'"></p></fieldset></li>';
+  }
+  if(part.type==='eq'){
+    const term=(t,j)=>'<span class="eqt"><input class="blank" data-j="'+j+'" type="text" inputmode="numeric" autocomplete="off" aria-label="coefficient of '+t.w+'"><span>'+t.h+'</span></span>', n=part.left.length;
+    return '<li><fieldset class="part stack"><legend class="plab">'+nm+part.label+'</legend><span class="pctl"><span class="choice eqn" id="pc'+i+'">'+part.left.map(term).join('<span class="op">+</span>')+'<span class="op" role="img" aria-label="yields">→</span>'+part.right.map((t,j)=>term(t,j+n)).join('<span class="op">+</span>')+'</span><span class="pmark" id="pm'+i+'"></span></span></fieldset></li>';
+  }
+  const box='<input id="pin'+i+'" class="pin'+(part.type==='text'?' wide':'')+'" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="un'+i+'">'+
+    '<span class="unit" aria-hidden="true">'+(part.unit||'')+'</span><span class="sr" id="un'+i+'">'+(part.type==='text'||!part.unit ? part.unitW||'' : 'in '+part.unitW)+'</span><span class="pmark" id="pm'+i+'"></span>';
+  if(!multi) return '<div class="ansrow"><label for="pin0">'+part.label+'</label>'+box+'<button class="btn primary" type="submit">Check answer</button></div>';
+  return '<li class="part"><label class="plab" for="pin'+i+'">'+nm+(part.labelW ? '<span aria-hidden="true">'+part.label+'</span><span class="sr">'+part.labelW+'</span>' : part.label)+'</label><span class="pctl">'+box+'</span></li>';
+}
+
+/* ---------- Feedback and practice sections ---------- */
+function setFb(type, html){
+  const fb=$('#fb'), ic={ok:'✓',bad:'✗',warn:'!',info:'i'}[type];
+  fb.className='fb show '+type;
+  fb.innerHTML='<span class="ic" aria-hidden="true">'+ic+'</span><div>'+html+'</div>';
+}
+function lock(){
+  document.querySelectorAll('#ans input, #ans button').forEach(el=>{ el.disabled=true; });
+}
+function readPart(parts, i){
+  if(parts[i].type==='choice'){ const c=$('#ans input[name="p'+i+'"]:checked'); return c ? c.value : ''; }
+  if(parts[i].type==='eq'){ const v=[...$('#pc'+i).querySelectorAll('input')].map(x=>x.value.trim()); return v.every(x=>!x) ? '' : v.join(','); }
+  return $('#pin'+i).value;
+}
+function markPart(parts, i, good){
+  const box = parts[i].type==='choice'||parts[i].type==='eq', el = box ? $('#pc'+i) : $('#pin'+i), pm=$('#pm'+i);
+  el.classList.remove('ok','no'); el.classList.add(good?'ok':'no');
+  pm.className='pmark '+(good?'ok':'no'); pm.innerHTML='<span aria-hidden="true">'+(good?'✓':'✗')+'</span><span class="sr">'+(good?'Correct':'Not correct yet')+'</span>';
+  if(!box){ if(good) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid','true'); }
+  if(good){
+    if(box){ el.querySelectorAll('input').forEach(x=>{ x.disabled=true; }); const w=$('#why'+i); if(w && parts[i].why) w.innerHTML=parts[i].why; }
+    else el.disabled=true;
+  }
+}
+const sigMsg = (part, lead) => '<p>'+lead+'The value is right. Report it with '+part.sf+' significant figure'+(part.sf===1?'':'s')+', '+part.sfWhy+': <b>'+part.show+'</b>.</p>';
+
+/* ---------- Practice sections ---------- */
+function nextProblem(kind){
+  const S=state[kind];
+  S.P=makeProblem(kind, S.P, S.only); S.misses=0; S.hint=0; S.done=false; S.partDone=[];
+}
+function renderPractice(kind){
+  const S=state[kind], ix=SECTIONS.findIndex(x=>x.id===kind), m=SECTIONS[ix], n=ix+1;
+  if(!S.P) nextProblem(kind);
+  view.onclick=null;
+  view.innerHTML=
+    '<section>'+
+    '<h2 id="sech" tabindex="-1">'+n+'. '+m.label+'</h2>'+
+    '<p class="lede">'+m.lede+'</p>'+
+    '<div class="exbar"><h3 id="exh">Worked examples</h3><button type="button" class="btn" id="exnew">New examples</button></div>'+
+    '<p class="exnote">Open one to see every step.</p><div class="exs" id="exs"></div>'+
+    '<h3 class="turn">Your turn</h3>'+
+    (KINDS[kind] ? '<div class="kindbar"><label for="only">Kind of problem</label><select id="only"><option value="">All kinds, in random order</option>'+KINDS[kind].map(k=>'<option value="'+k[0]+'"'+(S.only===k[0]?' selected':'')+'>'+k[1]+'</option>').join('')+'</select></div>' : '')+
+    '<div class="modebar"><span class="modebar-label" id="ml">How much help</span>'+
+      '<div class="seg" role="group" aria-labelledby="ml">'+
+      MODES.map(o=>'<button type="button" data-mode="'+o.id+'" aria-pressed="'+(S.mode===o.id)+'">'+o.label+'</button>').join('')+
+      '</div></div>'+
+    '<div class="tools">'+(typeof PTABLE!=='undefined' ? '<details><summary>Periodic table</summary>'+ptable()+'</details>' : '')+'<details><summary>Reference</summary><div class="refin">'+REFERENCE+'</div></details></div>'+
+    '<article class="problem" id="problem"></article>'+
+    '<p class="tally" id="tally" role="status"></p>'+
+    '</section>';
+  $('.seg',view).addEventListener('click',e=>{
+    const b=e.target.closest('button[data-mode]'); if(!b) return;
+    setMode(kind, b.dataset.mode);
+  });
+  $('#problem').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-act]'); if(!b) return;
+    const act=b.dataset.act;
+    if(act==='hint'){ S.hint++; drawHelp(kind); drawActions(kind); }
+    else if(act==='solution'){ revealSolution(kind); }
+    else if(act==='next'){ nextProblem(kind); drawProblem(kind,true); }
+    else if(act==='levelup'){ setMode(kind, S.mode==='guided' ? 'hint' : 'solo'); const f=$('#problem .pin'); if(f) f.focus(); }
+  });
+  if(!S.ex) S.ex=makeExamples(kind);
+  drawExamples(kind);
+  $('#exnew').addEventListener('click',()=>{ const open=[...view.querySelectorAll('.exs details')].map(d=>d.open); S.ex=makeExamples(kind); drawExamples(kind,open); });
+  if($('#only')) $('#only').addEventListener('change',e=>{ S.only=e.target.value; nextProblem(kind); drawProblem(kind,false); });
+  drawProblem(kind,false);
+}
+function drawExamples(kind, open){
+  $('#exs').innerHTML=state[kind].ex.map((x,i)=>'<details'+(open&&open[i]?' open':'')+'><summary><span class="exn">'+(i+1)+'</span><span class="exq"><b>'+x.label+'</b><span>'+x.P.question+'</span></span></summary><div class="exbody">'+(x.P.fig||'')+(x.P.facts ? '<p class="facts">'+x.P.facts+'</p>' : '')+x.P.solution.replace('<h3>Worked solution</h3>','')+'</div></details>').join('');
+}
+// Changing the help level keeps whatever the student has already typed.
+function setMode(kind, mode){
+  const S=state[kind];
+  S.mode=mode; S.hint=0;
+  view.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.mode===mode)));
+  if(S.done){ nextProblem(kind); drawProblem(kind,false); }
+  else { drawHelp(kind); drawActions(kind); }
+}
+function drawProblem(kind, focus){
+  const S=state[kind], P=S.P, multi=P.parts.length>1;
+  $('#problem').innerHTML=
+    '<p class="sect">'+P.ctx+'</p>'+
+    '<p class="q" id="q" tabindex="-1">'+P.question+'</p>'+(P.fig||'')+(P.facts ? '<p class="facts">'+P.facts+'</p>' : '')+
+    '<form id="ans" novalidate autocomplete="off">'+
+      '<div id="help" aria-live="polite"></div>'+
+      (multi ? '<ol class="parts">'+P.parts.map((p,i)=>partHTML(p,i,true)).join('')+'</ol>'+
+               '<div class="checkrow"><button class="btn primary" type="submit">Check answers</button></div>'
+             : P.parts[0].type==='choice'||P.parts[0].type==='eq' ? '<ol class="parts one">'+partHTML(P.parts[0],0,false)+'</ol><div class="checkrow"><button class="btn primary" type="submit">Check answer</button></div>' : partHTML(P.parts[0],0,false))+
+    '</form>'+(P.note ? '<p class="entry">'+P.note+'</p>' : '')+
+    '<div id="fb" class="fb" role="status" aria-live="polite"></div>'+
+    '<div id="sol"></div>'+
+    '<div class="actions" id="actions"></div>';
+  $('#ans').addEventListener('submit',e=>{ e.preventDefault(); check(kind); });
+  drawHelp(kind); drawActions(kind); drawTally(kind);
+  if(focus){ $('#q').focus(); }
+}
+function drawHelp(kind){
+  const S=state[kind], P=S.P; let out='';
+  if(S.mode==='guided') out=P.guided;
+  else if(S.mode==='hint') out=P.hints.slice(0,S.hint).join('');
+  $('#help').innerHTML=out;
+}
+function drawActions(kind){
+  const S=state[kind]; let out='';
+  if(S.mode==='hint' && !S.done && S.hint<2)
+    out+='<button type="button" class="btn" data-act="hint">'+(S.hint===0?'Show a hint':'Show another hint')+'</button>';
+  if(!S.done && S.misses>=2)
+    out+='<button type="button" class="btn" data-act="solution">Show worked solution</button>';
+  out+='<button type="button" class="btn'+(S.done?' primary':'')+'" data-act="next">'+(S.done?'Next problem':'Skip to a new problem')+'</button>';
+  $('#actions').innerHTML=out;
+}
+function drawTally(kind){
+  const S=state[kind];
+  $('#tally').textContent = S.solved===0 ? 'No problems solved yet this session.'
+    : 'Solved this session: '+S.solved+(S.streak>1 ? ' ('+S.streak+' in a row)' : '');
+}
+// Marks each filled blank right or wrong and returns the most useful message.
+function checkBlanks(P){
+  const res={any:false, allOK:true, msg:''}, got={};
+  Object.keys(P.blanks).forEach(k=>{
+    const i=$('#help input[data-k="'+k+'"]'); if(!i) return;
+    const raw=i.value.trim(), inp=parseInput(raw), v=inp ? inp.value : NaN;
+    i.classList.remove('ok','no'); i.removeAttribute('aria-invalid');
+    if(!raw){ res.allOK=false; got[k]={empty:true}; return; }
+    res.any=true;
+    const want=P.blanks[k].want;
+    const good=isFinite(v) && Math.abs(v-want)<=(P.blanks[k].tol===undefined ? 1e-6 : P.blanks[k].tol)*Math.abs(want)+1e-12;
+    i.classList.add(good?'ok':'no'); if(!good){ i.setAttribute('aria-invalid','true'); res.allOK=false; }
+    got[k]={v, good};
+  });
+  res.msg=P.blankMsg(got)||'';
+  return res;
+}
+function check(kind){
+  const S=state[kind], P=S.P; if(S.done) return;
+  const multi=P.parts.length>1, tagOf=i=> multi ? '<b>('+LET[i]+')</b> ' : '';
+  const bl = S.mode==='guided' ? checkBlanks(P) : {any:false, allOK:true, msg:''};
+  const res=P.parts.map((part,i)=> S.partDone[i] ? {status:'done'} : gradePart(part, readPart(P.parts,i)));
+  const open=res.filter(r=>r.status!=='done');
+
+  if(open.every(r=>r.status==='empty')){
+    if(bl.any && bl.msg) setFb('bad','<p>'+bl.msg+'</p>');
+    else if(bl.any && bl.allOK) setFb('info','<p>The setup is right. Now run the numbers and enter your answer'+(multi?'s':'')+'.</p>');
+    else if(bl.any) setFb('info','<p>Good so far. Fill in the remaining blanks, then calculate.</p>');
+    else setFb('info','<p>Enter your answer'+(multi?'s':'')+', then select Check answer'+(multi?'s':'')+'.</p>');
+    return;
+  }
+  const inv=res.findIndex(r=>r.status==='invalid');
+  if(inv>=0){ setFb('info','<p>'+tagOf(inv)+res[inv].msg+'</p>'); return; }
+
+  const wrong=[], sigs=[], newlyRight=[];
+  res.forEach((r,i)=>{
+    if(r.status==='correct' || r.status==='sig'){ S.partDone[i]=true; markPart(P.parts,i,true); newlyRight.push(i); if(r.status==='sig') sigs.push(i); }
+    else if(r.status==='wrong' || r.status==='close'){ markPart(P.parts,i,false); wrong.push(i); }
+  });
+  const sigNote=sigs.map(i=>sigMsg(P.parts[i], tagOf(i))).join('');
+
+  if(P.parts.every((p,i)=>S.partDone[i])){
+    S.done=true; S.solved++; S.streak++;
+    let html = multi
+      ? '<p><b>All parts correct.</b> '+P.parts.map((p,i)=>'('+LET[i]+') '+p.show).join('; ')+'</p>'+sigNote
+      : (sigs.length ? sigMsg(P.parts[0], '<b>Correct value.</b> ') : '<p><b>Correct.</b> '+P.parts[0].show+'</p>');
+    if(S.streak>=2 && S.mode!=='solo'){
+      html+='<p>That is '+S.streak+' in a row. Ready for less help?</p>'+
+            '<button type="button" class="btn inline" data-act="levelup">Try one '+(S.mode==='guided'?'with hints only if you ask':'on your own')+'</button>';
+    }
+    setFb('ok', html); lock();
+    $('#sol').innerHTML='<details class="soldet"><summary>See the worked solution</summary>'+P.solution+'</details>';
+    drawActions(kind); drawTally(kind);
+    const nx=$('#actions [data-act="next"]'); if(nx) nx.focus();
+    return;
+  }
+  if(wrong.length){
+    S.misses++; S.streak=0;
+    let msg;
+    if(!multi) msg='<p>'+(bl.msg || res[0].msg)+'</p>';
+    else msg=(bl.msg ? '<p><b>Setup.</b> '+bl.msg+'</p>' : '')+wrong.map(i=>'<p>'+tagOf(i)+res[i].msg+'</p>').join('')+sigNote;
+    if(S.misses===2) msg+='<p>You can try again or open the worked solution below.</p>';
+    const onlyClose = !bl.msg && wrong.every(i=>res[i].status==='close');
+    setFb(onlyClose ? 'warn' : 'bad', msg);
+  } else {
+    const todo=P.parts.map((p,i)=>i).filter(i=>!S.partDone[i]);
+    const rest='part'+(todo.length>1?'s ':' ')+todo.map(i=>'('+LET[i]+')').join(' and ');
+    const msg=(bl.msg ? '<p><b>Setup.</b> '+bl.msg+'</p>' : '')+
+      '<p>'+(newlyRight.length ? 'Right so far. ' : '')+'Now answer '+rest+'.</p>'+sigNote;
+    setFb(bl.msg ? 'bad' : 'info', msg);
+  }
+  drawActions(kind); drawTally(kind);
+}
+function revealSolution(kind){
+  const S=state[kind];
+  S.done=true; S.streak=0; lock();
+  $('#sol').innerHTML=S.P.solution;
+  setFb('info','<p>Read through each step, then try a new problem with different numbers.</p>');
+  drawActions(kind); drawTally(kind);
+}
+
+window.addEventListener('hashchange',()=>{ const id=location.hash.slice(1); if(TABS.some(t=>t.id===id) && id!==state.tab) go(id,false); });
+if(TABS.some(t=>t.id===location.hash.slice(1))) state.tab=location.hash.slice(1);
+render();
+}
+</script>
+</body>
+</html>

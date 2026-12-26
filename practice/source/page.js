@@ -13,7 +13,7 @@ const MODES=[
 ];
 const TABS=[{id:'start',label:'Start'}].concat(SECTIONS.map((s,i)=>({id:s.id,label:s.label,n:i+1})));
 const state={tab:'start'};
-SECTIONS.forEach(s=>{ state[s.id]={mode:'guided', P:null, misses:0, hint:0, done:false, solved:0, streak:0, partDone:[]}; });
+SECTIONS.forEach(s=>{ state[s.id]={mode:'guided', P:null, misses:0, hint:0, done:false, solved:0, streak:0, partDone:[], only:'', ex:null}; });
 
 /* ---------- Tabs: arrow keys move, as in any tab list ---------- */
 function renderTabs(){
@@ -40,12 +40,21 @@ function render(){
 /* ---------- Start ---------- */
 function renderStart(){
   view.innerHTML='<section><h2>Choose a section</h2>'+
-    '<ul class="cards">'+SECTIONS.map((s,i)=>'<li><button type="button" data-go="'+s.id+'"><b>'+(i+1)+'. '+s.label+'</b><small>'+(s.sec.indexOf(' ')<0 ? 'Section '+s.sec : s.sec==='all sections' ? 'All sections' : 'Sections '+s.sec)+(state[s.id].solved ? ' · '+state[s.id].solved+' solved' : '')+'</small></button></li>').join('')+'</ul>'+
-    '<h2>How it works</h2><ul class="how"><li><b>Pick how much help you want:</b> a guided setup, hints only if you ask, or none.</li>'+
+    '<ul class="cards">'+SECTIONS.map((s,i)=>'<li><button type="button" data-go="'+s.id+'"><b>'+(i+1)+'. '+s.label+'</b><small>'+(!s.sec ? '' : (s.sec.indexOf(' ')<0 ? 'Section '+s.sec : s.sec==='all sections' ? 'All sections' : 'Sections '+s.sec)+' · ')+exCount(s.id)+' examples'+(state[s.id].solved ? ' · '+state[s.id].solved+' solved' : '')+'</small></button></li>').join('')+'</ul>'+
+    '<h2>How it works</h2><ul class="how"><li><b>Start with the worked examples</b> in any section. Open one to see every step.</li><li><b>Pick how much help you want:</b> a guided setup, hints only if you ask, or none.</li>'+
     '<li><b>Miss a problem twice</b> and you can open the worked solution. Every problem also has one after you solve it.</li>'+
     '<li><b>To type a power of ten,</b> enter 7.5 × 10<sup>−6</sup> as 7.5e-6 or 7.5 x 10^-6.</li></ul>'+
     '<h2>Reference</h2>'+REFERENCE+'</section>';
   view.onclick=e=>{ const b=e.target.closest('button[data-go]'); if(b){ view.onclick=null; go(b.dataset.go,false); const h=$('#sech'); if(h) h.focus(); } };
+}
+
+/* ---------- Periodic table ---------- */
+function ptable(){
+  const cell=e=>e ? '<td class="k-'+e.k+'"><abbr title="'+e.n+'"><small>'+e.z+'</small><b>'+e.s+'</b><small>'+e.m+'</small></abbr></td>' : '<td class="no"></td>';
+  let h='<div class="scroll" tabindex="0" role="region" aria-label="Periodic table"><table class="pt"><caption class="sr">Periodic table. Each cell gives the atomic number, the symbol, and the atomic mass in amu.</caption><thead><tr><td class="no"></td>'+Array.from({length:18},(_,i)=>'<th scope="col">'+(i+1)+'</th>').join('')+'</tr></thead><tbody>';
+  for(let p=1;p<=7;p++){ h+='<tr><th scope="row">'+p+'</th>'; for(let g=1;g<=18;g++) h+=cell(ELS.find(e=>e.p===p&&e.g===g)); h+='</tr>'; }
+  [6,7].forEach(p=>{ const L=ELS.filter(e=>e.p===p&&e.g===0); h+='<tr class="fb"><th scope="row">'+p+'</th><td class="no"></td><td class="no"></td>'+L.map(cell).join('')+Array(16-L.length).fill('<td class="no"></td>').join('')+'</tr>'; });
+  return h+'</tbody></table></div><p class="ptk"><span class="k-m">Metal</span> <span class="k-d">Metalloid</span> <span class="k-n">Nonmetal</span></p>';
 }
 
 /* ---------- Answer boxes ---------- */
@@ -56,8 +65,12 @@ function partHTML(part, i, multi){
       '<span class="pctl"><span class="choice" id="pc'+i+'">'+part.options.map(o=>'<label class="opt"><input type="radio" name="p'+i+'" value="'+o.v+'"><span>'+o.h+'</span></label>').join('')+
       '</span><span class="pmark" id="pm'+i+'"></span></span><p class="why" id="why'+i+'"></p></fieldset></li>';
   }
-  const box='<input id="pin'+i+'" class="pin" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="un'+i+'">'+
-    '<span class="unit" aria-hidden="true">'+part.unit+'</span><span class="sr" id="un'+i+'">in '+part.unitW+'</span><span class="pmark" id="pm'+i+'"></span>';
+  if(part.type==='eq'){
+    const term=(t,j)=>'<span class="eqt"><input class="blank" data-j="'+j+'" type="text" inputmode="numeric" autocomplete="off" aria-label="coefficient of '+t.w+'"><span>'+t.h+'</span></span>', n=part.left.length;
+    return '<li><fieldset class="part stack"><legend class="plab">'+nm+part.label+'</legend><span class="pctl"><span class="choice eqn" id="pc'+i+'">'+part.left.map(term).join('<span class="op">+</span>')+'<span class="op" role="img" aria-label="yields">→</span>'+part.right.map((t,j)=>term(t,j+n)).join('<span class="op">+</span>')+'</span><span class="pmark" id="pm'+i+'"></span></span></fieldset></li>';
+  }
+  const box='<input id="pin'+i+'" class="pin'+(part.type==='text'?' wide':'')+'" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="un'+i+'">'+
+    '<span class="unit" aria-hidden="true">'+(part.unit||'')+'</span><span class="sr" id="un'+i+'">'+(part.type==='text'||!part.unit ? part.unitW||'' : 'in '+part.unitW)+'</span><span class="pmark" id="pm'+i+'"></span>';
   if(!multi) return '<div class="ansrow"><label for="pin0">'+part.label+'</label>'+box+'<button class="btn primary" type="submit">Check answer</button></div>';
   return '<li class="part"><label class="plab" for="pin'+i+'">'+nm+(part.labelW ? '<span aria-hidden="true">'+part.label+'</span><span class="sr">'+part.labelW+'</span>' : part.label)+'</label><span class="pctl">'+box+'</span></li>';
 }
@@ -73,15 +86,16 @@ function lock(){
 }
 function readPart(parts, i){
   if(parts[i].type==='choice'){ const c=$('#ans input[name="p'+i+'"]:checked'); return c ? c.value : ''; }
+  if(parts[i].type==='eq'){ const v=[...$('#pc'+i).querySelectorAll('input')].map(x=>x.value.trim()); return v.every(x=>!x) ? '' : v.join(','); }
   return $('#pin'+i).value;
 }
 function markPart(parts, i, good){
-  const el = parts[i].type==='choice' ? $('#pc'+i) : $('#pin'+i), pm=$('#pm'+i);
+  const box = parts[i].type==='choice'||parts[i].type==='eq', el = box ? $('#pc'+i) : $('#pin'+i), pm=$('#pm'+i);
   el.classList.remove('ok','no'); el.classList.add(good?'ok':'no');
   pm.className='pmark '+(good?'ok':'no'); pm.innerHTML='<span aria-hidden="true">'+(good?'✓':'✗')+'</span><span class="sr">'+(good?'Correct':'Not correct yet')+'</span>';
-  if(parts[i].type!=='choice'){ if(good) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid','true'); }
+  if(!box){ if(good) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid','true'); }
   if(good){
-    if(parts[i].type==='choice'){ el.querySelectorAll('input').forEach(x=>{ x.disabled=true; }); const w=$('#why'+i); if(w && parts[i].why) w.innerHTML=parts[i].why; }
+    if(box){ el.querySelectorAll('input').forEach(x=>{ x.disabled=true; }); const w=$('#why'+i); if(w && parts[i].why) w.innerHTML=parts[i].why; }
     else el.disabled=true;
   }
 }
@@ -90,7 +104,7 @@ const sigMsg = (part, lead) => '<p>'+lead+'The value is right. Report it with '+
 /* ---------- Practice sections ---------- */
 function nextProblem(kind){
   const S=state[kind];
-  S.P=makeProblem(kind, S.P); S.misses=0; S.hint=0; S.done=false; S.partDone=[];
+  S.P=makeProblem(kind, S.P, S.only); S.misses=0; S.hint=0; S.done=false; S.partDone=[];
 }
 function renderPractice(kind){
   const S=state[kind], ix=SECTIONS.findIndex(x=>x.id===kind), m=SECTIONS[ix], n=ix+1;
@@ -100,10 +114,15 @@ function renderPractice(kind){
     '<section>'+
     '<h2 id="sech" tabindex="-1">'+n+'. '+m.label+'</h2>'+
     '<p class="lede">'+m.lede+'</p>'+
+    '<div class="exbar"><h3 id="exh">Worked examples</h3><button type="button" class="btn" id="exnew">New examples</button></div>'+
+    '<p class="exnote">Open one to see every step.</p><div class="exs" id="exs"></div>'+
+    '<h3 class="turn">Your turn</h3>'+
+    (KINDS[kind] ? '<div class="kindbar"><label for="only">Kind of problem</label><select id="only"><option value="">All kinds, in random order</option>'+KINDS[kind].map(k=>'<option value="'+k[0]+'"'+(S.only===k[0]?' selected':'')+'>'+k[1]+'</option>').join('')+'</select></div>' : '')+
     '<div class="modebar"><span class="modebar-label" id="ml">How much help</span>'+
       '<div class="seg" role="group" aria-labelledby="ml">'+
       MODES.map(o=>'<button type="button" data-mode="'+o.id+'" aria-pressed="'+(S.mode===o.id)+'">'+o.label+'</button>').join('')+
       '</div></div>'+
+    '<div class="tools">'+(typeof PTABLE!=='undefined' ? '<details><summary>Periodic table</summary>'+ptable()+'</details>' : '')+'<details><summary>Reference</summary><div class="refin">'+REFERENCE+'</div></details></div>'+
     '<article class="problem" id="problem"></article>'+
     '<p class="tally" id="tally" role="status"></p>'+
     '</section>';
@@ -119,7 +138,14 @@ function renderPractice(kind){
     else if(act==='next'){ nextProblem(kind); drawProblem(kind,true); }
     else if(act==='levelup'){ setMode(kind, S.mode==='guided' ? 'hint' : 'solo'); const f=$('#problem .pin'); if(f) f.focus(); }
   });
+  if(!S.ex) S.ex=makeExamples(kind);
+  drawExamples(kind);
+  $('#exnew').addEventListener('click',()=>{ const open=[...view.querySelectorAll('.exs details')].map(d=>d.open); S.ex=makeExamples(kind); drawExamples(kind,open); });
+  if($('#only')) $('#only').addEventListener('change',e=>{ S.only=e.target.value; nextProblem(kind); drawProblem(kind,false); });
   drawProblem(kind,false);
+}
+function drawExamples(kind, open){
+  $('#exs').innerHTML=state[kind].ex.map((x,i)=>'<details'+(open&&open[i]?' open':'')+'><summary><span class="exn">'+(i+1)+'</span><span class="exq"><b>'+x.label+'</b><span>'+x.P.question+'</span></span></summary><div class="exbody">'+(x.P.fig||'')+(x.P.facts ? '<p class="facts">'+x.P.facts+'</p>' : '')+x.P.solution.replace('<h3>Worked solution</h3>','')+'</div></details>').join('');
 }
 // Changing the help level keeps whatever the student has already typed.
 function setMode(kind, mode){
@@ -133,12 +159,12 @@ function drawProblem(kind, focus){
   const S=state[kind], P=S.P, multi=P.parts.length>1;
   $('#problem').innerHTML=
     '<p class="sect">'+P.ctx+'</p>'+
-    '<p class="q" id="q" tabindex="-1">'+P.question+'</p>'+(P.facts ? '<p class="facts">'+P.facts+'</p>' : '')+
+    '<p class="q" id="q" tabindex="-1">'+P.question+'</p>'+(P.fig||'')+(P.facts ? '<p class="facts">'+P.facts+'</p>' : '')+
     '<form id="ans" novalidate autocomplete="off">'+
       '<div id="help" aria-live="polite"></div>'+
       (multi ? '<ol class="parts">'+P.parts.map((p,i)=>partHTML(p,i,true)).join('')+'</ol>'+
                '<div class="checkrow"><button class="btn primary" type="submit">Check answers</button></div>'
-             : P.parts[0].type==='choice' ? '<ol class="parts one">'+partHTML(P.parts[0],0,false)+'</ol><div class="checkrow"><button class="btn primary" type="submit">Check answer</button></div>' : partHTML(P.parts[0],0,false))+
+             : P.parts[0].type==='choice'||P.parts[0].type==='eq' ? '<ol class="parts one">'+partHTML(P.parts[0],0,false)+'</ol><div class="checkrow"><button class="btn primary" type="submit">Check answer</button></div>' : partHTML(P.parts[0],0,false))+
     '</form>'+(P.note ? '<p class="entry">'+P.note+'</p>' : '')+
     '<div id="fb" class="fb" role="status" aria-live="polite"></div>'+
     '<div id="sol"></div>'+

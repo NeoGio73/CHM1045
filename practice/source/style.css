@@ -215,3 +215,70 @@ table.ref thead th{background:var(--navy);color:#fff}
 .foot a{color:var(--navy)}
 @media (max-width:560px){.chain{font-size:.95rem;gap:8px 6px}.vis{gap:8px 6px}.chain .grp{gap:6px}.frac>span{padding:3px 5px}.sum td,.sum th{padding-right:8px!important}}
 @media print{.tabs,.modebar,.actions,.skip,.tally{display:none}}
+
+/* Worked examples */
+.exbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:22px}
+.exbar h3,h3.turn{margin:0;font-size:1.25rem}
+h3.turn{margin:34px 0 10px}
+.exnote{margin:2px 0 12px;color:#44546F}
+.exs{border:1px solid #C9DAEC;border-radius:10px;overflow:hidden}
+.exs details+details{border-top:1px solid #C9DAEC}
+.exs summary{display:flex;align-items:flex-start;gap:12px;padding:12px 40px 12px 14px;cursor:pointer;list-style:none;position:relative}
+.exs summary::-webkit-details-marker{display:none}
+.exs summary::after{content:"";position:absolute;right:18px;top:20px;width:9px;height:9px;border:solid #003087;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.exs details[open] summary::after{transform:rotate(-135deg);top:24px}
+.exs summary:hover,.exs details[open] summary{background:#F1F6FC}
+.exs summary:focus-visible{outline:3px solid #003087;outline-offset:-3px}
+.exn{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#EAF3FB;color:#003087;font-weight:700;font-size:.9rem}
+.exq{display:grid;gap:2px;min-width:0}
+.exq>b{color:#003087}
+.exbody{padding:4px 16px 14px 52px}
+.exbody .solution{margin-top:4px}
+.kindbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
+.kindbar label{font-weight:600}
+.kindbar select{font:inherit;color:inherit;max-width:100%;min-height:42px;padding:6px 10px;border:1.5px solid #5F7A9C;border-radius:8px;background:#fff}
+.kindbar select:focus-visible{outline:3px solid #003087;outline-offset:2px}
+@media (max-width:560px){.exbody{padding:4px 12px 12px}.exs summary{padding-left:10px}}
+
+/* Pictures, tables, and longer answers */
+.fig{margin:10px 0 14px;overflow-x:auto}
+.fig svg{display:block;max-width:100%;height:auto;font-family:inherit}
+.figs{display:flex;flex-wrap:wrap;gap:12px}
+.pin.wide{width:min(19rem,100%);text-align:left}
+.rt{display:inline-flex;align-items:stretch}.rs2{font-size:1.5em;line-height:1}.rb{border-top:2px solid currentColor;padding:2px 4px 0;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.par{font-size:1.35em;line-height:1}
+.eqn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-radius:10px;padding:6px 8px;border:1.5px solid transparent}
+.eqn.ok{border-color:#1B7F4B}.eqn.no{border-color:#B3261E}
+.eqt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.eqt .blank{width:3em}
+.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 0 14px}
+.tools details{border:1px solid #C9DAEC;border-radius:8px}
+.tools summary{cursor:pointer;padding:8px 14px;font-weight:600;color:#003087}
+.tools summary:focus-visible{outline:3px solid #003087;outline-offset:2px}
+.refin{padding:0 14px 12px}
+.pt{border-collapse:separate;border-spacing:2px;font-size:.8rem;margin:0 10px 6px}
+.pt td,.pt th{padding:2px 1px;text-align:center;min-width:40px;line-height:1.15}
+.pt th{color:#44546F;font-weight:600;min-width:20px}
+.pt td{border-radius:4px;background:#fff}
+.pt abbr{text-decoration:none;display:block}
+.pt b{display:block;font-size:1.02rem}
+.pt small{display:block;font-size:.7rem;color:#1B2A41}
+.pt td.no{background:none}
+.pt tr.fb:nth-last-child(2) td,.pt tr.fb:nth-last-child(2) th{border-top:8px solid transparent;background-clip:padding-box}
+.k-m{background:#EAF3FB!important}.k-d{background:#E3F2E6!important}.k-n{background:#FFF4CC!important}
+.ptk{margin:0 12px 10px;font-size:.85rem}.ptk span{padding:2px 8px;border-radius:4px;margin-right:4px}
+.k-u{background:#F1F1F1!important}
+table.data{border-collapse:collapse;margin:6px 0;font-size:.95rem}
+table.data th,table.data td{border:1px solid #C9DAEC;padding:5px 10px;text-align:left}
+table.data thead th{background:#EAF3FB}
+.nuc{white-space:nowrap}.nuc .nz{display:inline-flex;flex-direction:column;align-items:flex-end;vertical-align:middle;font-size:.72em;line-height:1.15;margin-right:1px}
+.sup1{font-size:.75em;vertical-align:super;line-height:0}
+.frac .op{margin:0 .3em}.frac .t,.frac .b{white-space:nowrap}
+.cfg sup{font-size:.72em}
+.eqline{display:block;margin:4px 0 14px;padding:10px 14px;border:1.5px solid #C9DAEC;border-radius:10px;background:#fff;font-size:1.05rem;overflow-x:auto}
+.nb{white-space:nowrap}.hess td{white-space:nowrap}
+.exs,.exs details,.exbody,.exq,.tools details{min-width:0}.exq{grid-template-columns:minmax(0,1fr)}
+.exbody .chain,.refin .chain{max-width:100%}
+@media (max-width:560px){table.data{font-size:.85rem}table.data th,table.data td{padding:4px 6px}.solution ol{padding-left:1.1em}.exs summary{padding-right:30px;gap:8px}.exs summary::after{right:12px}.refin{padding:0 8px 10px}.exbody{padding:4px 8px 10px}.solution{padding:12px 10px 4px}table.sum td,table.sum th{padding-left:4px;padding-right:4px}}
+@media (max-width:560px){.qty.lg,.refeq .qty{white-space:normal}.frac .t,.frac .b{white-space:normal}.rt,.rb{min-width:0}}
+.prev{display:inline-block;padding:0 7px;border-radius:6px;background:#EAF3FB;border:1px dashed #003087;color:#003087;font-size:.88em;font-weight:600}

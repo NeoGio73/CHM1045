@@ -22,10 +22,12 @@ for(const f of fs.readdirSync(__dirname).filter(x=>/^ch\d+\.js$/.test(x))){
   <nav aria-label="Sections"><div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div></nav>
   <main><div id="view" role="tabpanel" tabindex="-1"></div></main>
   <noscript><p>These problems need JavaScript turned on.</p></noscript>
-  <footer class="foot"><p>Prof. John Picione. Section numbers follow Burdge and Overby, <i>Chemistry: Atoms First</i>, 5th edition. The problems here are original.</p></footer>
+  <footer class="foot"><p>Prof. John Picione. ${/sec:'\d/.test(js) ? 'Section numbers follow' : 'The chapter follows'} Burdge and Overby, <i>Chemistry: Atoms First</i>, 5th edition. The problems here are original.</p></footer>
 </div>
 <script>
-${js}
+${rd('core.js')}
+${(js.match(/^\/\/ uses: (.*)$/m)||['',''])[1].split(' ').filter(Boolean).map(rd).join('\n')}
+${js.replace(/^'use strict';/,'')}
 ${rd('grade.js').replace(/\n'use strict';/,'')}
 ${rd('page.js')}</script>
 </body>

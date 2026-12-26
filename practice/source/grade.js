@@ -3,7 +3,7 @@
    ============================================================ */
 // Reads what a student typed: 2.50, .25, 1.2e23, 1.2 x 10^23, with or without units after it.
 function parseInput(raw){
-  const s=String(raw).trim().replace(/,/g,'').replace(/[−–]/g,'-');
+  const s=String(raw).trim().replace(/,/g,'').replace(/[−–]/g,'-').replace(/^(\d+)\s*([+-])$/,'$2$1');   // a charge may be typed 2+ or 2-
   const m=s.match(/^([+-]?\s*(?:\d+\.?\d*|\.\d+))(?:\s*(?:[eE]|[xX×*·]\s*10\s*(?:\^|\*\*)?\s*)([+-]?\d+))?/);
   if(!m) return null;
   const mant=m[1].replace(/\s+/g,'');
@@ -29,6 +29,8 @@ function gradePart(part, raw){
     if(raw===part.answer) return {status:'correct'};
     return {status:'wrong', msg:(part.errs && part.errs[raw]) || part.wrong || 'Not quite.'};
   }
+  if(part.type==='text'){ const r=part.accept(String(raw).trim()); return r.ok ? {status:'correct'} : {status:r.inv?'invalid':'wrong', msg:r.msg||part.wrong||'Not quite.'}; }
+  if(part.type==='eq') return gradeEq(part, raw);
   const inp=parseInput(raw);
   if(!inp) return {status:'invalid', msg:'Enter your answer as a number, such as 2.50 or 1.51e-3.'};
   const v=inp.value, ans=part.answer, diff=Math.abs(v-ans);
@@ -52,6 +54,17 @@ function gradePart(part, raw){
     if(Math.round(lg)!==0 && Math.abs(lg-Math.round(lg))<0.005) return {status:'wrong', msg:'The digits are right but the power of ten is off. Check the exponents, and check how you typed the answer.'};
   }
   return {status:'wrong', msg:part.generic};
+}
+// A balanced equation: whole numbers, every element (and the charge) equal on both sides, lowest terms. An empty box counts as 1.
+function gradeEq(part, raw){
+  const c=String(raw).split(',').map(x=>x.trim()===''?1:Number(x)), n=part.left.length;
+  if(c.some(x=>!(x>0)||Math.round(x)!==x)) return {status:'invalid', msg:'Use whole numbers, 1 or larger.'};
+  const T=part.left.concat(part.right), els=[]; T.forEach(t=>{ for(const e in t.a) if(els.indexOf(e)<0) els.push(e); });
+  for(const e of els){ let L=0,R=0; T.forEach((t,j)=>{ const k=(t.a[e]||0)*c[j]; if(j<n) L+=k; else R+=k; });
+    if(L!==R) return {status:'wrong', msg: e==='charge' ? 'The atoms balance, but the charge does not: '+(L>0?'+':'')+L+' on the left and '+(R>0?'+':'')+R+' on the right.' : 'Not balanced yet. Count <b>'+e+'</b>: '+L+' on the left and '+R+' on the right.'}; }
+  const g=c.reduce((a,b)=>{ while(b){ [a,b]=[b,a%b]; } return a; });
+  if(g>1) return {status:'wrong', msg:'It is balanced. Now divide every number by '+g+' to get the smallest whole numbers.'};
+  return {status:'correct'};
 }
 // Significant figure problems: the value and the number of digits both have to be right.
 function gradeStrict(part, inp){

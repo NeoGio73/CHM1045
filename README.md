@@ -13,22 +13,32 @@ Listed in roughly the order the course covers them.
 | Measurement, units, and matter (Ch. 1) | [Chemistry: The Science of Change](https://neogio73.github.io/CHM1045/lectures/ch1/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch1/?view=read) | Interactive lecture slides |
 | Units, temperature, density, significant figures, conversions, and matter (Ch. 1) | [Chapter 1 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch1/) | Practice problems |
 | Atoms, isotopes, the periodic table, and the mole (Ch. 2) | [Atoms and the Periodic Table](https://neogio73.github.io/CHM1045/lectures/ch2/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch2/?view=read) | Interactive lecture slides |
+| Atoms, isotopes, average atomic mass, the periodic table, and the mole (Ch. 2) | [Chapter 2 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch2/) | Practice problems |
 | Light, the Bohr atom, quantum numbers, and orbitals (Ch. 3) | [Quantum Theory and the Electronic Structure of Atoms](https://neogio73.github.io/CHM1045/lectures/ch3/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch3/?view=read) | Interactive lecture slides |
+| Energy, light, photons, the hydrogen atom, matter waves, and quantum numbers (Ch. 3) | [Chapter 3 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch3/) | Practice problems |
 | Electron configurations, effective nuclear charge, and periodic trends (Ch. 4) | [Periodic Trends of the Elements](https://neogio73.github.io/CHM1045/lectures/ch4/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch4/?view=read) | Interactive lecture slides |
+| Electron configurations, effective nuclear charge, periodic trends, and ions (Ch. 4) | [Chapter 4 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch4/) | Practice problems |
 | Ionic bonds, naming compounds, formula mass, and moles (Ch. 5) | [Ionic and Covalent Compounds](https://neogio73.github.io/CHM1045/lectures/ch5/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch5/?view=read) | Interactive lecture slides |
+| Ionic and covalent compounds, naming, percent composition, and molar mass (Ch. 5) | [Chapter 5 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch5/) | Practice problems |
 | Lewis structures, polarity, formal charge, and resonance (Ch. 6) | [Representing Molecules](https://neogio73.github.io/CHM1045/lectures/ch6/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch6/?view=read) | Interactive lecture slides |
+| Electronegativity, Lewis structures, formal charge, and resonance (Ch. 6) | [Chapter 6 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch6/) | Practice problems |
 | VSEPR shapes, polarity, intermolecular forces, hybrid and molecular orbitals (Ch. 7) | [Molecular Geometry, Intermolecular Forces, and Bonding Theories](https://neogio73.github.io/CHM1045/lectures/ch7/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch7/?view=read) | Interactive lecture slides |
+| Molecular shape, polarity, intermolecular forces, hybridization, and molecular orbitals (Ch. 7) | [Chapter 7 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch7/) | Practice problems |
 | Equations, combustion analysis, stoichiometry, limiting reactants and yield (Ch. 8) | [Chemical Reactions](https://neogio73.github.io/CHM1045/lectures/ch8/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch8/?view=read) | Interactive lecture slides |
+| Chemical equations, combustion analysis, stoichiometry, limiting reactants, and yield (Ch. 8) | [Chapter 8 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch8/) | Practice problems |
 | Naming compounds and writing formulas | [Names & Formulas Lab](https://neogio73.github.io/CHM1045/names-formulas-lab.html) | Guided activity |
 | Naming compounds and writing formulas | [Hoth Run](https://neogio73.github.io/CHM1045/hoth-run.html) | Game |
 | Moles, molar mass, and Avogadro's number | [Moles and Molar Mass Study Guide](https://neogio73.github.io/CHM1045/mole-and-molar-mass-study-guide.html) | Study guide |
 | Stoichiometry | [Stoichiometry Study Guide](https://neogio73.github.io/CHM1045/stoichiometry-study-guide.html) | Study guide |
 | Reactions in aqueous solutions | [Reactions in Aqueous Solutions Worksheet](https://neogio73.github.io/CHM1045/aqueous-reactions-worksheet.html) | In-class worksheet |
 | Solutions and titrations | [Solutions and Titrations Study Guide](https://neogio73.github.io/CHM1045/solution-stoichiometry-study-guide.html) | Study guide |
+| Electrolytes, precipitation, acids and bases, redox, molarity, and titrations (Ch. 9) | [Chapter 9 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch9/) | Practice problems |
 | Titration and molar mass | [Molar Mass of an Unknown Acid: Prelab Review](https://neogio73.github.io/CHM1045/molar-mass-acid-prelab/) | Prelab review |
 | Solutions and gases | [Solutions and Gases Study Guide](https://neogio73.github.io/CHM1045/solutions-and-gases-study-guide.html) | Study guide |
 | Gases | [Gases Study Guide](https://neogio73.github.io/CHM1045/gases-study-guide.html) | Study guide |
+| Pressure, the gas laws, gas mixtures, gas stoichiometry, and real gases (Ch. 11) | [Chapter 11 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch11/) | Practice problems |
 | Calorimetry and Hess's law | [Calorimetry and Hess's Law Study Guide](https://neogio73.github.io/CHM1045/calorimetry-and-hess-law-study-guide.html) | Study guide |
+| Heat, work, enthalpy, calorimetry, Hess’s law, and bond enthalpies (Ch. 10) | [Chapter 10 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch10/) | Practice problems |
 | Calorimetry and Hess's law | [Calorimetry and Hess's Law](https://neogio73.github.io/CHM1045/calorimetry-hess-lab/), with its [prelab review](https://neogio73.github.io/CHM1045/calorimetry-hess-lab/prelab/) | Virtual lab |
 | Thermochemistry (Ch. 10) | [Heat of Fusion](https://neogio73.github.io/CHM1045/heat-of-fusion/) | Game (3D, WebGL) |
 | Atomic spectra and the Bohr model | [The Atomic Spectrum of Hydrogen](https://neogio73.github.io/CHM1045/hydrogen-spectrum-lab/), with its [prelab review](https://neogio73.github.io/CHM1045/hydrogen-spectrum-lab/prelab/) | Virtual lab |
@@ -331,7 +341,7 @@ CHM1045/
 │   ├── measurements/, separations/, …   one prelab review in each folder (index.html)
 │   └── source/           text and shared code (node prelabs/source/build.js)
 ├── practice/
-│   ├── ch1/index.html    Chapter 1 practice problems
+│   ├── ch1/ … ch11/      practice problems for each chapter (index.html)
 │   └── source/           problems, page code, tests (node practice/source/build.js, then test.js)
 ├── lewis-manor/
 │   └── index.html        Escape from Lewis Manor
