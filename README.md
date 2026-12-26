@@ -39,6 +39,7 @@ Listed in roughly the order the course covers them.
 | Gases | [Gases Study Guide](https://neogio73.github.io/CHM1045/gases-study-guide.html) | Study guide |
 | Pressure, the gas laws, gas mixtures, gas stoichiometry, and real gases (Ch. 11) | [Chapter 11 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch11/) | Practice problems |
 | Calorimetry and Hess's law | [Calorimetry and Hess's Law Study Guide](https://neogio73.github.io/CHM1045/calorimetry-and-hess-law-study-guide.html) | Study guide |
+| Energy, the first law, enthalpy, calorimetry, Hess’s law, formation and bond enthalpies (Ch. 10) | [Energy Changes in Chemical Reactions](https://neogio73.github.io/CHM1045/lectures/ch10/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch10/?view=read) | Interactive lecture slides |
 | Heat, work, enthalpy, calorimetry, Hess’s law, and bond enthalpies (Ch. 10) | [Chapter 10 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch10/) | Practice problems |
 | Calorimetry and Hess's law | [Calorimetry and Hess's Law](https://neogio73.github.io/CHM1045/calorimetry-hess-lab/), with its [prelab review](https://neogio73.github.io/CHM1045/calorimetry-hess-lab/prelab/) | Virtual lab |
 | Thermochemistry (Ch. 10) | [Heat of Fusion](https://neogio73.github.io/CHM1045/heat-of-fusion/) | Game (3D, WebGL) |

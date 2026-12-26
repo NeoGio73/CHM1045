@@ -13,7 +13,7 @@
     K: ['kelvin', 'kelvins'], '°C': ['degree Celsius', 'degrees Celsius'], '°F': ['degree Fahrenheit', 'degrees Fahrenheit'],
     drops: ['drop', 'drops'], drop: ['drop', 'drops'], pennies: ['penny', 'pennies'], mol: ['mole', 'moles'], mmol: ['millimole', 'millimoles'], M: ['molar', 'molar'], J: ['joule', 'joules'], atoms: ['atom', 'atoms'], atom: ['atom', 'atoms'], amu: ['atomic mass unit', 'atomic mass units'],
     C: ['coulomb', 'coulombs'], V: ['volt', 'volts'], mT: ['millitesla', 'millitesla'], fm: ['femtometer', 'femtometers'],
-    kJ: ['kilojoule', 'kilojoules'], eV: ['electron volt', 'electron volts'], fs: ['femtosecond', 'femtoseconds'], Hz: ['hertz', 'hertz'], photon: ['photon', 'photons'], photons: ['photon', 'photons'],
+    kJ: ['kilojoule', 'kilojoules'], atm: ['atmosphere', 'atmospheres'], 'L·atm': ['liter-atmosphere', 'liter-atmospheres'], 'J/g·°C': ['joule per gram per degree Celsius', 'joules per gram per degree Celsius'], cal: ['calorie', 'calories'], Cal: ['food Calorie', 'food Calories'], eV: ['electron volt', 'electron volts'], fs: ['femtosecond', 'femtoseconds'], Hz: ['hertz', 'hertz'], photon: ['photon', 'photons'], photons: ['photon', 'photons'],
     'J·s': ['joule second', 'joule seconds'], 'kg·m^2/s^2': ['kilogram meter squared per second squared', 'kilogram meters squared per second squared'], 'kg·m^2/s': ['kilogram meter squared per second', 'kilogram meters squared per second'], 'kg·m/s': ['kilogram meter per second', 'kilogram meters per second'], 's^−1': ['per second', 'per second'], 'm^−1': ['per meter', 'per meter']
   };
   const names = {}; // element names by symbol, filled in by elements.js
@@ -46,14 +46,16 @@
   const keys = Object.keys(U).sort((a, b) => b.length - a.length).map(k => k.replace(/[\^]/g, '\\^') + '(?:\\^\\d)?').join('|');
   const Q = new RegExp('(?<![\\d.,\\u0001\\u0002])([\\d.,]*\\d)((?: × 10\\^[−-]?\\d+)?)( ?)((?:' + keys + ')(?:/(?:' + keys + '))?)(?![A-Za-z\\u0001\\u0002])', 'g');
   // [H3O^+] is read "the concentration of H 3, O, plus"
-  const ions = s => String(s).replace(/\[([A-Z][A-Za-z0-9()]*\^\d*[+−])\]/g, 'the concentration of $1');
+  const ions = s => String(s).replace(/(log)?\[([A-Z][A-Za-z0-9()]*\^\d*[+−])\]/g, (w, lg, x, at, all) => (lg ? 'log of ' : at && /\S/.test(all[at - 1]) ? ' ' : '') + 'the concentration of ' + x);
+  // thermochemistry: ΔH°_f is "delta H naught sub f", Σ is "the sum of", q = smΔT is "s m delta T", 3/2 O2 is "three halves O 2"
+  const thermo = s => String(s).replace(/Δ([A-Z])°/g, 'Δ$1\u00a0naught').replace(/_rxn\b/g, '_reaction').replace(/Σ ?/g, 'the sum of ').replace(/\bsmΔT\b/g, 's m ΔT').replace(/(^|[\s(=])−(?=[A-Za-zΔ(])/g, '$1minus ').replace(/\b([3579])\/2(?= [A-Z])/g, (w, d) => ({ 3: 'three', 5: 'five', 7: 'seven', 9: 'nine' })[d] + ' halves');
   function say(s) {
-    return sayF(ions(s))
+    return sayF(thermo(ions(s)))
       // hybrid orbitals: sp^3d is read "s p 3 d"
       .replace(/\bsp(\^[23])?(d(\^2)?)?\b/g, (w, n, d, d2) => 's p' + (n ? ' ' + n[1] : '') + (d ? ' d' : '') + (d2 ? ' 2' : ''))
       // electron configurations: 1s^2 is read "one s two". The mark \u0001 keeps "1 s" from being read as a second
       .replace(/\[([A-Z][a-z])\]/g, (w, x) => (names[x] || x) + ' core ').replace(/(\d)([spdf])\^(\d+) ?(?=\d[spdf]\^)/g, '$1\u0001$2\u0001$3, ').replace(/(\d)([spdf])\^(\d+)/g, '$1\u0001$2\u0001$3')
-      .replace(/\be\^−/g, 'electron').replace(/(?<![A-Za-z0-9])(\d+)?([A-Z][a-z]?)\^(\d*)([+−])(?!\d)(\((?:s|l|g|aq)\))?/g, (w, k, x, n, c, st) => (k ? k + ' ' : '') + (names[x] || x) + (n ? ' ' + n : '') + (c === '+' ? ' plus' : ' minus') + (k && k !== '1' ? ' ions' : ' ion') + (st ? ', ' + { '(s)': 'solid', '(l)': 'liquid', '(g)': 'gas', '(aq)': 'aqueous' }[st] : '')).replace(/(?<![\u0001\u0002])\b([A-Z][a-z]?)\((g|s|l|aq)\)/g, (w, x, st) => names[x] ? names[x].toLowerCase() + '(' + st + ')' : w).replace(/\(g\)/g, ' gas').replace(/(?<=[A-Z0-9+−\u0001\u0002])\((s|l|aq)\)/g, (w, x) => ' ' + { s: 'solid', l: 'liquid', aq: 'aqueous' }[x]).replace(/ → /g, ' gives ').replace(/Z_eff/g, 'Z effective')
+      .replace(/\be\^−/g, 'electron').replace(/(?<![A-Za-z0-9])(\d+)?([A-Z][a-z]?)\^(\d*)([+−])(?!\d)(\((?:s|l|g|aq)\))?/g, (w, k, x, n, c, st) => (k ? k + ' ' : '') + (names[x] || x) + (n ? ' ' + n : '') + (c === '+' ? ' plus' : ' minus') + (k && k !== '1' ? ' ions' : ' ion') + (st ? ', ' + { '(s)': 'solid', '(l)': 'liquid', '(g)': 'gas', '(aq)': 'aqueous' }[st] : '')).replace(/(?<![\u0001\u0002])\b([A-Z][a-z]?)\((g|s|l|aq)\)/g, (w, x, st) => names[x] ? names[x].toLowerCase() + '\u0001(' + st + ')' : w).replace(/\(g\)/g, ' gas').replace(/(?<=[A-Z0-9+−\u0001\u0002])\((s|l|aq)\)/g, (w, x) => ' ' + { s: 'solid', l: 'liquid', aq: 'aqueous' }[x]).replace(/ → /g, ' gives ').replace(/Z_eff/g, 'Z effective')
       .replace(/([\d.,]*\d)((?: × 10\^[−-]?\d+)?) (g|mg|kg|mol|atoms?) ([A-Z][a-z]?)(?![A-Za-z\u0001\u0002])/g, (w, n, e, u, x) => names[x] ? n + e + ' ' + unit(u, n !== '1' || !!e) + ' of ' + names[x] : w)
       .replace(/([\d.,]*\d)((?: × 10\^[−-]?\d+)?) (g|mg|kg|mol) (?=[A-Z][\u0001\u0002]|open\u0001)/g, (w, n, e, u) => n + e + ' ' + unit(u, n !== '1' || !!e) + ' of ')
       .replace(Q, (w, n, e, sp, u) => !sp && (u === 's' || u === 'M') ? w : n + e + ' ' + unit(u, n !== '1' || !!e)) // 2s without a space is an orbital, not two seconds

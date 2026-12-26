@@ -297,3 +297,6 @@ dialog h2{font-size:4.2rem;margin-bottom:2rem}
 .lab fieldset.row{border:0;padding:0;margin:.4rem 0}.lab .chk{display:inline-flex;align-items:center;gap:.7rem;font-weight:600;color:var(--ink);font-size:2.4rem;min-height:4.4rem}.lab .chk input{width:2.8rem;height:2.8rem;accent-color:var(--blue);margin:0}
 .lab .stp{gap:.8rem}.lab .stp .lbl{font-weight:800;min-width:3rem;font-size:2.8rem;color:var(--blue)}.lab .stp output{min-width:5rem;text-align:center;font-size:3.2rem;font-weight:800;color:var(--ink)}.lab .stp button{min-width:5.2rem;text-align:center;font-size:3rem;padding:0}
 .lab .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 2.4rem}.lab .pair input[type=range]{width:100%}
+/* Chapter 10: typed answers in the labs */
+.lab input.num{font:inherit;font-size:2.6rem;font-weight:700;min-height:5.2rem;width:15rem;max-width:100%;padding:.3rem 1rem;border:.2rem solid var(--blue);border-radius:.6rem;color:var(--ink);background:#fff}.lab .unit{font-weight:700;font-size:2.4rem;color:var(--ink)}
+.lab .tight .stp{gap:.5rem}.lab .tight .stp button{min-height:4.4rem;min-width:4.4rem;font-size:3rem}.lab .tight .stp output{font-size:2.8rem;min-width:3.4rem}.lab .tight .stp .lbl{font-size:2.4rem;min-width:5.6rem}.lab .tight legend{font-size:2.3rem}.lab .tight fieldset.row{display:block}
