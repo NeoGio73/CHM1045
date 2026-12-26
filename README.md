@@ -11,6 +11,7 @@ Listed in roughly the order the course covers them.
 | Topic | Activity | Type |
 | --- | --- | --- |
 | Measurement, units, and matter (Ch. 1) | [Chemistry: The Science of Change](https://neogio73.github.io/CHM1045/lectures/ch1/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch1/?view=read) | Interactive lecture slides |
+| Units, temperature, density, significant figures, conversions, and matter (Ch. 1) | [Chapter 1 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch1/) | Practice problems |
 | Atoms, isotopes, the periodic table, and the mole (Ch. 2) | [Atoms and the Periodic Table](https://neogio73.github.io/CHM1045/lectures/ch2/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch2/?view=read) | Interactive lecture slides |
 | Light, the Bohr atom, quantum numbers, and orbitals (Ch. 3) | [Quantum Theory and the Electronic Structure of Atoms](https://neogio73.github.io/CHM1045/lectures/ch3/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch3/?view=read) | Interactive lecture slides |
 | Electron configurations, effective nuclear charge, and periodic trends (Ch. 4) | [Periodic Trends of the Elements](https://neogio73.github.io/CHM1045/lectures/ch4/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch4/?view=read) | Interactive lecture slides |
@@ -302,6 +303,9 @@ CHM1045/
 ├── vsepr-geometry-explorer.html
 ├── molar-mass-acid-prelab/
 │   └── index.html        the prelab review for the titration lab
+├── practice/
+│   ├── ch1/index.html    Chapter 1 practice problems
+│   └── source/           problems, page code, tests (node practice/source/build.js, then test.js)
 ├── lewis-manor/
 │   └── index.html        Escape from Lewis Manor
 ├── hydrogen-spectrum-lab/
