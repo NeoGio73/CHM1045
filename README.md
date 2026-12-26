@@ -32,6 +32,7 @@ Listed in roughly the order the course covers them.
 | Stoichiometry | [Stoichiometry Study Guide](https://neogio73.github.io/CHM1045/stoichiometry-study-guide.html) | Study guide |
 | Reactions in aqueous solutions | [Reactions in Aqueous Solutions Worksheet](https://neogio73.github.io/CHM1045/aqueous-reactions-worksheet.html) | In-class worksheet |
 | Solutions and titrations | [Solutions and Titrations Study Guide](https://neogio73.github.io/CHM1045/solution-stoichiometry-study-guide.html) | Study guide |
+| Electrolytes, precipitation, acids and bases, redox, molarity, pH and titration (Ch. 9) | [Chemical Reactions in Aqueous Solutions](https://neogio73.github.io/CHM1045/lectures/ch9/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch9/?view=read) | Interactive lecture slides |
 | Electrolytes, precipitation, acids and bases, redox, molarity, and titrations (Ch. 9) | [Chapter 9 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch9/) | Practice problems |
 | Titration and molar mass | [Molar Mass of an Unknown Acid: Prelab Review](https://neogio73.github.io/CHM1045/molar-mass-acid-prelab/) | Prelab review |
 | Solutions and gases | [Solutions and Gases Study Guide](https://neogio73.github.io/CHM1045/solutions-and-gases-study-guide.html) | Study guide |
