@@ -285,3 +285,8 @@ dialog h2{font-size:4.2rem;margin-bottom:2rem}
   .choices li{border-color:var(--line)}.lab{border:.3rem solid var(--line);flex:none}.lab.side{height:82rem}
   .bar,.skip,.motion,.join,.only-present,.only-read,footer{display:none!important}.vgrid{grid-template-columns:1fr;flex:none}.why{display:block!important}
 }
+/* Chapter 5: element grid for Lewis symbols, and menus in the labs */
+.lab .ptab{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.6rem;margin:1rem 0}
+.lab .ptab button{padding:.4rem 0;min-width:0;min-height:4.8rem;text-align:center;font-size:2.4rem}
+.lab select{font:inherit;font-size:2.5rem;font-weight:600;min-height:5.2rem;padding:.4rem 1rem;margin-left:.8rem;border:.2rem solid var(--blue);border-radius:.6rem;background:#fff;color:var(--ink);max-width:100%}
+.lab label:has(select){display:inline-flex;flex-wrap:wrap;align-items:center;gap:.6rem;max-width:100%}.lab label select{margin-left:0;min-width:0}

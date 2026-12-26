@@ -22,31 +22,46 @@
     if (!u) return '';
     if (U[u]) return U[u][many ? 1 : 0];
     const el = /^(g|mg|kg|mol|atoms?) ([A-Z][a-z]?)$/.exec(u); if (el && names[el[2]]) return unit(el[1], many) + ' of ' + names[el[2]];
+    const fm = /^(g|mg|kg|mol|atoms?|molecules?|formula units?) (\S+)$/.exec(u); if (fm && sayF(fm[2]) !== fm[2]) return unit(fm[1], many) + ' of ' + sayF(fm[2]).replace(/\u0002/g, ', ').replace(/\u0001/g, ' ');
+    if (/[A-Z][a-z]?\^\d*[+−]/.test(u)) return say(u); // an ion as a unit: Na^+ ion
     if (u.includes('/')) { const [a, b] = u.split('/'); return unit(a, true) + ' per ' + unit(b, false); }
     const [b, p] = u.split('^'), w = U[b]; if (!w) return b;
     const n = many ? w[1] : w[0];
     return p === '2' ? 'square ' + n : p === '3' ? 'cubic ' + n : n;
   }
   const RAISED = /\^(\d+[+−](?!\d)|[−-]?\d+|[+−])/g; // 10^−9, Fe^2+ and e^−
-  const vis = s => esc(s).replace(/ × (?=10\^)/g, '&nbsp;×&nbsp;').replace(RAISED, '<sup>$1</sup>').replace(/_([A-Za-z0-9ℓ∞]+)/g, '<sub>$1</sub>').replace(/<\/sup> (?=[A-Za-zµ°])/g, '</sup>&nbsp;').replace(/(\d) (?=[A-Za-zµ°])/g, '$1&nbsp;').replace(/(\bg|mol|atoms?) (?=[A-Z][a-z]?(?![A-Za-z]))/g, '$1&nbsp;');
+  /* chemical formulas: H2O, Ca3(PO4)2, 5H2O. A token counts only if every symbol in it is a real element and a digit follows
+     a symbol or a closing parenthesis, so words, units and 4s or 10^23 are left alone. Charges still take ^: SO4^2−. */
+  const FORM = /(?<![A-Za-z0-9_^.\/])(\d*)((?:[A-Z][a-z]?\d*|\((?:[A-Z][a-z]?\d*)+\)\d*)+)(\^\d*[+−])?(?![a-z0-9])/g;
+  // without a digit, a token counts only with two or more symbols and a two-letter one (NaCl, KBr), or as a short list (CO, KI, HF, HI),
+  // so SI and OK stay words
+  const isF = f => { const a = f.match(/[A-Z][a-z]?/g); return a.every(x => names[x]) && (/[A-Za-z)]\d/.test(f) || !/[()]/.test(f) && a.length > 1 && (/[a-z]/.test(f) || /^(CO|KI|HF|HI|CN|OH)$/.test(f))); };
+  const subF = s => String(s).replace(FORM, (w, k, f, q) => isF(f) ? k + f.replace(/([A-Za-z)])(\d+)/g, '$1_$2') + (q || '') : w);
+  // spoken: Ca3(PO4)2 is "C A 3, open parenthesis, P O 4, close parenthesis, 2". The mark \u0001 becomes a space at the end,
+  // so the unit rules below do not read "g CO2" as "grams of carbon"
+  const sayF = s => String(s).replace(/([A-Za-z0-9)])·(?=\d*[A-Z][a-z]?\d)/g, '$1 dot ').replace(FORM, (w, k, f, q) => !isF(f) ? w : (k ? k + '\u0002' : '')
+    + f.match(/[A-Z][a-z]?\d*|\(|\)\d*/g).map(t => t === '(' ? 'open parenthesis' : t[0] === ')' ? 'close parenthesis' + (t.length > 1 ? ', ' + t.slice(1) : '') : t.replace(/^([A-Z][a-z]?)(\d*)$/, (u, x, n) => x.toUpperCase().split('').join(' ') + (n ? ' ' + n : ''))).join('\u0002').replace(/ /g, '\u0001')
+    + (q ? '\u0002' + (q.slice(1, -1) ? q.slice(1, -1) + '\u0001' : '') + (q.slice(-1) === '+' ? 'plus' : 'minus') : ''));
+  const vis = s => esc(subF(s)).replace(/ × (?=10\^)/g, '&nbsp;×&nbsp;').replace(RAISED, '<sup>$1</sup>').replace(/_(\d+|[A-Za-zℓ∞][A-Za-z0-9ℓ∞]*)/g, '<sub>$1</sub>').replace(/<\/sup> (?=[A-Za-zµ°])/g, '</sup>&nbsp;').replace(/(\d) (?=[A-Za-zµ°])/g, '$1&nbsp;').replace(/(\bg|mol|atoms?) (?=[A-Z][a-z]?(?![A-Za-z]))/g, '$1&nbsp;');
   const keys = Object.keys(U).sort((a, b) => b.length - a.length).map(k => k.replace(/[\^]/g, '\\^') + '(?:\\^\\d)?').join('|');
-  const Q = new RegExp('([\\d.,]*\\d)((?: × 10\\^[−-]?\\d+)?)( ?)((?:' + keys + ')(?:/(?:' + keys + '))?)(?![A-Za-z])', 'g');
+  const Q = new RegExp('(?<![\\d.,\\u0001\\u0002])([\\d.,]*\\d)((?: × 10\\^[−-]?\\d+)?)( ?)((?:' + keys + ')(?:/(?:' + keys + '))?)(?![A-Za-z])', 'g');
   function say(s) {
-    return String(s)
+    return sayF(s)
       // electron configurations: 1s^2 is read "one s two". The mark \u0001 keeps "1 s" from being read as a second
       .replace(/\[([A-Z][a-z])\]/g, (w, x) => (names[x] || x) + ' core ').replace(/(\d)([spdf])\^(\d+) ?(?=\d[spdf]\^)/g, '$1\u0001$2\u0001$3, ').replace(/(\d)([spdf])\^(\d+)/g, '$1\u0001$2\u0001$3')
-      .replace(/\be\^−/g, 'electron').replace(/\b([A-Z][a-z]?)\^(\d*)([+−])(?!\d)/g, (w, x, n, c) => (names[x] || x) + (n ? ' ' + n : '') + (c === '+' ? ' plus' : ' minus') + ' ion').replace(/\(g\)/g, ' gas').replace(/ → /g, ' gives ').replace(/Z_eff/g, 'Z effective')
-      .replace(/([\d.,]*\d)((?: × 10\^[−-]?\d+)?) (g|mg|kg|mol|atoms?) ([A-Z][a-z]?)(?![A-Za-z])/g, (w, n, e, u, x) => names[x] ? n + e + ' ' + unit(u, n !== '1' || !!e) + ' of ' + names[x] : w)
+      .replace(/\be\^−/g, 'electron').replace(/\b([A-Z][a-z]?)\^(\d*)([+−])(?!\d)/g, (w, x, n, c) => (names[x] || x) + (n ? ' ' + n : '') + (c === '+' ? ' plus' : ' minus') + ' ion').replace(/\b([A-Z][a-z]?)\((g|s|l|aq)\)/g, (w, x, st) => names[x] ? names[x].toLowerCase() + '(' + st + ')' : w).replace(/\(g\)/g, ' gas').replace(/(?<=[A-Z0-9+−\u0001\u0002])\((s|l|aq)\)/g, (w, x) => ' ' + { s: 'solid', l: 'liquid', aq: 'aqueous' }[x]).replace(/ → /g, ' gives ').replace(/Z_eff/g, 'Z effective')
+      .replace(/([\d.,]*\d)((?: × 10\^[−-]?\d+)?) (g|mg|kg|mol|atoms?) ([A-Z][a-z]?)(?![A-Za-z\u0001\u0002])/g, (w, n, e, u, x) => names[x] ? n + e + ' ' + unit(u, n !== '1' || !!e) + ' of ' + names[x] : w)
+      .replace(/([\d.,]*\d)((?: × 10\^[−-]?\d+)?) (g|mg|kg|mol) (?=[A-Z][\u0001\u0002]|open\u0001)/g, (w, n, e, u) => n + e + ' ' + unit(u, n !== '1' || !!e) + ' of ')
       .replace(Q, (w, n, e, sp, u) => !sp && u === 's' ? w : n + e + ' ' + unit(u, n !== '1' || !!e)) // 2s without a space is an orbital, not two seconds
       .replace(new RegExp('(^|[\\s(])((?:' + keys + ')/(?:' + keys + ')|(?:cm|m|dm|mm|ft|in)\\^[23])(?![A-Za-z])', 'g'), (_, a, u) => a + unit(u, true))
-      .replace(/_([A-Za-z0-9ℓ∞]+)/g, ' sub $1').replace(/λ/g, ' lambda ').replace(/ν/g, ' nu ').replace(/ψ/g, ' psi ').replace(/Δ/g, ' delta ').replace(/ℓ/g, 'l').replace(/π/g, ' pi ').replace(/½/g, ' one half ').replace(/∞/g, 'infinity').replace(/ ∝ /g, ' is proportional to ').replace(/ ≥ /g, ' is at least ').replace(/ ≠ /g, ' is not equal to ').replace(/·/g, ' ')
+      .replace(/([A-Z])\^(\d*)([+−])(?!\d)/g, (w, x, n, c) => x + ' ' + (n ? n + ' ' : '') + (c === '+' ? 'plus' : 'minus')).replace(/(\d) \^(\d*)([+−])(?!\d)/g, (w, d, n, c) => d + ', ' + (n ? n + ' ' : '') + (c === '+' ? 'plus' : 'minus')).replace(/_(\d+|[A-Za-zℓ∞][A-Za-z0-9ℓ∞]*)/g, ' sub $1').replace(/λ/g, ' lambda ').replace(/ν/g, ' nu ').replace(/ψ/g, ' psi ').replace(/Δ/g, ' delta ').replace(/ℓ/g, 'l').replace(/π/g, ' pi ').replace(/½/g, ' one half ').replace(/∞/g, 'infinity').replace(/ ∝ /g, ' is proportional to ').replace(/ ≥ /g, ' is at least ').replace(/ ≠ /g, ' is not equal to ').replace(/·/g, ' ')
       .replace(/10\^[−-](\d+)/g, '10 to the minus $1').replace(/10\^(\d+)/g, '10 to the $1')
       .replace(/\^2/g, ' squared').replace(/\^3/g, ' cubed')
       .replace(/(^|[\s(])[−-](?=\d)/g, '$1minus ').replace(/(^|[\s(])\+(?=\d)/g, '$1plus ')
       .replace(/ × /g, ' times ').replace(/ ÷ /g, ' divided by ').replace(/ = /g, ' equals ').replace(/^= /, 'equals ').replace(/ ≈ /g, ' is about ')
-      .replace(/ \+ /g, ' plus ').replace(/ [−] /g, ' minus ').replace(/ > /g, ' is greater than ').replace(/ < /g, ' is less than ').replace(/σ/g, ' sigma ').replace(/\u0001/g, ' ').replace(/ core (?=[,.]|$)/g, ' core').replace(/(\S) {2,}(?=\S)/g, '$1 ').replace(/^ (?=(lambda|nu|psi|delta|one half))/, '');
+      .replace(/ \+ /g, ' plus ').replace(/ [−] /g, ' minus ').replace(/ > /g, ' is greater than ').replace(/ < /g, ' is less than ').replace(/σ/g, ' sigma ').replace(/\u0002/g, ', ').replace(/\u0001/g, ' ').replace(/ core (?=[,.]|$)/g, ' core').replace(/(\S) {2,}(?=\S)/g, '$1 ').replace(/^ (?=(lambda|nu|psi|delta|one half))/, '').replace(/ ion (ions?)\b/g, ' $1');
   }
-  const N = s => /[\^×÷=−±<>λνψΔσℓπ∝∞_]|\[[A-Z][a-z]\]/.test(s) || s.search(Q) >= 0
+  const N = s => /[\^×÷=−±<>λνψΔσℓπ∝∞_]|\[[A-Z][a-z]\]/.test(s) || sayF(s) !== String(s) || s.search(Q) >= 0
     ? '<span class="m"><span aria-hidden="true">' + vis(s) + '</span><span class="sr">' + esc(say(s)) + '</span></span>' : esc(s);
 
   // token: {t:'12', u:'in', x:1 (cancelled), c:1 (shown cubed, as in (2.54 cm)^3)}
@@ -69,7 +84,7 @@
       } else if (p.ans) { v += '<span class="ans' + (o.step ? ' step' : '') + '"><span class="op">=</span> ' + vis(p.ans) + '</span>'; a.push('equals ' + say(p.ans)); }
       else { v += tok(p); a.push(sayTok(p)); (p.us || []).forEach(([u, x]) => x && !cut.includes(unit(u, true)) && cut.push(unit(u, true))); if (p.x && !cut.includes(unit(p.u, true))) cut.push(unit(p.u, true)); }
     }
-    return '<div class="eq' + (o.cls ? ' ' + o.cls : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + '><span class="eqv" aria-hidden="true">' + v + '</span><span class="sr">' + esc(a.join(' ') + '.' + (cut.length ? ' Units that cancel: ' + cut.join(', ') + '.' : '')) + '</span></div>';
+    return '<div class="eq' + (o.cls ? ' ' + o.cls : '') + '"' + (o.id ? ' id="' + o.id + '"' : '') + '><span class="eqv" aria-hidden="true">' + v + '</span><span class="sr">' + esc(a.join(' ') + '.' + (cut.length ? ' Units that cancel: ' + cut.join('; ') + '.' : '')) + '</span></div>';
   }
   /* a nuclear symbol such as carbon-14: mass number over atomic number, then the symbol */
   const nuc = (A, Z, X) => '<span class="m"><span class="nuc" aria-hidden="true"><span class="az"><span>' + A + '</span><span>' + (Z || '&nbsp;') + '</span></span>' + X + '</span><span class="sr">' + (names[X] || X) + (A === 'A' ? '' : '-' + A) + (Z && A !== 'A' ? ', atomic number ' + Z : '') + '</span></span>';
@@ -83,7 +98,7 @@
   }
   const uni = s => s.replace(RAISED, (_, d) => [...d].map(c => SUP[c]).join(''));
   /* the same marks inside a drawing, as raised and lowered pieces of SVG text at font size z */
-  const pw = (s, z) => { let o = '', at = 0; for (const p of String(s).split(/(\^\d+[+−](?!\d)|\^[−-]?\d+|\^[+−]|_[A-Za-zℓ0-9]+)/)) { if (!p) continue; const k = p[0] === '^' ? -.36 * z : p[0] === '_' ? .22 * z : 0, d = k - at; at = k; o += d || k ? '<tspan dy="' + d + '"' + (k ? ' font-size="' + .68 * z + '"' : '') + '>' + (k ? p.slice(1) : p) + '</tspan>' : p; } return o; };
+  const pw = (s, z) => { let o = '', at = 0; for (const p of subF(s).split(/(\^\d+[+−](?!\d)|\^[−-]?\d+|\^[+−]|_\d+|_[A-Za-zℓ][A-Za-zℓ0-9]*)/)) { if (!p) continue; const k = p[0] === '^' ? -.36 * z : p[0] === '_' ? .22 * z : 0, d = k - at; at = k; o += d || k ? '<tspan dy="' + d + '"' + (k ? ' font-size="' + .68 * z + '"' : '') + '>' + (k ? p.slice(1) : p) + '</tspan>' : p; } return o; };
   const api = { pw, N, EQ, say, vis, unit, sig, esc, uni, U, names, nuc };
   if (typeof module !== 'undefined') module.exports = api; else g.M = api;
 })(typeof window !== 'undefined' ? window : globalThis);

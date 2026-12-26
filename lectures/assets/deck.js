@@ -1,6 +1,8 @@
 /* Slide engine: presenting view, reading view, votes, timer, presenter notes. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const txt = el => { const c = el.cloneNode(true); c.querySelectorAll('.sr').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); }; // visible text, without the spoken copy of math
+  const spk = el => { const c = el.cloneNode(true); c.querySelectorAll('[aria-hidden="true"]').forEach(x => x.remove()); c.querySelectorAll('th,td').forEach(x => x.append(', ')); return c.textContent.replace(/\s+/g, ' ').replace(/[,\s]+$/, '').trim(); }; // what a screen reader would say
   const root = document.documentElement, body = document.body, slides = $$('.slide');
   const L = window.Live, M = window.M, POLLS = JSON.parse($('#polls').textContent);
   const say = t => { const r = $('#say'); r.textContent = ''; setTimeout(() => r.textContent = t, 60); };
@@ -109,13 +111,13 @@
       if (!o.quiet) $('h1,h2', s).focus({ preventScroll: true });
     } else if (!o.quiet) { s.scrollIntoView(); $('h1,h2', s).focus({ preventScroll: true }); }
     $('#pos').textContent = (i + 1) + ' of ' + slides.length;
-    document.title = (i ? $('h1,h2', s).textContent + ' | ' : '') + body.dataset.title;
+    document.title = (i ? txt($('h1,h2', s)) + ' | ' : '') + body.dataset.title;
     try { history.replaceState(null, '', '#' + s.id); } catch { }
     tell();
   }
   function next() {
     const s = slides[cur], st = steps(s).find(x => !x.classList.contains('on'));
-    if (st) { setStep(st, true); const t = st.dataset.say || (st.matches('.ans') ? '' : (st.closest('tr') || st).innerText); if (t) say(t.slice(0, 600)); if (st.matches('.ans')) say((st.closest('.eq') ? $('.sr', st.closest('.eq')) : st).textContent); return tell(); }
+    if (st) { setStep(st, true); const t = st.dataset.say || (st.matches('.ans') ? '' : spk(st.closest('tr') || st)); if (t) say(t.slice(0, 600)); if (st.matches('.ans')) say((st.closest('.eq') ? $('.sr', st.closest('.eq')) : st).textContent); return tell(); }
     if (polls.get(s)?.advance()) return tell();
     if (cur < slides.length - 1) go(cur + 1);
   }
@@ -157,7 +159,7 @@
   $('#print').onclick = () => print();
   $('#full').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen().catch(() => say('Full screen is not available here.')); } catch { say('Full screen is not available here.'); } };
   const toc = $('#toc'); $('#menu').onclick = () => {
-    $('.toc', toc).innerHTML = slides.map((s, i) => '<li><button type="button" data-i="' + i + '"' + (i === cur ? ' aria-current="true"' : '') + '>' + (i + 1) + '. ' + M.esc($('h1,h2', s).textContent) + ({ vote: ' (vote)', live: ' (live lab)' }[s.dataset.kind] || '') + '</button></li>').join(''); toc.showModal(); $('[aria-current]', toc)?.focus();
+    $('.toc', toc).innerHTML = slides.map((s, i) => '<li><button type="button" data-i="' + i + '"' + (i === cur ? ' aria-current="true"' : '') + '>' + (i + 1) + '. ' + $('h1,h2', s).innerHTML.replace(/<br\s*\/?>/g, ' ') + ({ vote: ' (vote)', live: ' (live lab)' }[s.dataset.kind] || '') + '</button></li>').join(''); toc.showModal(); $('[aria-current]', toc)?.focus();
   };
   toc.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { toc.close(); go(+b.dataset.i); } });
   $$('dialog [data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
@@ -184,7 +186,7 @@
 
   /* ---------- presenter window ---------- */
   const ch = 'BroadcastChannel' in window ? new BroadcastChannel('lecture-' + body.dataset.deck) : null;
-  function tell() { const s = slides[cur], n = slides[cur + 1]; ch?.postMessage({ pos: (cur + 1) + ' of ' + slides.length, title: $('h1,h2', s).textContent, notes: $('template.notes', s)?.innerHTML || '', next: n ? $('h1,h2', n).textContent : 'Last slide', steps: steps(s).filter(x => !x.classList.contains('on')).length }); }
+  function tell() { const s = slides[cur], n = slides[cur + 1]; ch?.postMessage({ pos: (cur + 1) + ' of ' + slides.length, title: txt($('h1,h2', s)), notes: $('template.notes', s)?.innerHTML || '', next: n ? $('h1,h2', n).textContent : 'Last slide', steps: steps(s).filter(x => !x.classList.contains('on')).length }); }
   if (ch) ch.onmessage = e => { if (e.data === 'next') next(); else if (e.data === 'prev') prev(); else if (e.data === 'hello') tell(); };
   $('#notes').onclick = () => { const w = window.open('../presenter.html?d=' + body.dataset.deck, 'notes', 'width=760,height=820'); if (!w) say('The notes window was blocked. Allow pop-ups for this site.'); };
 
