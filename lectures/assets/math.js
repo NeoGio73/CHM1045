@@ -39,19 +39,19 @@
   const subF = s => String(s).replace(FORM, (w, k, f, q) => isF(f) ? k + f.replace(/([A-Za-z)])(\d+)/g, '$1_$2') + (q || '') : w);
   // spoken: Ca3(PO4)2 is "C A 3, open parenthesis, P O 4, close parenthesis, 2". The mark \u0001 becomes a space at the end,
   // so the unit rules below do not read "g CO2" as "grams of carbon"
-  const sayF = s => String(s).replace(/([A-Za-z0-9)])·(?=\d*[A-Z][a-z]?\d)/g, '$1 dot ').replace(FORM, (w, k, f, q) => !isF(f) ? w : (k ? k + '\u0002' : '')
+  const sayF = s => String(s).replace(/([A-Za-z0-9)])·(?=\d*[A-Z][a-z]?\d)/g, '$1 dot ').replace(FORM, (w, k, f, q, at, all) => /→/.test(all) && !q && /^[A-Z][a-z]?$/.test(f) && names[f] && (k || /^\s*(\((s|l|g|aq)\)|\+|→)/.test(all.slice(at + w.length)) || /(\+|→)\s*$/.test(all.slice(0, at))) ? (k ? k + ' ' : '') + names[f].toLowerCase() + '\u0001' : !(isF(f) || /→/.test(all) && !/[()]/.test(f) && f.match(/[A-Z][a-z]?/g).length > 1 && f.match(/[A-Z][a-z]?/g).every(x => names[x]) && (k || /^\s*(\((s|l|g|aq)\)|\+|→)/.test(all.slice(at + w.length)) || /(\+|→)\s*$/.test(all.slice(0, at)))) ? w : (k ? k + '\u0002' : '')
     + f.match(/[A-Z][a-z]?\d*|\(|\)\d*/g).map(t => t === '(' ? 'open parenthesis' : t[0] === ')' ? 'close parenthesis' + (t.length > 1 ? ', ' + t.slice(1) : '') : t.replace(/^([A-Z][a-z]?)(\d*)$/, (u, x, n) => x.toUpperCase().split('').join(' ') + (n ? ' ' + n : ''))).join('\u0002').replace(/ /g, '\u0001')
     + (q ? '\u0002' + (q.slice(1, -1) ? q.slice(1, -1) + '\u0001' : '') + (q.slice(-1) === '+' ? 'plus' : 'minus') : ''));
   const vis = s => esc(subF(s)).replace(/ × (?=10\^)/g, '&nbsp;×&nbsp;').replace(RAISED, '<sup>$1</sup>').replace(/_(\d+[a-z](?![A-Za-z])|\d+|[A-Za-zℓ∞][A-Za-z0-9ℓ∞]*)/g, '<sub>$1</sub>').replace(/<\/sup> (?=[A-Za-zµ°])/g, '</sup>&nbsp;').replace(/(\d) (?=[A-Za-zµ°])/g, '$1&nbsp;').replace(/(\bg|mol|atoms?) (?=[A-Z][a-z]?(?![A-Za-z]))/g, '$1&nbsp;');
   const keys = Object.keys(U).sort((a, b) => b.length - a.length).map(k => k.replace(/[\^]/g, '\\^') + '(?:\\^\\d)?').join('|');
-  const Q = new RegExp('(?<![\\d.,\\u0001\\u0002])([\\d.,]*\\d)((?: × 10\\^[−-]?\\d+)?)( ?)((?:' + keys + ')(?:/(?:' + keys + '))?)(?![A-Za-z])', 'g');
+  const Q = new RegExp('(?<![\\d.,\\u0001\\u0002])([\\d.,]*\\d)((?: × 10\\^[−-]?\\d+)?)( ?)((?:' + keys + ')(?:/(?:' + keys + '))?)(?![A-Za-z\\u0001\\u0002])', 'g');
   function say(s) {
     return sayF(s)
       // hybrid orbitals: sp^3d is read "s p 3 d"
       .replace(/\bsp(\^[23])?(d(\^2)?)?\b/g, (w, n, d, d2) => 's p' + (n ? ' ' + n[1] : '') + (d ? ' d' : '') + (d2 ? ' 2' : ''))
       // electron configurations: 1s^2 is read "one s two". The mark \u0001 keeps "1 s" from being read as a second
       .replace(/\[([A-Z][a-z])\]/g, (w, x) => (names[x] || x) + ' core ').replace(/(\d)([spdf])\^(\d+) ?(?=\d[spdf]\^)/g, '$1\u0001$2\u0001$3, ').replace(/(\d)([spdf])\^(\d+)/g, '$1\u0001$2\u0001$3')
-      .replace(/\be\^−/g, 'electron').replace(/\b([A-Z][a-z]?)\^(\d*)([+−])(?!\d)/g, (w, x, n, c) => (names[x] || x) + (n ? ' ' + n : '') + (c === '+' ? ' plus' : ' minus') + ' ion').replace(/\b([A-Z][a-z]?)\((g|s|l|aq)\)/g, (w, x, st) => names[x] ? names[x].toLowerCase() + '(' + st + ')' : w).replace(/\(g\)/g, ' gas').replace(/(?<=[A-Z0-9+−\u0001\u0002])\((s|l|aq)\)/g, (w, x) => ' ' + { s: 'solid', l: 'liquid', aq: 'aqueous' }[x]).replace(/ → /g, ' gives ').replace(/Z_eff/g, 'Z effective')
+      .replace(/\be\^−/g, 'electron').replace(/\b([A-Z][a-z]?)\^(\d*)([+−])(?!\d)/g, (w, x, n, c) => (names[x] || x) + (n ? ' ' + n : '') + (c === '+' ? ' plus' : ' minus') + ' ion').replace(/(?<![\u0001\u0002])\b([A-Z][a-z]?)\((g|s|l|aq)\)/g, (w, x, st) => names[x] ? names[x].toLowerCase() + '(' + st + ')' : w).replace(/\(g\)/g, ' gas').replace(/(?<=[A-Z0-9+−\u0001\u0002])\((s|l|aq)\)/g, (w, x) => ' ' + { s: 'solid', l: 'liquid', aq: 'aqueous' }[x]).replace(/ → /g, ' gives ').replace(/Z_eff/g, 'Z effective')
       .replace(/([\d.,]*\d)((?: × 10\^[−-]?\d+)?) (g|mg|kg|mol|atoms?) ([A-Z][a-z]?)(?![A-Za-z\u0001\u0002])/g, (w, n, e, u, x) => names[x] ? n + e + ' ' + unit(u, n !== '1' || !!e) + ' of ' + names[x] : w)
       .replace(/([\d.,]*\d)((?: × 10\^[−-]?\d+)?) (g|mg|kg|mol) (?=[A-Z][\u0001\u0002]|open\u0001)/g, (w, n, e, u) => n + e + ' ' + unit(u, n !== '1' || !!e) + ' of ')
       .replace(Q, (w, n, e, sp, u) => !sp && u === 's' ? w : n + e + ' ' + unit(u, n !== '1' || !!e)) // 2s without a space is an orbital, not two seconds
