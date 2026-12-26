@@ -1,0 +1,174 @@
+lab: Preparation and Analysis of a Purple Nickel Compound
+title: Three measurements, one formula
+dek: About 40 minutes. This is the biggest lab of the semester, and it uses almost everything you have learned. See how three separate analyses fit together, practice each calculation on a different compound, and check yourself.
+madeup: Every worked example here uses a **copper** compound with invented data. The method is the same as in your lab. The nickel formula is yours to find.
+before: **Before the lab:** review the Beer’s law and titration pages. Make a separate page in your notebook for each analysis: chloride, nickel, and ammonia.
+credit: A review for the lab “Preparation and Analysis of a Purple Nickel Compound” in the CHM 2045C laboratory manual. The copper data are invented. Molar masses are from standard atomic weights.
+
+@@ why | Why we do this lab
+
+You will mix a green solution with ammonia and get purple crystals. Something new has formed. But what is it? You know only that it contains nickel, ammonia, and chloride: [[Ni]]<sub>x</sub>[[(NH3)]]<sub>y</sub>[[Cl]]<sub>z</sub>. The numbers x, y, and z are missing.
+
+No single test can find all three. So you will divide your crystals and analyze them in three ways. Each way gives you **one percentage**, and three percentages give you a formula. This is how new compounds really are identified.
+
+<div class="figbox" id="f-map"></div>
+
+<div class="parts"><div class="part-card"><div id="f1"></div><h3>Chloride · Weigh it</h3><p>Turn all of the chloride into solid AgCl, and weigh that.</p><p class="gives">Day 1. Gives: % [[Cl^-]].</p></div><div class="part-card" style="--c:#1B7A40"><div id="f2"></div><h3>Nickel · Measure its color</h3><p>Dissolve the crystals and read the absorbance against three standards.</p><p class="gives">Day 2. Gives: % [[Ni^2+]].</p></div><div class="part-card" style="--c:#C79B00"><div id="f3"></div><h3>Ammonia · Titrate it</h3><p>Add too much acid, and find out how much was left over.</p><p class="gives">Day 2. Gives: % [[NH3]].</p></div></div>
+
+@@ make | Making the crystals
+
+Ammonia has a lone pair of electrons. It can offer that pair to a metal ion, and several ammonia molecules can gather around one ion. The color changes because the metal ion now has different neighbors.
+
+- **Water first, then ammonia.** The nickel salt must be completely dissolved, or lumps of the green starting material will hide inside your purple crystals.
+- **Cold makes crystals.** An ice bath lowers the solubility.
+- **Ethanol pushes them out.** An ionic compound dissolves in water much better than in ethanol. Adding ethanol makes the mixture a worse solvent, and more crystals fall out.
+- **Rinse with ethanol, then acetone**, never with water. Water would dissolve your product. Acetone evaporates fast, so the crystals dry in minutes.
+
+@@ cl | Chloride: by mass
+
+Silver ions and chloride ions form a solid that hardly dissolves at all.
+
+{{rxn: Ag^+(aq) + Cl^-(aq) -> AgCl(s)}}
+
+Every chloride ion in your sample ends up in the solid, **as long as you add more than enough silver**.
+
+<div class="demo"><h3>Try it: how much silver is enough?</h3><div class="demo-grid"><div class="graph-box" id="ag-g"></div><div><p class="soft">This made-up sample holds 1.00 mmol of chloride. The silver nitrate is 0.25 M.</p><div id="ag-c"></div><div id="ag-r"></div><p class="look" id="ag-say" role="status"></p></div></div></div>
+
+**Why nitric acid?** Your sample contains ammonia, and ammonia holds on to silver ions and keeps some of the AgCl dissolved. Acid turns the [[NH3]] into [[NH4^+]], which has no lone pair left to share.
+
+<div class="worked"><h3>Worked example: chloride in the copper compound</h3><p>A 0.1042 g sample gives 0.1468 g of dry AgCl (143.32 g/mol).</p><p class="da-label">1. Mass of chloride</p>{{da: 0.1468 ~g AgCl~ | 1 ~mol AgCl~ // 143.32 ~g AgCl~ | 1 ~mol Cl⁻~ // 1 ~mol AgCl~ | 35.45 g Cl⁻ // 1 ~mol Cl⁻~ => 0.03631 g Cl⁻}}<p class="da-label">2. Percent chloride</p>{{da: 0.03631 ~g~ Cl⁻ // 0.1042 ~g~ sample | 100% => 34.85% Cl⁻}}</div>
+
+<div id="p1"></div>
+
+@@ ni | Nickel: by color
+
+This is the Beer’s law lab again. Three standards give a straight line, and the line turns the absorbance of your sample into a concentration. Two of the standards are labeled with a dilution factor, so calculate their concentrations before you plot.
+
+Why dissolve the crystals in **sulfuric acid** instead of water? In water, the ammonia would still be attached and the solution would have a different color from the standards. The acid pulls the ammonia away. What is left is the plain nickel ion in water, the same thing that is in the standards. **You can compare colors only if the colored thing is the same.**
+
+<div class="worked"><h3>Worked example: copper in the copper compound</h3><p>1.1254 g is dissolved and diluted to 100.0 mL. The calibration line gives a concentration of 0.0552 M [[Cu^2+]].</p><p class="da-label">1. Moles of copper in the flask</p>{{da: 0.0552 mol Cu²⁺ // 1 ~L~ | 0.1000 ~L~ => 0.00552 mol Cu²⁺}}<p class="da-label">2. Mass of copper</p>{{da: 0.00552 ~mol Cu²⁺~ | 63.55 g Cu²⁺ // 1 ~mol Cu²⁺~ => 0.351 g Cu²⁺}}<p class="da-label">3. Percent copper</p>{{da: 0.351 ~g~ Cu²⁺ // 1.1254 ~g~ sample | 100% => 31.2% Cu²⁺}}</div>
+
+You weigh a new sample for each analysis. Always divide by the mass of **that** sample, not by the total mass of your product.
+
+@@ nh | Ammonia: by back-titration
+
+Ammonia escapes into the air. If you tried to titrate it directly, some would be gone before you finished. So you trap it all at once with a **measured excess** of acid. Then you titrate the acid that is **left over**.
+
+{{rxn: NH3 + HCl -> NH4Cl ;; the acid that the ammonia used}}
+{{rxn: HCl + NaOH -> NaCl + H2O ;; the acid that was left over}}
+{{eq: mol NH<sub>3</sub> = mol HCl added − mol NaOH used}}
+
+Think of paying with a $20 bill. If you get $6 back, you know that the lunch cost $14, even though nobody told you the price.
+
+<div class="demo"><h3>Try it: read the leftover</h3><div class="art" id="bt-art"></div><div class="demo-grid"><div><div id="bt-c"></div></div><div id="bt-r"></div></div><p class="look" id="bt-say" role="status"></p></div>
+
+<div class="worked"><h3>Worked example: ammonia in the copper compound</h3><p>A 0.2036 g sample is treated with 35.12 mL of 0.1504 M HCl. The excess acid takes 12.46 mL of 0.1012 M NaOH.</p>
+<p class="da-label">1. Moles of HCl added</p>{{da: 35.12 ~mL~ | 1 ~L~ // 1000 ~mL~ | 0.1504 mol HCl // 1 ~L~ => 0.005282 mol HCl}}
+<p class="da-label">2. Moles of HCl left over, which is the moles of NaOH</p>{{da: 12.46 ~mL~ | 1 ~L~ // 1000 ~mL~ | 0.1012 mol NaOH // 1 ~L~ => 0.001261 mol NaOH}}
+<p class="da-label">3. Moles of ammonia</p><p class="sub">0.005282 mol − 0.001261 mol = <span class="ans">0.004021 mol NH₃</span></p>
+<p class="da-label">4. Percent ammonia</p>{{da: 0.004021 ~mol NH₃~ | 17.03 g NH₃ // 1 ~mol NH₃~ => 0.06848 g NH₃}}{{da: 0.06848 ~g~ NH₃ // 0.2036 ~g~ sample | 100% => 33.63% NH₃}}</div>
+
+<div id="p2"></div>
+
+@@ formula | Three percentages, one formula
+
+First add them up. **They should come to about 100%.** If they do not, one of the analyses went wrong, and you should find out which before you go on.
+
+<div class="worked"><h3>Worked example: the copper compound</h3><p class="sub">31.2% + 33.63% + 34.85% = 99.7%. Close enough.</p><p class="da-label">1. Pretend that you have 100 g, so that percent becomes grams. Then find moles.</p>{{da: 31.2 ~g Cu²⁺~ | 1 mol Cu²⁺ // 63.55 ~g Cu²⁺~ => 0.491 mol Cu²⁺}}{{da: 33.63 ~g NH₃~ | 1 mol NH₃ // 17.03 ~g NH₃~ => 1.975 mol NH₃}}{{da: 34.85 ~g Cl⁻~ | 1 mol Cl⁻ // 35.45 ~g Cl⁻~ => 0.983 mol Cl⁻}}<p class="da-label">2. Divide each one by the smallest, 0.491 mol</p>{{da: 1.975 mol NH₃ // 0.491 mol Cu²⁺ => 4.02 NH₃ for each Cu²⁺}}{{da: 0.983 mol Cl⁻ // 0.491 mol Cu²⁺ => 2.00 Cl⁻ for each Cu²⁺}}<p class="da-note">The formula is <strong>Cu(NH₃)₄Cl₂</strong>. Check the charges: one [[Cu^2+]] and two [[Cl^-]] add up to zero. Ammonia is neutral, so it does not count.</p></div>
+
+The **charge check** is powerful. The metal ion in your lab is [[Ni^2+]]. That fixes the ratio of chloride to nickel before you do any arithmetic, and it tells you at once if your chloride result makes sense.
+
+<div id="p3"></div>
+
+### Then the yield
+
+Write the balanced equation, and find out which reactant was **limiting**. The nickel salt is a hydrate, so its water counts in the molar mass and comes out as a product.
+
+<div class="worked"><h3>Worked example: which one runs out?</h3>{{rxn: CuCl2 * 2 H2O + 4 NH3 -> Cu(NH3)4Cl2 + 2 H2O}}<p>4.000 g of the copper salt (170.48 g/mol) is mixed with 10.00 mL of 15 M [[NH3]].</p>{{da: 4.000 ~g salt~ | 1 ~mol salt~ // 170.48 ~g salt~ | 1 mol product // 1 ~mol salt~ => 0.02346 mol product}}{{da: 0.01000 ~L~ | 15 ~mol NH₃~ // 1 ~L~ | 1 mol product // 4 ~mol NH₃~ => 0.0375 mol product}}<p class="da-note">The salt makes less product, so the salt is limiting. Use it to find the theoretical yield.</p>{{da: 0.02346 ~mol product~ | 202.57 g product // 1 ~mol product~ => 4.752 g product}}</div>
+
+@@ wrong | What went wrong?
+
+<div class="demo"><h3>Try it: one mistake at a time</h3><p class="soft">These are the true percentages for the made-up copper compound. Choose a mistake and watch which number moves.</p><div id="wr-c"></div><div class="table-wrap" id="wr-t"></div><p class="look" id="wr-say" role="status"></p></div>
+
+@@ bench | At the bench
+
+- **15 M ammonia is choking and burns.** Keep it in the hood, and keep your face out of the vapor. Goggles and gloves the whole time.
+- **Ethanol and acetone burn.** Turn hot plates off and move them away before you rinse.
+- **Silver nitrate** stains skin and clothes. Wear gloves, and use the waste container.
+- **Clamp the side-arm flask**, and turn the vacuum on **before** you pour.
+- **Decant first.** Pour the clear liquid through the filter before you transfer the solid. If the solid goes in first, it clogs the paper and the filtration is very slow.
+- **Read both burets to 0.01 mL**, at the start and at the end. Rinse each one with its own solution first.
+- **Watch for the color, not the clock.** At the end point, the pink of the methyl red fades and the pale green of the nickel is left.
+- **Label everything.** Your purple crystals and your silver chloride paper stay in your drawer until Day 2.
+- **Nickel compounds are toxic and can cause a skin allergy.** Wear gloves, wash your hands, and use the waste container.
+- **Fill the volumetric flask to the line with 1 M [[H2SO4]]**, not with water. It is an acid, so wipe up drips.
+
+@@ check | Check yourself
+
+<script>
+var G = PRE.G, $ = PRE.$;
+function box(x, y, w, t, col, dark) { return G.rect(x - w / 2, y - 18, w, 36, { rx: 8, fill: col, stroke: '#13223D', 'stroke-width': 1.3 }) + G.text(x, y + 5, t, { c: 'lab-b', f: dark ? '#fff' : '#13223D' }); }
+(function () {
+  var R = [['weigh AgCl', '% Cl^{–}', '#BBD9F3'], ['color', '% Ni^{2+}', '#C9E8CF'], ['back-titration', '% NH_{3}', '#FFF1B8']], alt = 'Purple crystals are divided into three samples. Each sample goes to one analysis, each analysis gives a percentage, and the three percentages give the formula.';
+  function map() {
+    if (PRE.narrow()) PRE.svg('f-map', 360, 296, alt, box(180, 24, 160, 'purple crystals', '#8E4BB5', true) + R.map(function (r, i) { var x = 62 + i * 118; return G.arrow(180 + (i - 1) * 50, 44, x, 82) + box(x, 104, 112, r[0], r[2]) + G.arrow(x, 125, x, 156) + box(x, 178, 92, r[1], r[2]) + G.arrow(x, 199, 180 + (i - 1) * 42, 244); }).join('') + box(180, 266, 150, 'the formula', '#003087', true));
+    else PRE.svg('f-map', 720, 212, alt, box(96, 106, 150, 'purple crystals', '#8E4BB5', true) + R.map(function (r, i) { var y = 36 + i * 70; return G.arrow(174, 106 + (y - 106) * .12, 226, y) + box(300, y, 140, r[0], r[2]) + G.arrow(373, y, 414, y) + box(464, y, 92, r[1], r[2]) + G.arrow(514, y, 566, 106 + (y - 106) * .12); }).join('') + box(640, 106, 138, 'the formula', '#003087', true));
+  }
+  map(); PRE.onsize(map);
+})();
+PRE.svg('f1', 240, 150, 'White solid settling in a beaker', '<g transform="translate(0 26)">' + G.beaker(120, 114, 96, 92, .75) + G.powder('M75.5 100 q8 -12 24 -10 q20 -8 40 0 q16 -2 25 10 q0 9 -9 10 q-36 5 -71 0 q-9 -1 -9 -10Z', '#fff') + [[96, 62], [120, 56], [140, 70], [108, 76], [150, 60], [128, 80], [88, 78], [112, 64], [146, 82]].map(function (p) { return G.circle(p[0], p[1], 1.7, { fill: '#fff', stroke: '#7C93B3', 'stroke-width': .7 }); }).join('') + '</g>');
+PRE.svg('f2', 240, 150, 'Three green solutions, from pale to dark', [['#D8F0DC', 54], ['#A9D8B0', 120], ['#6DBB7B', 186]].map(function (p) { return G.vol(p[1], 140, 27, 1, p[0]); }).join(''));
+PRE.svg('f3', 240, 150, 'A buret above a flask', G.stand(70, 146, 138, 130) + G.clamp(70, 114, 40) + G.buret(120, 98, 92, .6) + G.flask(120, 140, 62, 42, .4, '#F3C6D3'));
+(function () {
+  var N = 1.00;
+  function draw(v) {
+    var ag = v * .25, s = Math.min(ag, N) * 143.32 / 1000, p = PRE.plot({ w: 460, h: 300, l: 66, x: [0, 8, 1], y: [0, .2, .05], xl: 'Silver nitrate added (mL)', yl: 'Mass of AgCl (g)' });
+    PRE.svg('ag-g', 460, 300, 'The mass of silver chloride rises until 4 milliliters have been added and then stays at 0.143 grams.', p.s + G.path('M' + p.X(0) + ' ' + p.Y(0) + ' L' + p.X(4) + ' ' + p.Y(.14332) + ' L' + p.X(8) + ' ' + p.Y(.14332), { 'class': 'curve' }) + G.circle(p.X(v), p.Y(s), 6.5, { fill: '#C79B00', stroke: '#13223D' }));
+    $('ag-r').innerHTML = PRE.readouts([['AgCl', s.toFixed(4) + ' g'], ['Chloride still dissolved', Math.max(0, N - ag).toFixed(2) + ' mmol']]);
+    $('ag-say').innerHTML = ag < N - 1e-9 ? 'Not enough. Some chloride is still in the water, and you would never weigh it. The % chloride would be too low.' : v < 4.3 ? 'Just enough. One drop less, and some chloride would be missed.' : 'More than enough. The extra silver stays dissolved and washes away, so it does no harm.';
+  }
+  PRE.range('ag-c', { label: 'Silver nitrate added', min: 0, max: 8, step: .25, value: 2.5, fmt: function (v) { return v.toFixed(2) + ' mL'; } }, draw); draw(2.5);
+})();
+(function () {
+  var A = 5.00, now = 14; PRE.onsize(function () { draw(now); });
+  function draw(v) {
+    now = v; var nw = PRE.narrow(), b = v * .1000, n = A - b, W = nw ? 352 : 620, x = nw ? 14 : 50, k = W / A, s = G.text(x, 24, 'HCl added: 5.00 mmol', { a: 'start', c: 'lab-b' }) + G.rect(x, 34, W, 34, { fill: '#BBD9F3', stroke: '#003087', 'stroke-width': 1.5 });
+    s += G.rect(x, 92, n * k, 34, { fill: '#F8DC5C', stroke: '#8A6A00', 'stroke-width': 1.3 }) + G.rect(x + n * k, 92, b * k, 34, { fill: '#D9A7C7', stroke: '#6B2148', 'stroke-width': 1.5 }) + (n * k > 170 ? G.text(x + n * k / 2, 115, 'used by NH_{3}: ' + n.toFixed(2) + ' mmol', { c: 'lab-b' }) : '') + (b * k > 140 ? G.text(x + n * k + b * k / 2, 115, 'left over: ' + b.toFixed(2) + ' mmol', { c: 'lab-b' }) : b * k > 62 ? G.text(x + n * k + b * k / 2, 115, 'left over', { c: 'lab-b' }) : '');
+    PRE.svg('bt-art', nw ? 380 : 720, 140, 'A bar for 5.00 millimoles of acid. Ammonia used ' + n.toFixed(2) + ' and ' + b.toFixed(2) + ' were left over.', s);
+    $('bt-r').innerHTML = PRE.readouts([['NaOH used', b.toFixed(2) + ' mmol'], ['NH3 in the sample', n.toFixed(2) + ' mmol'].map(function (t, i) { return i ? t : 'Ammonia'; })]);
+    $('bt-say').innerHTML = b < .3 ? 'Almost no acid was left over. That is risky: maybe there was not enough acid, and some ammonia was missed.' : n < .3 ? 'Nearly all of the acid was left over, so the sample held almost no ammonia.' : '<b>More</b> NaOH means that <b>less</b> acid was used up, so there was <b>less</b> ammonia. The two always go in opposite directions.';
+  }
+  PRE.range('bt-c', { label: '0.1000 M NaOH to reach the end point', min: 0, max: 50, step: .5, value: 14, fmt: function (v) { return v.toFixed(2) + ' mL'; } }, draw); draw(14);
+})();
+(function () {
+  var T = [31.4, 33.6, 35.0], W = {
+    none: [T, 'Everything adds up to 100%.'], wet: [[31.4, 33.6, 38.9], 'The AgCl was weighed damp. The water is counted as AgCl, so <b>% chloride is too high</b> and the total is over 100%.'], ag: [[31.4, 33.6, 27.6], 'Not all of the chloride came down. <b>% chloride is too low</b>, and the total is under 100%.'], over: [[31.4, 30.1, 35.0], 'Too much NaOH was added at the end. It looks as if more acid was left over than there really was, so <b>% ammonia is too low</b>.'], over100: [[29.2, 33.6, 35.0], 'The copper flask was filled past the line. The solution is too dilute, so <b>% copper is too low</b>.'], damp: [[28.9, 30.9, 32.2], 'The crystals themselves were damp. Part of every sample is just liquid, so <b>all three are too low</b>.'] };
+  function draw(k) { var v = W[k][0], t = v[0] + v[1] + v[2]; $('wr-t').innerHTML = '<table class="data"><caption>Results</caption><thead><tr><th scope="col">% copper</th><th scope="col">% ammonia</th><th scope="col">% chloride</th><th scope="col">Total</th></tr></thead><tbody><tr>' + v.map(function (x, i) { return '<td' + (Math.abs(x - T[i]) > .05 ? ' class="hit"' : '') + '>' + x.toFixed(1) + '%</td>'; }).join('') + '<td>' + t.toFixed(1) + '%</td></tr></tbody></table>'; $('wr-say').innerHTML = W[k][1]; }
+  PRE.choice('wr-c', { label: 'The mistake', value: 'none', options: [['none', 'No mistake'], ['wet', 'Weighed wet AgCl'], ['ag', 'Too little silver nitrate'], ['over', 'Went past the end point'], ['over100', 'Overfilled the flask'], ['damp', 'Product was damp']] }, draw); draw('none');
+})();
+PRE.practice('p1', 'Practice: percent chloride', function () {
+  var m = +PRE.rand(.09, .14).toFixed(4), pc = PRE.rand(.2, .42), a = +(m * pc / 35.45 * 143.32).toFixed(4), g = a / 143.32 * 35.45, p = g / m * 100;
+  return { ask: 'A **' + m.toFixed(4) + ' g** sample of a metal chloride gives **' + a.toFixed(4) + ' g** of dry AgCl.<span class="given">Molar masses: AgCl 143.32 g/mol, Cl 35.45 g/mol</span>', fields: [{ label: 'Mass of chloride', unit: 'g', ans: g, sf: 4, slips: [[a, 'That is the mass of AgCl. Only part of it is chloride.'], [a / 35.45 * 143.32, 'That is upside down. Divide by the molar mass of AgCl first.'], [a / 143.32, 'That is moles. Multiply by the molar mass of Cl.']] }, { label: 'Percent chloride', unit: '%', ans: p, sf: 3, slips: [[g / a * 100, 'Divide by the mass of the sample, not of the AgCl.'], [a / m * 100, 'Use the mass of chloride, not of AgCl.'], [p / 100, 'Multiply by 100 to make it a percent.']] }],
+    work: PRE.steps([['Mass of chloride', '{{da: ' + a.toFixed(4) + ' ~g AgCl~ | 1 ~mol AgCl~ // 143.32 ~g AgCl~ | 1 ~mol Cl⁻~ // 1 ~mol AgCl~ | 35.45 g Cl⁻ // 1 ~mol Cl⁻~ => ' + PRE.sig(g, 4) + ' g Cl⁻}}'], ['Percent chloride', '{{da: ' + PRE.sig(g, 4) + ' ~g~ Cl⁻ // ' + m.toFixed(4) + ' ~g~ sample | 100% => ' + p.toFixed(2) + '%}}']]) };
+});
+PRE.practice('p2', 'Practice: a back-titration', function () {
+  var ca = +PRE.rand(.12, .18).toFixed(4), cb = +PRE.rand(.09, .12).toFixed(4), va = +PRE.rand(34, 37).toFixed(2), na = va * ca / 1000, nn = na * PRE.rand(.5, .8), vb = +((na - nn) / cb * 1000).toFixed(2), nb = vb * cb / 1000, n = na - nb, m = +PRE.rand(.19, .26).toFixed(4), p = n * 17.03 / m * 100;
+  return { ask: 'A **' + m.toFixed(4) + ' g** sample is treated with **' + va.toFixed(2) + ' mL** of **' + ca.toFixed(4) + ' M** HCl. The leftover acid takes **' + vb.toFixed(2) + ' mL** of **' + cb.toFixed(4) + ' M** NaOH.<span class="given">Molar mass: [[NH3]] 17.03 g/mol</span>',
+    fields: [{ label: 'Moles of HCl added', unit: 'mol', ans: na, sf: 4 }, { label: 'Moles of HCl left over', unit: 'mol', ans: nb, sf: 4, hint: 'It equals the moles of NaOH: volume in liters times molarity.' }, { label: 'Moles of [[NH3]]', unit: 'mol', ans: n, sf: 4, tol: n * .008, slips: [[na, 'That is all of the acid. Subtract what was left over.'], [nb, 'That is the acid that the ammonia did not use.'], [na + nb, 'Subtract. The base only measured the leftover acid.']] }, { label: 'Percent [[NH3]]', unit: '%', ans: p, sf: 3, slips: [[nb * 17.03 / m * 100, 'You used the leftover acid. Use the acid that reacted with ammonia.'], [na * 17.03 / m * 100, 'You used all of the acid. Subtract the leftover first.']] }],
+    work: PRE.steps([['HCl added', '{{da: ' + va.toFixed(2) + ' ~mL~ | 1 ~L~ // 1000 ~mL~ | ' + ca.toFixed(4) + ' mol HCl // 1 ~L~ => ' + PRE.sig(na, 4) + ' mol HCl}}'], ['HCl left over = NaOH used', '{{da: ' + vb.toFixed(2) + ' ~mL~ | 1 ~L~ // 1000 ~mL~ | ' + cb.toFixed(4) + ' mol NaOH // 1 ~L~ => ' + PRE.sig(nb, 4) + ' mol NaOH}}'], ['Ammonia', '<p class="sub">' + PRE.sig(na, 4) + ' mol − ' + PRE.sig(nb, 4) + ' mol = ' + PRE.sig(n, 4) + ' mol NH₃</p>'], ['Percent', '{{da: ' + PRE.sig(n, 4) + ' ~mol NH₃~ | 17.03 ~g~ NH₃ // 1 ~mol NH₃~ | 1 // ' + m.toFixed(4) + ' ~g~ sample | 100% => ' + p.toFixed(1) + '%}}']]) };
+});
+PRE.practice('p3', 'Practice: from percentages to a formula', function () {
+  var k = PRE.pick([['Zn', 65.38, 2, 2], ['Pt', 195.08, 2, 2], ['Pd', 106.42, 4, 2], ['Cd', 112.41, 2, 2], ['Ag', 107.87, 2, 1], ['Pt', 195.08, 4, 2]]), M = k[1] + k[2] * 17.03 + k[3] * 35.45, w = function (x) { return +(x / M * 100 * PRE.rand(.993, 1.007)).toFixed(2); }, a = w(k[1]), b = w(k[2] * 17.03), c = w(k[3] * 35.45), na = a / k[1], nb = b / 17.03, nc = c / 35.45, f = function (y, z) { return k[0] + '(NH₃)' + '₀₁₂₃₄₅₆'.charAt(y) + 'Cl' + (z > 1 ? '₀₁₂₃'.charAt(z) : ''); }, S = [[2, 1], [2, 2], [4, 1], [4, 2], [3, 3]].map(function (q) { return f(q[0], q[1]); });
+  return { ask: 'A compound of ' + k[0] + ', ammonia, and chloride is **' + a.toFixed(2) + '%** ' + k[0] + ', **' + b.toFixed(2) + '%** [[NH3]], and **' + c.toFixed(2) + '%** Cl.<span class="given">Molar masses: ' + k[0] + ' ' + k[1].toFixed(2) + ' g/mol, [[NH3]] 17.03 g/mol, Cl 35.45 g/mol</span>',
+    fields: [{ label: 'Moles of ' + k[0] + ' in 100 g', unit: 'mol', ans: na, sf: 3, hint: 'Grams divided by molar mass.' }, { label: 'Moles of [[NH3]] in 100 g', unit: 'mol', ans: nb, sf: 3, hint: 'Grams divided by molar mass.' }, { label: 'Moles of Cl in 100 g', unit: 'mol', ans: nc, sf: 3, slips: [[nc / 2, 'Use one Cl atom, not [[Cl2]].']], hint: 'Grams divided by molar mass.' }, { label: 'Formula', opts: S, ans: f(k[2], k[3]), hint: 'Divide all three by the moles of ' + k[0] + '.' }],
+    work: PRE.steps([['Moles in 100 g', '{{da: ' + a.toFixed(2) + ' ~g~ | 1 mol ' + k[0] + ' // ' + k[1].toFixed(2) + ' ~g~ => ' + PRE.sig(na, 3) + ' mol ' + k[0] + '}}{{da: ' + b.toFixed(2) + ' ~g~ | 1 mol NH₃ // 17.03 ~g~ => ' + PRE.sig(nb, 3) + ' mol NH₃}}{{da: ' + c.toFixed(2) + ' ~g~ | 1 mol Cl // 35.45 ~g~ => ' + PRE.sig(nc, 3) + ' mol Cl}}'], ['Divide by the moles of ' + k[0], '<p class="sub">' + k[0] + ': 1.00 &nbsp; NH₃: ' + (nb / na).toFixed(2) + ' &nbsp; Cl: ' + (nc / na).toFixed(2) + '</p><p>The formula is <strong>' + f(k[2], k[3]) + '</strong>.</p>']]) };
+});
+PRE.quiz([
+  ['Why is an **excess** of silver nitrate added?', ['To make the solid whiter', 'To be sure that all of the chloride comes down', 'To react with the ammonia', 'To dissolve the crystals'], 1, ['The color does not matter.', 'Any chloride left in the water would never be weighed.', 'The nitric acid takes care of the ammonia.', 'The crystals are already dissolved.']],
+  ['In the back-titration, a student needs more NaOH than a classmate, for the same mass of sample and the same amount of acid. This student’s % ammonia is', ['higher', 'lower', 'the same'], 1, ['More base means more acid was left over. How much did the ammonia use?', 'More acid was left over, so less was used by ammonia.', 'The leftover acid is different, so the ammonia is different.']],
+  ['Why are the crystals dissolved in sulfuric acid for the nickel measurement?', ['To make the solution purple', 'So that the nickel ion is in the same form as in the standards', 'To precipitate the nickel', 'Because the crystals do not dissolve in water'], 1, ['It is the opposite. The purple goes away.', 'Acid removes the ammonia, and the same ion gives the same color.', 'The nickel has to stay dissolved to be measured.', 'They dissolve in water, as you see in the chloride part.']],
+  ['A student’s three percentages add up to 112%. What is the best next step?', ['Divide each one by 1.12', 'Look for the analysis that is too high, such as damp AgCl', 'Report them as they are', 'Add more nickel'], 1, ['That hides the error by spreading it over all three.', 'A total above 100% means that something was counted that should not be.', 'A compound cannot be more than 100% of itself.', 'That would not fix a measurement.']],
+  ['Why rinse the crystals with ethanol and not with water?', ['Ethanol is cheaper', 'The compound dissolves in water', 'Water would turn it into silver chloride', 'Ethanol makes it purple'], 1, ['Water is cheaper.', 'Your product would dissolve and pass through the filter.', 'There is no silver in this step.', 'It is already purple.']],
+  ['A formula comes out as [[M]]<sub>1.00</sub>[[(NH3)]]<sub>5.03</sub>[[Cl]]<sub>2.98</sub>. The charge on M must be', ['1+', '2+', '3+', '5+'], 2, ['Three chloride ions carry a total of 3−.', 'Three chloride ions carry a total of 3−.', 'Three [[Cl^-]] need one [[M^3+]]. Ammonia is neutral.', 'Ammonia has no charge.']]
+]);
+</script>

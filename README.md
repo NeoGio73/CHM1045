@@ -190,6 +190,26 @@ The [prelab review](https://neogio73.github.io/CHM1045/calorimetry-hess-lab/prel
 
 Everything the prelab practices on is made up. It does not work the handout's prelab questions, show how the three reactions combine, give the textbook value for MgO, or list this experiment's sources of error.
 
+## Prelab reviews for in-person labs
+
+One page for each lab, to read before coming to the lab: why the lab is done, the theory, worked calculations, things to try, practice problems with new numbers each time, bench tips, and a short quiz. Each takes 25 to 40 minutes. The examples use made-up data or different compounds, so the lab's own answers are not given away. Nothing is graded or recorded.
+
+| Lab | Page |
+| --- | --- |
+| Measurements | [Prelab review](https://neogio73.github.io/CHM1045/prelabs/measurements/) |
+| Separations | [Prelab review](https://neogio73.github.io/CHM1045/prelabs/separations/) |
+| Beer-Lambert Law | [Prelab review](https://neogio73.github.io/CHM1045/prelabs/beers-law/) |
+| The Atomic Spectrum of Hydrogen | [Prelab review](https://neogio73.github.io/CHM1045/prelabs/hydrogen-spectrum/) |
+| Qualitative Analysis | [Prelab review](https://neogio73.github.io/CHM1045/prelabs/qualitative-analysis/) |
+| Empirical Formula | [Prelab review](https://neogio73.github.io/CHM1045/prelabs/empirical-formula/) |
+| Lewis Structures, Shape, and Polarity | [Prelab review](https://neogio73.github.io/CHM1045/prelabs/lewis-structures/) |
+| Preparation and Analysis of Alum | [Prelab review](https://neogio73.github.io/CHM1045/prelabs/alum/) |
+| Types of Chemical Reactions | [Prelab review](https://neogio73.github.io/CHM1045/prelabs/reaction-types/) |
+| Preparation and Analysis of a Purple Nickel Compound | [Prelab review](https://neogio73.github.io/CHM1045/prelabs/nickel-compound/) |
+| The Molar Mass of Butane | [Prelab review](https://neogio73.github.io/CHM1045/prelabs/molar-mass-butane/) |
+
+The prelab reviews for the acid titration and calorimetry labs are listed under Activities.
+
 ## Molar Mass of an Unknown Acid: Prelab Review
 
 A review to read before the in-person lab "Determination of the Molar Mass of an Acid by Titration with a Base", in which students make a sodium hydroxide solution, standardize it against KHP, and titrate an unknown solid acid to find its molar mass. It takes about thirty minutes, and nothing in it is graded or recorded.
@@ -303,6 +323,9 @@ CHM1045/
 ├── vsepr-geometry-explorer.html
 ├── molar-mass-acid-prelab/
 │   └── index.html        the prelab review for the titration lab
+├── prelabs/
+│   ├── measurements/, separations/, …   one prelab review in each folder (index.html)
+│   └── source/           text and shared code (node prelabs/source/build.js)
 ├── practice/
 │   ├── ch1/index.html    Chapter 1 practice problems
 │   └── source/           problems, page code, tests (node practice/source/build.js, then test.js)

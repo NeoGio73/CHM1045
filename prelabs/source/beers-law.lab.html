@@ -1,0 +1,200 @@
+lab: Beer-Lambert Law
+title: Measuring color to count molecules
+dek: About 30 minutes. See why a darker drink means more dye, pick the best wavelength, make a set of standards, and use a straight line to find an unknown concentration. Practice each calculation, then check yourself.
+madeup: The dye on this page, **dye Q**, is made up, and so are all of its numbers. The dye in your lab is a different color and absorbs at a different wavelength, which you will find yourself.
+before: **Before the lab:** set up a data table for four solutions with a column for concentration and a column for absorbance. Finish the PhET simulation plot in your manual (380 nm to 780 nm, every 10 nm). It takes a while, so do not leave it for the last minute.
+credit: A review for the lab “Beer-Lambert Law” in the CHM 2045C laboratory manual. Color ranges are approximate; the eye sees no sharp edges between them.
+
+@@ why | Why we do this lab
+
+Hold a sports drink up to the light. You can tell that it holds dye, and you can tell that a half-diluted glass holds less. But how much dye? You cannot count molecules by looking, and you cannot weigh them either: a bottle holds only a few milligrams.
+
+An instrument can turn “how dark” into a number. That number, the **absorbance**, goes up in step with the concentration. So the plan is simple.
+
+<div class="parts"><div class="part-card"><div id="f1"></div><h3>1 · Make standards</h3><p>Dilute a dye solution of known concentration to make two more.</p><p class="gives">Gives: three known concentrations.</p></div><div class="part-card" style="--c:#C79B00"><div id="f2"></div><h3>2 · Measure and plot</h3><p>Read the absorbance of each standard. Plot absorbance against concentration.</p><p class="gives">Gives: a straight line.</p></div><div class="part-card" style="--c:#2F7FC1"><div id="f3"></div><h3>3 · Read the unknown</h3><p>Measure the diluted sports drink and use the line backward.</p><p class="gives">Gives: the dye concentration in the drink.</p></div></div>
+
+Hospitals measure cholesterol this way, and water plants measure chlorine and phosphate this way. You will use it again later this semester to find the nickel in a compound that you make.
+
+@@ light | Transmittance and absorbance
+
+Send light with intensity I<sub>0</sub> into a colored solution, and a weaker beam, I<sub>t</sub>, comes out. The fraction that gets through is the **transmittance**. The **absorbance** is a logarithm of it.
+
+{{eq: %T = I<sub>t</sub> // I<sub>0</sub> × 100%}}
+
+{{eq: A = 2 − log(%T) ;; absorbance has no unit}}
+
+<div class="demo"><h3>Try it: add dye to the beam</h3><div class="demo-grid"><div><div class="art" id="li-art"></div></div><div><div id="li-c"></div><div id="li-r"></div><p class="look" id="li-say" role="status"></p></div></div></div>
+
+Why bother with a logarithm? Because %T does not fall in a straight line. The first bit of dye takes out a lot of light, and the next bit can only take out a share of what is left. **Absorbance** goes up by the same step each time, and that is what makes the graph a straight line.
+
+<div class="table-wrap"><table class="data"><caption>Useful pairs to remember</caption><thead><tr><th scope="col">%T</th><th scope="col">A</th><th scope="col" class="l">What it means</th></tr></thead><tbody><tr><th scope="row">100%</th><td>0</td><td class="l">all the light gets through</td></tr><tr><th scope="row">50%</th><td>0.301</td><td class="l">half gets through</td></tr><tr><th scope="row">10%</th><td>1.000</td><td class="l">one tenth gets through</td></tr><tr><th scope="row">1%</th><td>2.000</td><td class="l">one hundredth gets through</td></tr></tbody></table></div>
+
+@@ law | Beer’s law
+
+{{eq: A = ε b c}}
+
+- **A** is the absorbance, with no unit.
+- **ε** (epsilon) is the molar absorptivity. It says how strongly this substance absorbs at this wavelength.
+- **b** is the path length: how many centimeters of solution the light crosses. A cuvette is 1 cm.
+- **c** is the concentration, in moles per liter (M).
+
+In this lab ε and b never change: the same dye, the same wavelength, the same size of cuvette. So A depends only on c, and a graph of A against c is a straight line that starts at zero. Its slope is ε × b. You never need to know ε and b separately.
+
+@@ color | Color, and the wavelength to use
+
+White light holds every color. A solution looks colored because it **takes some of them out**. What you see is what is left, which is close to the **complementary** color, the one opposite on the color wheel.
+
+<div class="demo"><h3>Try it: take out one color</h3><div class="demo-grid"><div class="art" id="wh-art"></div><div><div id="wh-c"></div><p class="look" id="wh-say" role="status"></p><p class="soft">This is for clear, colored solutions. An opaque object, like a painted wall, simply shows the color it reflects.</p></div></div></div>
+
+### Choosing λ<sub>max</sub>
+
+Every dye absorbs some wavelengths more than others. The one it absorbs most is called **λ<sub>max</sub>**, “lambda max.” That is the wavelength to use. Slide along the spectrum of dye Q and watch the line that you would get at each wavelength.
+
+<div class="demo"><h3>Try it: find the best wavelength</h3><div id="sp-c"></div><div class="demo-grid"><div class="graph-box" id="sp-g"></div><div class="graph-box" id="sp-l"></div></div><p class="look" id="sp-say" role="status"></p></div>
+
+At λ<sub>max</sub> the line is steepest, so a small change in concentration makes the biggest change in absorbance. The top of the peak is also flat, so if the wavelength is off by 1 nm or 2 nm, it hardly matters.
+
+@@ dil | Making the standards
+
+A **standard** is a solution whose concentration you know. You make standards by diluting a **stock** solution. The number of moles of dye you pipet does not change when you add water. It only spreads out through a larger volume.
+
+{{eq: C<sub>1</sub> × V<sub>1</sub> = C<sub>2</sub> × V<sub>2</sub> ;; 1 = before, 2 = after}}
+
+Solved for the new concentration, it is the old one times a fraction that is less than 1:
+
+{{eq: C<sub>2</sub> = C<sub>1</sub> × V<sub>1</sub> // V<sub>2</sub>}}
+
+<div class="worked"><h3>Worked example: a dilution</h3><p>A student pipets 25.00 mL of 6.40e-5 M dye Q into a 250.0 mL volumetric flask and fills it to the line. What is the new concentration?</p>{{da: 6.40e-5 M | 25.00 ~mL~ // 250.0 ~mL~ => 6.40e-6 M}}<p class="da-note">V₂ is the <strong>total</strong> volume, 250.0 mL. It is not the volume of water added.</p></div>
+
+<div id="p1"></div>
+
+### Filling a volumetric flask
+
+<div class="figbox figs four"><div id="fv0"></div><div id="fv1"></div><div id="fv2"></div><div id="fv3"></div></div>
+
+1. Pipet the stock solution into the flask. Let the pipet drain by itself.
+2. Fill the flask about half full with deionized water, and swirl.
+3. Add water until it is just below the line. Then switch to a **dropper**.
+4. Bring the bottom of the meniscus exactly to the line, one drop at a time, at eye level.
+5. Cap it and turn it upside down many times. Unmixed dye sinks to the bottom, and the first cuvette you fill will be wrong.
+
+If you go over the line, you cannot fix it by taking some out, because dye would leave with the water. Pour it into the waste container and start again.
+
+@@ line | The calibration line
+
+Plot the absorbance of each standard on the y-axis and its concentration on the x-axis. The computer fits the best straight line and gives you its equation:
+
+{{eq: A = slope × c + intercept ;; the same as y = mx + b}}
+
+The intercept should be close to zero, because no dye should mean no absorbance. To find an unknown, solve for c:
+
+{{eq: c = {A − intercept} // slope}}
+
+<div class="demo"><h3>Try it: build a line and use it</h3><div class="demo-grid"><div class="graph-box" id="ca-g"></div><div><p class="soft">Measure the three standards of dye Q, fit the line, then measure the unknown.</p><div class="buttons"><button type="button" class="main" id="ca-n">Measure the next solution</button><button type="button" id="ca-x">Start over</button></div><div class="table-wrap" id="ca-t"></div><p class="look" id="ca-say" role="status"></p></div></div></div>
+
+Always read an unknown **between** your standards. Beyond the last standard, you are only guessing that the line keeps going straight.
+
+@@ undo | Do not forget the last step
+
+The solution in your cuvette is not the sports drink. It is the drink **after you diluted it**. The line gives you the concentration in the cuvette, and you have to undo the dilution to get the concentration in the bottle.
+
+<div class="worked"><h3>Worked example: from absorbance to the bottle</h3><p>5.00 mL of a drink is diluted to 50.00 mL. The diluted drink has an absorbance of 0.348. The calibration line is A = (2.05e4 [[M^{−1}]]) c + 0.004.</p><p class="da-label">1. Concentration in the cuvette</p>{{da: 0.348 − 0.004 // 2.05e4 [[M^{−1}]] => 1.68e-5 M}}<p class="da-label">2. Undo the dilution</p>{{da: 1.68e-5 M | 50.00 ~mL~ // 5.00 ~mL~ => 1.68e-4 M in the drink}}<p class="da-note">The bottle must be <strong>more</strong> concentrated than the cuvette, so the larger volume goes on top.</p></div>
+
+<div id="p2"></div>
+
+@@ bench | At the bench
+
+- **Hold a cuvette by its frosted sides.** Fingerprints on the clear sides scatter light, and the instrument counts that as absorbance.
+- **Face the clear sides toward the beam**, the same way every time.
+- **Calibrate with water first**, as your instructor shows you. A post-lab question asks why, so think about what the water and the cuvette do to the light.
+- **Fill the cuvette about three quarters full**, and tap out any bubbles.
+- **Follow the order in your manual.** Solution 1 is read first, because it is already in the cuvette. Rinse the cuvette twice with small portions of the next solution before you fill it.
+- **Keep some stock.** You need it as Solution 1, so do not pour it out.
+- **Dyes stain.** Wear gloves if they are offered, and wipe up spills right away.
+
+@@ check | Check yourself
+
+<script>
+var G = PRE.G, $ = PRE.$, LM = 614;
+function eps(l) { return 2.1e4 * (Math.exp(-Math.pow((l - LM) / 30, 2)) + .32 * Math.exp(-Math.pow((l - 566) / 26, 2)) + .06 * Math.exp(-Math.pow((l - 410) / 30, 2))); }
+function rgb(l) { var r = 0, g = 0, b = 0, f; if (l < 440) { r = (440 - l) / 60; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; } else if (l < 510) { g = 1; b = (510 - l) / 20; } else if (l < 580) { r = (l - 510) / 70; g = 1; } else if (l < 645) { r = 1; g = (645 - l) / 65; } else r = 1; f = l < 420 ? .4 + .6 * (l - 380) / 40 : l > 680 ? .4 + .6 * (720 - l) / 40 : 1; return 'rgb(' + [r, g, b].map(function (x) { return Math.round(255 * Math.pow(Math.max(0, x) * Math.max(.3, f), .8)); }).join(',') + ')'; }
+PRE.svg('f1', 240, 140, 'Three volumetric flasks from dark blue to pale blue', [['#1d5fc4', 45], ['#6CA3E4', 120], ['#BBD9F3', 195]].map(function (k) { return G.vol(k[1], 134, 26, 1, k[0]); }).join(''));
+PRE.svg('f2', 240, 140, 'Three points on a straight line', (function () { var s = G.path('M40 14 V116 H226', { fill: 'none', stroke: '#13223D', 'stroke-width': 2 }) + G.line(40, 116, 218, 26, { stroke: '#003087', 'stroke-width': 2.5 }); [[74, 99], [112, 80], [202, 34]].forEach(function (p) { s += G.circle(p[0], p[1], 5.5, { fill: '#C79B00', stroke: '#13223D' }); }); return s + G.text(130, 134, 'concentration', { c: 'lab-s' }) + G.text(28, 66, 'absorbance', { c: 'lab-s', r: -90 }); })());
+PRE.svg('f3', 240, 140, 'A line used backward: from the absorbance across to the line, then down to the concentration', G.path('M40 14 V116 H226', { fill: 'none', stroke: '#13223D', 'stroke-width': 2 }) + G.line(40, 116, 218, 26, { stroke: '#003087', 'stroke-width': 2.5 }) + G.arrow(42, 66, 138, 66) + G.arrow(139, 66, 139, 114) + G.circle(139, 66, 4.5, { fill: '#C79B00', stroke: '#13223D' }) + G.text(130, 134, 'concentration', { c: 'lab-s' }) + G.text(28, 66, 'absorbance', { c: 'lab-s', r: -90 }));
+
+/* light through dye */
+PRE.range('li-c', { label: 'Units of dye in the beam', min: 0, max: 5, step: .5, value: 2 }, light); light(2);
+function light(n) {
+  var A = .301 * n, T = Math.pow(10, -A), i, s = '';
+  s += G.floor(210, 163, 110) + G.rect(20, 74, 62, 52, { rx: 7, fill: '#13223D' }) + G.rect(74, 84, 8, 32, { rx: 2, fill: '#FFD76A' }) + G.text(50, 105, 'lamp', { c: 'lab-t', f: '#fff' });
+  s += G.rect(80, 92, 90, 16, { fill: '#F1A300' }) + G.rect(250, 92, 88, 16, { fill: '#F1A300', opacity: Math.max(.03, T) }) + '<defs><linearGradient id="beam"><stop offset="0" stop-color="#F1A300"/><stop offset="1" stop-color="#F1A300" stop-opacity="' + Math.max(.03, T).toFixed(3) + '"/></linearGradient></defs>' + G.rect(170, 92, 80, 16, { fill: 'url(#beam)', opacity: .85 });
+  s += G.path('M172 58 H248 V154 q0 5 -5 5 H177 q-5 0 -5 -5 Z', { fill: 'rgba(29,95,196,' + (.04 + n * .14).toFixed(2) + ')' }) + G.shade('M170 38 H250 V161 H170 Z') + G.edge('M170 38 V155 q0 6 6 6 H244 q6 0 6 -6 V38', 2.2) + G.line(171, 58, 249, 58, { stroke: '#2B4E78', 'stroke-width': 1.2, opacity: .6 });
+  for (i = 0; i < n * 8; i++) s += G.ball(179 + (i * .618034 % 1) * 62, 66 + (i * .754878 % 1) * 86, 3.6, '#1A4FB0');
+  s += G.text(125, 82, 'I_{0} = 100%', { c: 'lab-b' }) + G.text(295, 82, 'I_{t} = ' + (T * 100).toFixed(T < .1 ? 1 : 0) + '%', { c: 'lab-b' }) + G.rect(338, 70, 18, 60, { rx: 4, fill: 'url(#g-dark)' }) + G.text(210, 180, 'cuvette', { c: 'lab-s' }) + G.text(347, 148, 'detector', { c: 'lab-s' });
+  PRE.svg('li-art', 390, 192, 'Orange light enters a cuvette holding ' + n + ' units of blue dye. ' + (T * 100).toFixed(1) + ' percent of it comes out.', s);
+  $('li-r').innerHTML = PRE.readouts([['Transmittance', (T * 100).toFixed(1) + '%'], ['Absorbance', A.toFixed(3)]]);
+  $('li-say').innerHTML = 'Each unit of this dye cuts the light in <b>half</b> and adds <b>0.301</b> to the absorbance.';
+}
+
+/* the color wheel */
+(function () {
+  var W = [['violet', '#7B3FA0', '400–450 nm', 'yellow'], ['blue', '#2A5BD7', '450–480 nm', 'orange'], ['green', '#2E9E4F', '480–560 nm', 'red'], ['yellow', '#F2D21B', '560–600 nm', 'violet'], ['orange', '#F28C1B', '600–640 nm', 'blue'], ['red', '#D8322A', '640–700 nm', 'green']], see = {}; W.forEach(function (w) { see[w[0]] = w; });
+  function draw(k) {
+    var s = '', c = 130;
+    W.forEach(function (w, i) { var a = (i * 60 - 120) * Math.PI / 180, b = a + Math.PI / 3, R = 104, on = w[0] === k, op = w[0] === see[k][3], mx = c + 70 * Math.cos(a + Math.PI / 6), my = c + 70 * Math.sin(a + Math.PI / 6); s += G.path('M' + c + ' ' + c + ' L' + (c + R * Math.cos(a)) + ' ' + (c + R * Math.sin(a)) + ' A' + R + ' ' + R + ' 0 0 1 ' + (c + R * Math.cos(b)) + ' ' + (c + R * Math.sin(b)) + ' Z', { fill: w[1], stroke: '#fff', 'stroke-width': 2, opacity: on ? .28 : 1 }) + '<text x="' + mx + '" y="' + (my + 5) + '" text-anchor="middle" style="font:700 14px system-ui,sans-serif;fill:' + (w[0] === 'yellow' || w[0] === 'orange' || on ? '#13223D' : '#fff') + '">' + (on ? 'gone' : w[0]) + '</text>'; });
+    s += G.beaker(330, 200, 100, 120, .7, see[see[k][3]][1]) + G.text(330, 226, 'you see ' + see[k][3], { c: 'lab-b' });
+    PRE.svg('wh-art', 420, 260, 'A color wheel with ' + k + ' removed. The solution looks ' + see[k][3] + '.', s);
+    $('wh-say').innerHTML = 'A solution that absorbs mostly <b>' + k + '</b> light (about ' + see[k][2] + ') looks <b>' + see[k][3] + '</b>.';
+  }
+  PRE.choice('wh-c', { label: 'The solution absorbs mostly', value: 'violet', options: W.map(function (w) { return [w[0], w[0].charAt(0).toUpperCase() + w[0].slice(1)]; }) }, draw); draw('violet');
+})();
+
+/* spectrum */
+(function () {
+  function draw(l) {
+    var c0 = 5e-5, p = PRE.plot({ w: 460, h: 290, x: [400, 700, 50], y: [0, 1.2, .2], xl: 'Wavelength (nm)', yl: 'Absorbance' }), s = p.s, x;
+    for (x = 400; x < 700; x += 5) s += G.rect(p.X(x), p.B + 1, p.X(x + 5) - p.X(x) + .5, 6, { fill: rgb(x + 2) });
+    s += p.curve(function (z) { return eps(z) * c0; }, 400, 700, 150) + G.line(p.X(l), p.T, p.X(l), p.B, { 'class': 'guide-line' }) + G.circle(p.X(l), p.Y(eps(l) * c0), 6, { fill: '#003087' });
+    PRE.svg('sp-g', 460, 290, 'Absorbance spectrum of dye Q from 400 to 700 nanometers, with one tall peak near 614 nanometers. At ' + l + ' nanometers the absorbance is ' + (eps(l) * c0).toFixed(3) + '.', s);
+    var q = PRE.plot({ w: 460, h: 290, x: [0, 5, 1], y: [0, 1.2, .2], xl: 'Concentration (× 10⁻⁵ M)', yl: 'Absorbance' });
+    PRE.svg('sp-l', 460, 290, 'The calibration line at ' + l + ' nanometers. It reaches ' + (eps(l) * c0).toFixed(2) + ' at the highest concentration.', q.s + q.curve(function (c) { return eps(l) * c * 1e-5; }, 0, 5, 2) + [1, 2.5, 5].map(function (c) { return G.circle(q.X(c), q.Y(eps(l) * c * 1e-5), 5.5, { fill: '#C79B00', stroke: '#13223D' }); }).join(''));
+    var f = eps(l) / eps(LM); $('sp-say').innerHTML = 'At ' + l + ' nm, ' + (f > .97 ? '<b class="good">you are at the peak.</b> The line is as steep as it gets.' : f > .5 ? 'the line is usable, but steeper ones are close by.' : f > .15 ? 'the line is shallow. Different concentrations give nearly the same reading.' : 'the line is almost flat. The instrument could not tell these solutions apart.');
+  }
+  PRE.range('sp-c', { label: 'Wavelength', min: 400, max: 700, step: 2, value: 540, fmt: function (v) { return v + ' nm'; } }, draw); draw(540);
+})();
+[['dye only', .22, '#1d5fc4'], ['half full, then swirl', .55, '#6CA3E4'], ['just below the line', .96, '#9CC2EE'], ['exactly at the line', 1, '#9CC2EE']].forEach(function (k, i) { PRE.svg('fv' + i, 180, 206, 'A volumetric flask: ' + k[0], G.vol(90, 172, 40, k[1], k[2]) + G.text(90, 198, (i + 1) + ' · ' + k[0], { c: 'lab-b' })); });
+
+/* build a line */
+(function () {
+  var C = [5e-5, 2.5e-5, 1e-5], A = [1.052, .531, .207], uA = .384, n, m, b;
+  (function () { var sx = 0, sy = 0, sxy = 0, sxx = 0; C.forEach(function (c, i) { sx += c; sy += A[i]; sxy += c * A[i]; sxx += c * c; }); m = (3 * sxy - sx * sy) / (3 * sxx - sx * sx); b = (sy - m * sx) / 3; })();
+  function draw() {
+    var p = PRE.plot({ w: 460, h: 320, x: [0, 6, 1], y: [0, 1.2, .2], xl: 'Concentration (× 10⁻⁵ M)', yl: 'Absorbance' }), s = p.s, c = (uA - b) / m;
+    if (n >= 3) s += p.curve(function (x) { return m * x * 1e-5 + b; }, 0, 5.4, 2);
+    if (n >= 4) s += G.line(p.L, p.Y(uA), p.X(c * 1e5), p.Y(uA), { 'class': 'guide-line' }) + G.line(p.X(c * 1e5), p.Y(uA), p.X(c * 1e5), p.B, { 'class': 'guide-line' }) + G.circle(p.X(c * 1e5), p.Y(uA), 6, { fill: '#D2321F' });
+    C.forEach(function (x, i) { if (i < n) s += G.circle(p.X(x * 1e5), p.Y(A[i]), 6, { fill: '#C79B00', stroke: '#13223D' }); });
+    PRE.svg('ca-g', 460, 320, 'Calibration graph with ' + Math.min(n, 3) + ' standards' + (n >= 3 ? ' and the fitted line' : '') + (n >= 4 ? '. The unknown reads across to the line and down to ' + (c * 1e5).toFixed(2) + ' times 10 to the minus 5 molar' : '') + '.', s);
+    $('ca-t').innerHTML = '<table class="data"><caption>Readings at 614 nm</caption><thead><tr><th scope="col">Solution</th><th scope="col">c (M)</th><th scope="col">A</th></tr></thead><tbody>' + C.map(function (x, i) { return '<tr><th scope="row">' + (i + 1) + '</th><td>' + PRE.show(x, 3) + '</td><td>' + (i < n ? A[i].toFixed(3) : '?') + '</td></tr>'; }).join('') + '<tr><th scope="row">Unknown</th><td>' + (n >= 4 ? PRE.show(c, 3) : '?') + '</td><td>' + (n >= 4 ? uA.toFixed(3) : '?') + '</td></tr></tbody></table>';
+    $('ca-n').disabled = n >= 4;
+    $('ca-say').innerHTML = n < 3 ? 'Dye Q was diluted to make these. Measure each one.' : n === 3 ? 'The best line is A = (' + MK.num(m.toExponential(2).replace('+', '')) + ' M<sup>−1</sup>) c ' + (b < 0 ? '− ' : '+ ') + Math.abs(b).toFixed(3) + '. Now measure the unknown.' : 'The unknown reads A = 0.384. Going across to the line and down gives <b>' + PRE.show(c, 3) + ' M</b> in the cuvette.';
+  }
+  PRE.on('ca-n', function () { n++; draw(); }); PRE.on('ca-x', function () { n = 0; draw(); }); n = 0; draw();
+})();
+PRE.practice('p1', 'Practice: a dilution', function () {
+  var c1 = +(PRE.rand(2.1, 9.6)).toFixed(2) * 1e-5, v1 = PRE.pick([5, 10, 15, 20, 25]), v2 = PRE.pick([50, 100, 200, 250].filter(function (v) { return v > v1 * 1.9; })), c2 = c1 * v1 / v2, s1 = PRE.sig(c1, 3);
+  return { ask: '**' + v1.toFixed(2) + ' mL** of a stock solution that is **' + s1 + ' M** is diluted to a total volume of **' + v2.toFixed(1) + ' mL**. What is the new concentration? To type 4.5 × 10<sup>−6</sup>, enter 4.5e&#8209;6.', fields: [{ label: 'New concentration', unit: 'M', ans: c2, sf: 3, slips: [[c1 * v2 / v1, 'The fraction is upside down. Adding water makes the solution weaker.'], [c1 * v1 / (v2 - v1), 'Use the total volume on the bottom, not the volume of water added.'], [c1 * v1 / (v1 + v2), 'The total volume is already ' + v2.toFixed(1) + ' mL. Do not add the two volumes.'], [c1 * v1, 'Now divide by the total volume.']] }], work: '{{da: ' + s1 + ' M | ' + v1.toFixed(2) + ' ~mL~ // ' + v2.toFixed(1) + ' ~mL~ => ' + PRE.sig(c2, 3) + ' M}}' };
+});
+PRE.practice('p2', 'Practice: from absorbance to the bottle', function () {
+  var m = Math.round(PRE.rand(120, 290)) * 100, b = PRE.pick([.002, .003, .005, .006]), A = +PRE.rand(.21, .74).toFixed(3), v1 = PRE.pick([5, 10, 20]), v2 = 100, c = (A - b) / m, d = c * v2 / v1, ms = PRE.sig(m, 3);
+  return { ask: '**' + v1.toFixed(2) + ' mL** of a drink is diluted to **100.0 mL**. The diluted drink has an absorbance of **' + A.toFixed(3) + '**. The calibration line is A = (' + MK.num(ms) + ' [[M^{−1}]]) c + ' + b.toFixed(3) + '.', fields: [{ label: 'Concentration in the cuvette', unit: 'M', ans: c, sf: 3, slips: [[A * m, 'Divide by the slope. Do not multiply.'], [m / (A - b), 'That is upside down. The slope goes on the bottom.'], [d, 'That is the drink in the bottle. First find the solution in the cuvette.']] }, { label: 'Concentration in the drink', unit: 'M', ans: d, sf: 3, slips: [[c * v1 / v2, 'That makes the drink weaker than the cuvette. Undo the dilution: put 100.0 mL on top.'], [c, 'That is the solution in the cuvette. Now undo the dilution.']] }],
+    work: PRE.steps([['Concentration in the cuvette', '{{da: ' + A.toFixed(3) + ' − ' + b.toFixed(3) + ' // ' + ms + ' [[M^{−1}]] => ' + PRE.sig(c, 3) + ' M}}'], ['Undo the dilution', '{{da: ' + PRE.sig(c, 3) + ' M | 100.0 ~mL~ // ' + v1.toFixed(2) + ' ~mL~ => ' + PRE.sig(d, 3) + ' M}}']]) };
+});
+PRE.quiz([
+  ['A solution lets 10% of the light through. A second solution of the same dye is twice as concentrated. How much light gets through it?', ['5%', '1%', '20%', '0%'], 1, ['%T does not fall in step with concentration. Absorbance does.', 'The absorbance doubles from 1.000 to 2.000, and A = 2.000 means 1%.', 'More dye lets less light through.', 'Some light always gets through.']],
+  ['A clear solution absorbs mostly orange light. What color does it look?', ['Orange', 'Blue', 'Black', 'Red'], 1, ['Orange is the color that has been taken out.', 'Blue is opposite orange on the color wheel.', 'It would have to absorb every color to look black.', 'Red is next to orange, not opposite it.']],
+  ['Why is the absorbance measured at λ<sub>max</sub>?', ['The solution glows there', 'The line is steepest, so small differences in concentration show up best', 'The instrument works only there', 'The dye does not absorb there'], 1, ['The dye absorbs light. It does not give it off.', 'That is what greater sensitivity means.', 'It works at any wavelength in its range.', 'It absorbs the most there.']],
+  ['You add water past the line of the volumetric flask. What now?', ['Pipet out the extra', 'Write down the new volume by estimating', 'Pour it into the waste and make it again', 'Add a little more dye'], 2, ['Dye would come out with the water, so the concentration would still be unknown.', 'The flask has only one line, so you cannot read any other volume.', 'It is the only way to get a concentration you can trust.', 'You would not know how much to add.']],
+  ['A cuvette has a fingerprint on its clear side. The absorbance reads', ['too high', 'too low', 'correct'], 0, ['The smudge blocks some light, and the instrument counts that as dye.', 'Less light reaches the detector, which looks like more dye.', 'The instrument cannot tell a smudge from dye.']],
+  ['20.00 mL of a drink is diluted to 100.0 mL. The cuvette holds 3.10 × 10<sup>−6</sup> M dye. The drink itself is', ['6.20 × 10<sup>−7</sup> M', '3.10 × 10<sup>−6</sup> M', '1.55 × 10<sup>−5</sup> M', '3.10 × 10<sup>−5</sup> M'], 2, ['The drink was stronger before you added water, not weaker.', 'That is the diluted solution.', 'The dilution factor is 100.0 mL ÷ 20.00 mL = 5, so multiply by 5.', 'The dilution factor is 100.0 mL ÷ 20.00 mL = 5, not 10.']]
+]);
+</script>

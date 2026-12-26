@@ -1,0 +1,201 @@
+lab: Lewis Structures, Shape, and Polarity
+title: From a formula to a shape
+dek: About 35 minutes. Follow the electron pool step by step through four molecules, then turn each drawing into a shape and decide whether it is polar. Practice, then check yourself. A pencil helps.
+madeup: None of the molecules worked out here is on your lab’s list. The method is exactly the same, and the 22 structures in the table are still yours to draw.
+before: **Before the lab:** bring a pencil, a good eraser, and a periodic table. Draw one molecule from this page from memory. If you can do that, you are ready.
+credit: A review for the dry lab “Lewis Structures” and the section “Shape, Polarity, and Hybridization” in the CHM 2045C laboratory manual. The hybridization of atoms with more than four electron groups follows the manual’s table. Angles are for the ideal shapes.
+
+@@ why | Why we do this lab
+
+Boron trichloride and phosphorus trichloride have formulas that look alike: [[BCl3]] and [[PCl3]]. One molecule is flat, and the other is a pyramid. That difference makes one nonpolar and the other polar, and it changes how each one behaves.
+
+You cannot see that in the formula. But with a pencil and a count of electrons, you can work it out in about two minutes. The chain of reasoning is always the same:
+
+<ol class="chain"><li class="node">formula</li><li class="arrow" aria-hidden="true"></li><li class="node">Lewis structure</li><li class="arrow" aria-hidden="true"></li><li class="node">electron groups</li><li class="arrow" aria-hidden="true"></li><li class="node">shape</li><li class="arrow" aria-hidden="true"></li><li class="node result">polar or not</li></ol>
+
+This is a **dry lab**: no chemicals, 22 molecules and ions, and one method.
+
+@@ pool | Step by step: the electron pool
+
+Your manual keeps track of electrons in a “pool.” Count what you have, then spend it.
+
+1. **Count** the valence electrons. For an ion, **add** one for each negative charge and **subtract** one for each positive charge.
+2. **Choose the central atom.** It is usually the one that appears once, or the least electronegative. Hydrogen is never central.
+3. **Connect** every outer atom with a single bond. Each bond costs 2 electrons.
+4. **Fill the outer atoms** to 8 electrons (hydrogen stops at 2).
+5. **Put what is left on the central atom**, in pairs.
+6. **Check the central atom.** If it has fewer than 8, share a pair from an outer atom to make a double or triple bond.
+7. **Find the formal charges.**
+
+<div class="demo"><h3>Try it: walk through one</h3><div id="st-m"></div><div class="demo-grid"><div class="art" id="st-art"></div><div><div id="st-r"></div><p class="look" id="st-say" role="status"></p><div class="buttons"><button type="button" class="main" id="st-n">Next step</button><button type="button" id="st-b">Back</button></div></div></div></div>
+
+Some central atoms break the octet rule. Atoms from the **third row and below**, such as S, P, Cl, Br, I, and Xe, can hold **more** than 8. Atoms such as B and Be are often happy with **fewer**. Atoms from the second row, C, N, O, and F, can never go over 8.
+
+<div id="p1"></div>
+
+@@ formal | Formal charge
+
+Formal charge is bookkeeping. It compares the electrons that an atom brought with the electrons that it is given credit for in the drawing: all of its lone-pair electrons, and half of the electrons in its bonds.
+
+{{eq: formal charge = valence electrons − nonbonded electrons − {bonded electrons // 2}}}
+
+A quicker way to say the same thing: valence electrons, minus **dots**, minus **lines**.
+
+<div class="worked"><h3>Worked example: every atom in SO₂</h3><p>One oxygen has a double bond and 4 dots. The other has a single bond and 6 dots. Each number below is a count of electrons.</p><p class="sub">Double-bonded O: 6 − 4 − 2 = <span class="ans">0</span></p><p class="sub">Single-bonded O: 6 − 6 − 1 = <span class="ans">−1</span></p><p class="sub">S, with 2 dots and 3 lines: 6 − 2 − 3 = <span class="ans">+1</span></p><p class="da-note">Check: 0 + (−1) + (+1) = 0, the charge on the molecule. The formal charges must always add up to the overall charge.</p></div>
+
+Draw a circle around each formal charge, so that it is not mistaken for a stray mark or a lone pair.
+
+<div id="p2"></div>
+
+@@ res | Resonance and bond order
+
+In [[SO2]], the double bond could go to either oxygen. Both drawings are correct, and neither is the whole truth. The real molecule is **one** structure, an average of the two. It does not flip back and forth.
+
+<div class="figbox" id="f-res"></div>
+
+**Bond order** says how many pairs hold two atoms together, on average.
+
+{{eq: bond order = total number of bonds // number of places they can go ;; count the bonds between the same two kinds of atoms}}
+
+For [[SO2]], there are 3 bonds spread over 2 S–O positions, so the bond order is 3 bonds ÷ 2 positions = 1.5. Both S–O bonds have the same length, halfway between a single and a double bond.
+
+@@ shape | From electron groups to a shape
+
+Electrons repel. The groups around the central atom spread as far apart as they can. A **group** is a single bond, a double bond, a triple bond, or a lone pair. A double bond counts **once**, because both pairs point the same way.
+
+- **Geometry** is where all of the groups point, including the lone pairs.
+- **Shape** is what you see when you look only at the **atoms**.
+
+<div class="demo"><h3>Try it: build a shape and turn it</h3><div class="demo-grid"><div class="art" id="sh-art"></div><div><div id="sh-b"></div><div id="sh-l"></div><div id="sh-r"></div><div id="sh-t"></div><p class="look" id="sh-say" role="status"></p></div></div></div>
+
+To find the **hybridization**, count the groups and use up orbitals in order: one s, then three p, then d. Four groups need four orbitals: [[sp^{3}]]. Three groups need [[sp^{2}]].
+
+For more to turn and look at, open the <a href="https://neogio73.github.io/CHM1045/vsepr-geometry-explorer.html">VSEPR Geometry Explorer</a>.
+
+@@ polar | Polar or nonpolar?
+
+Two things have to be true for a molecule to be polar.
+
+1. It has **polar bonds**: the two atoms have different electronegativities.
+2. The pulls **do not cancel**. They cancel only when identical atoms are arranged evenly around the center.
+
+<div class="figbox figs"><div id="fp0"></div><div id="fp1"></div></div>
+
+A quick test: if the central atom has **no lone pairs** and **all the outer atoms are the same**, the molecule is nonpolar. If the outer atoms differ, it is polar. If there are lone pairs, it is usually polar. The exceptions are the linear and square planar shapes, where the lone pairs are spaced evenly around the center and balance.
+
+### Sort these
+
+<div id="s1"></div>
+
+@@ tips | Working through the table
+
+- **Write the electron count first**, in the margin, before you draw anything. Count again when you finish. The two numbers must match.
+- **Put brackets around ions**, with the charge outside at the top right.
+- **Draw every resonance structure.** The table has room for them.
+- **Molecules with two central atoms**, such as those with two carbons or two nitrogens, are done one center at a time. Each center has its own shape.
+- **Fill in every bond order.** A single bond has a bond order of 1.
+- **If you are stuck on which atom is central, ask** before you go on. Your manual says the same: with the wrong center, everything after it is wasted.
+
+@@ check | Check yourself
+
+<script>
+var G = PRE.G, $ = PRE.$;
+
+/* ---- drawing a Lewis structure ---- */
+function atom(x, y, t, col) { return G.circle(x, y, 17, { fill: '#fbfcfe' }) + '<text x="' + x + '" y="' + (y + 9) + '" text-anchor="middle" style="font:600 27px Georgia,serif;fill:' + (col || '#13223D') + '">' + t + '</text>'; }
+function bond(a, b, n) { var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, s = '', off = n === 1 ? [0] : n === 2 ? [-4, 4] : [-7, 0, 7]; off.forEach(function (o) { s += G.line(a[0] + ux * 18 - uy * o, a[1] + uy * 18 + ux * o, b[0] - ux * 18 - uy * o, b[1] - uy * 18 + ux * o, { stroke: '#13223D', 'stroke-width': 2.6 }); }); return s; }
+function pair(x, y, ang, col) { var a = ang * Math.PI / 180, cx = x + 23 * Math.cos(a), cy = y + 23 * Math.sin(a), px = -Math.sin(a) * 5.5, py = Math.cos(a) * 5.5; return G.circle(cx + px, cy + py, 2.9, { fill: col || '#003087' }) + G.circle(cx - px, cy - py, 2.9, { fill: col || '#003087' }); }
+function fch(x, y, t) { return G.circle(x, y, 9.5, { fill: '#fff', stroke: '#AB2A1C', 'stroke-width': 1.7 }) + '<text x="' + x + '" y="' + (y + 5.5) + '" text-anchor="middle" style="font:700 16px system-ui,sans-serif;fill:#AB2A1C">' + t + '</text>'; }
+/* outer atoms: [symbol, x, y, angles of lone pairs]; center: [symbol, x, y, lone pair angles] */
+var MOL = {
+  pcl3: { n: 'PCl3', c: ['P', 180, 100, [270]], o: [['Cl', 80, 130, [180, 90, 270]], ['Cl', 180, 200, [180, 0, 90]], ['Cl', 280, 130, [0, 90, 270]]], v: '5 + 3(7)', tot: 26, why: 'P appears once and is less electronegative than Cl.' },
+  so2: { n: 'SO2', c: ['S', 180, 100, [270]], o: [['O', 90, 160, [225, 135, 45]], ['O', 270, 160, [315, 45, 135]]], v: '6 + 2(6)', tot: 18, why: 'S appears once and is less electronegative than O.', dbl: [0], after: [[225, 90], [315, 45, 135]], fc: [[212, 78, '+'], [300, 128, '−']] },
+  ch2o: { n: 'CH2O', c: ['C', 180, 130, []], o: [['O', 180, 48, [180, 270, 0]], ['H', 100, 185, []], ['H', 260, 185, []]], v: '4 + 2(1) + 6', tot: 12, why: 'H can never be central, and C is less electronegative than O.', dbl: [0], after: [[200, 340], [], []], fc: [] },
+  sf4: { n: 'SF4', c: ['S', 180, 130, [0]], o: [['F', 180, 40, [180, 270, 0]], ['F', 180, 220, [180, 90, 0]], ['F', 90, 85, [135, 225, 315]], ['F', 90, 175, [45, 135, 225]]], v: '6 + 4(7)', tot: 34, why: 'S appears once.', big: true }
+};
+(function () {
+  var k = 'pcl3', st = 0;
+  function steps() {
+    var m = MOL[k], nb = m.o.length, out = m.o.filter(function (a) { return a[0] !== 'H'; }).length, used1 = nb * 2, used2 = out * 6, rest = m.tot - used1 - used2, S = [];
+    S.push([m.tot, 'Count: ' + m.v + ' = <b>' + m.tot + '</b> valence electrons. That is the pool.']);
+    S.push([m.tot, '<b>' + m.c[0] + '</b> goes in the center. ' + m.why]);
+    S.push([m.tot - used1, 'Connect ' + nb + ' outer atoms with single bonds. ' + nb + ' bonds × 2 electrons = ' + used1 + '. Pool: ' + m.tot + ' − ' + used1 + ' = <b>' + (m.tot - used1) + '</b>.']);
+    S.push([rest, 'Fill the outer atoms to 8.' + (out < nb ? ' H is already full with 2.' : '') + ' ' + out + ' atom' + (out > 1 ? 's' : '') + ' × 6 electrons = ' + used2 + '. Pool: ' + (m.tot - used1) + ' − ' + used2 + ' = <b>' + rest + '</b>.']);
+    S.push([0, rest ? 'Put the last ' + rest + ' electrons on ' + m.c[0] + ' as a lone pair. The pool is empty.' : 'The pool is already empty, so ' + m.c[0] + ' gets no lone pairs.']);
+    var have = nb * 2 + rest;
+    S.push([0, m.dbl ? m.c[0] + ' has only ' + have + ' electrons. Turn one lone pair from O into a second bond. Now ' + m.c[0] + ' has 8.' + (k === 'so2' ? ' The other oxygen could have done it instead, so there are two resonance structures.' : '') : m.big ? 'S has <b>10</b> electrons. That is allowed, because S is in the third row. Stop here.' : m.c[0] + ' has ' + have + ' electrons. Stop here.']);
+    S.push([0, k === 'so2' ? 'Formal charges: +1 on S, −1 on the single-bonded O, and 0 on the other. They add up to 0.' : 'Every formal charge is 0. That is the sign of a very good structure.']);
+    return S;
+  }
+  function draw() {
+    var m = MOL[k], S = steps(), s = '', dbl = st >= 5 && m.dbl;
+    if (st === 0) s = '<text x="180" y="138" text-anchor="middle" style="font:600 46px Georgia,serif;fill:#13223D">' + m.n.replace(/\d/g, function (d) { return '<tspan dy="12" font-size="30">' + d + '</tspan><tspan dy="-12" font-size="46">&#8203;</tspan>'; }) + '</text>';
+    else {
+      if (st >= 2) m.o.forEach(function (a, i) { s += bond([m.c[1], m.c[2]], [a[1], a[2]], dbl && m.dbl.indexOf(i) >= 0 ? 2 : 1); });
+      if (st >= 3) m.o.forEach(function (a, i) { (dbl && m.after ? m.after[i] : a[3]).forEach(function (g) { s += pair(a[1], a[2], g); }); });
+      if (st >= 4) m.c[3].forEach(function (g) { s += pair(m.c[1], m.c[2], g, '#8A4B00'); });
+      s += atom(m.c[1], m.c[2], m.c[0], '#8A4B00'); if (st >= 2) m.o.forEach(function (a) { s += atom(a[1], a[2], a[0]); }); else m.o.forEach(function (a) { s += '<g opacity=".35">' + atom(a[1], a[2], a[0]) + '</g>'; });
+      if (st >= 6 && m.fc) m.fc.forEach(function (f) { s += fch(f[0], f[1], f[2]); });
+    }
+    PRE.svg('st-art', 360, 262, 'Step ' + (st + 1) + ' of 7 for ' + m.n + '. ' + S[st][1].replace(/<[^>]+>/g, ''), s);
+    $('st-r').innerHTML = PRE.readouts([['Step', (st + 1) + ' of 7'], ['Electrons left in the pool', S[st][0]]]); $('st-say').innerHTML = S[st][1]; $('st-n').textContent = st === 6 ? 'Start over' : 'Next step'; $('st-b').disabled = st === 0;
+  }
+  PRE.choice('st-m', { label: 'Molecule', value: 'pcl3', options: [['pcl3', '[[PCl3]]'], ['ch2o', '[[CH2O]]'], ['so2', '[[SO2]]'], ['sf4', '[[SF4]]']] }, function (v) { k = v; st = 0; draw(); });
+  PRE.on('st-n', function () { st = (st + 1) % 7; draw(); }); PRE.on('st-b', function () { if (st) st--; draw(); }); draw();
+})();
+(function () {
+  function one(x, left) { var L = [x - 80, 120], R = [x + 80, 120], C = [x, 66]; return bond(C, L, left ? 2 : 1) + bond(C, R, left ? 1 : 2) + (left ? pair(L[0], L[1], 200) + pair(L[0], L[1], 90) + pair(R[0], R[1], 315) + pair(R[0], R[1], 45) + pair(R[0], R[1], 135) : pair(R[0], R[1], 340) + pair(R[0], R[1], 90) + pair(L[0], L[1], 225) + pair(L[0], L[1], 135) + pair(L[0], L[1], 45)) + pair(C[0], C[1], 270, '#8A4B00') + atom(C[0], C[1], 'S', '#8A4B00') + atom(L[0], L[1], 'O') + atom(R[0], R[1], 'O') + fch(x + 32, 46, '+') + (left ? fch(R[0] + 34, 92, '−') : fch(L[0] - 34, 92, '−')); }
+  PRE.svg('f-res', 640, 170, 'The two resonance structures of sulfur dioxide, joined by a double-headed arrow. The double bond is on the left in one and on the right in the other.', one(140, true) + one(500, false) + G.arrow(320, 100, 350, 100) + G.arrow(320, 100, 290, 100));
+})();
+
+/* ---- shapes in 3D ---- */
+(function () {
+  var s3 = Math.sqrt(3) / 2, T = [[0, 1, 0], [0.943, -.333, 0], [-.471, -.333, .816], [-.471, -.333, -.816]], BP = [[0, 1, 0], [0, -1, 0], [1, 0, 0], [-.5, 0, s3], [-.5, 0, -s3]], O = [[0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]];
+  var GEO = { 2: { d: [[1, 0, 0], [-1, 0, 0]], g: 'linear', h: 'sp', lp: [] }, 3: { d: [[0, 1, 0], [s3, -.5, 0], [-s3, -.5, 0]], g: 'trigonal planar', h: 'sp<sup>2</sup>', lp: [0] }, 4: { d: T, g: 'tetrahedral', h: 'sp<sup>3</sup>', lp: [0, 1] }, 5: { d: BP, g: 'trigonal bipyramidal', h: 'sp<sup>3</sup>d', lp: [2, 3, 4] }, 6: { d: O, g: 'octahedral', h: 'sp<sup>3</sup>d<sup>2</sup>', lp: [0, 1, 2, 3] } };
+  var NAME = { '2,0': 'linear', '3,0': 'trigonal planar', '2,1': 'bent, near 120°', '4,0': 'tetrahedral', '3,1': 'trigonal pyramidal', '2,2': 'bent, near 109°', '5,0': 'trigonal bipyramidal', '4,1': 'seesaw', '3,2': 'T-shaped', '2,3': 'linear', '6,0': 'octahedral', '5,1': 'square pyramidal', '4,2': 'square planar' }, b = 3, l = 1, r = 30;
+  function draw() {
+    var n = b + l, key = b + ',' + l, g = GEO[n];
+    if (!NAME[key]) { PRE.svg('sh-art', 340, 280, 'No picture for this combination', G.text(170, 140, 'This combination is not in the table.', {})); $('sh-r').innerHTML = PRE.readouts([['Electron groups', n], ['Hybridization', 'none'], ['Geometry (all groups)', 'none'], ['Shape (atoms only)', 'none listed']]); $('sh-say').innerHTML = 'Your manual’s table stops at 6 groups and lists only the common shapes. Try another combination.'; return; }
+    var a = r * Math.PI / 180, tl = .32, lone = g.lp.slice(0, l), pts = g.d.map(function (v, i) { var x = v[0] * Math.cos(a) + v[2] * Math.sin(a), z = -v[0] * Math.sin(a) + v[2] * Math.cos(a), y = v[1] * Math.cos(tl) - z * Math.sin(tl); z = v[1] * Math.sin(tl) + z * Math.cos(tl); return { x: 170 + x * 98 * (1 + z * .12), y: 142 - y * 98 * (1 + z * .12), z: z, lp: lone.indexOf(i) >= 0 }; }).concat([{ x: 170, y: 142, z: 0, c: 1 }]).sort(function (p, q) { return p.z - q.z; }), s = '';
+    pts.forEach(function (p) {
+      if (p.c) { s += G.ball(170, 142, 27, '#0B3C99'); return; }
+      if (p.lp) { var dx = p.x - 170, dy = p.y - 142, L = Math.hypot(dx, dy) || 1, ang = Math.atan2(dy, dx) * 180 / Math.PI, m = Math.max(38, L * .62); s += '<g transform="translate(' + (170 + dx / L * m * .95) + ' ' + (142 + dy / L * m * .95) + ') rotate(' + ang + ')"><ellipse rx="' + m * .5 + '" ry="17" fill="#F1C400" opacity=".55"/><ellipse rx="' + m * .5 + '" ry="17" fill="url(#g-ball)" opacity=".55"/></g>'; }
+      else { var R = 17 + p.z * 4; var ux = p.x - 170, uy = p.y - 142, ul = Math.hypot(ux, uy) || 1, k0 = p.z > 0 ? Math.min(23, ul * .55) / ul : 0, sx = 170 + ux * k0, sy = 142 + uy * k0; s += G.line(sx, sy, p.x, p.y, { stroke: '#6A7E9A', 'stroke-width': 9 + p.z * 2, 'stroke-linecap': 'round' }) + G.line(sx, sy, p.x, p.y, { stroke: '#C3D0E0', 'stroke-width': 3.5 + p.z, 'stroke-linecap': 'round' }) + G.ball(p.x, p.y, R + 2, '#4E9FE8'); }
+    });
+    PRE.svg('sh-art', 340, 280, b + ' bonded atoms and ' + l + ' lone pair' + (l === 1 ? '' : 's') + ' around a center. The geometry is ' + g.g + ' and the shape is ' + NAME[key] + '.', s);
+    $('sh-r').innerHTML = PRE.readouts([['Electron groups', n], ['Hybridization', g.h], ['Geometry (all groups)', g.g], ['Shape (atoms only)', NAME[key]]]);
+    $('sh-say').innerHTML = l === 0 ? 'With no lone pairs, the geometry and the shape have the same name.' : 'The yellow lobe' + (l > 1 ? 's are lone pairs. They take' : ' is a lone pair. It takes') + ' up space, but the shape is named for the atoms only.';
+  }
+  PRE.choice('sh-b', { label: 'Bonded atoms', value: 3, options: [[2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6']] }, function (v) { b = +v; draw(); }); PRE.choice('sh-l', { label: 'Lone pairs on the center', value: 1, options: [[0, '0'], [1, '1'], [2, '2'], [3, '3']] }, function (v) { l = +v; draw(); });
+  PRE.range('sh-t', { label: 'Turn it', min: 0, max: 360, step: 5, value: 30, fmt: function (v) { return v + '°'; } }, function (v) { r = v; draw(); }); draw();
+})();
+(function () {
+  function mol(top, name, l1, l2, arrow) {
+    var x = 170, C = [x, 96], P = [[x, 32], [x - 66, 134], [x + 66, 134], [x + 8, 158]], T = [top, 'Cl', 'Cl', 'Cl'], s = '';
+    P.forEach(function (p) { s += G.line(C[0], C[1], p[0], p[1], { stroke: '#6A7E9A', 'stroke-width': 7 }) + G.line(C[0], C[1], p[0], p[1], { stroke: '#C3D0E0', 'stroke-width': 3 }); });
+    s += G.ball(C[0], C[1], 18, '#A9B6C8') + G.text(C[0], C[1] + 5, 'C', { c: 'lab-b' });
+    P.forEach(function (p, i) { s += G.ball(p[0], p[1], 18, T[i] === 'H' ? '#F2F5F9' : '#8FD39F') + G.text(p[0], p[1] + 5, T[i], { c: 'lab-b' }); });
+    return s + (arrow ? G.arrow(286, 50, 286, 142, '#AB2A1C') : '') + G.text(x, 204, name, { c: 'lab-b' }) + G.text(x, 224, l1, {}) + G.text(x, 242, l2, {});
+  }
+  PRE.svg('fp0', 340, 252, 'Carbon tetrachloride: four equal pulls, evenly spaced, cancel. It is nonpolar.', mol('Cl', 'CCl_{4}: nonpolar', 'Four equal pulls, evenly spaced.', 'They cancel.', false));
+  PRE.svg('fp1', 340, 252, 'Chloroform: one side is different, so an overall pull toward the chlorine atoms is left. It is polar.', mol('H', 'CHCl_{3}: polar', 'One side is different.', 'An overall pull is left.', true));
+})();
+PRE.sort('s1', { groups: [['p', 'Polar'], ['n', 'Nonpolar']], show: 6, nudge: 'Draw it. Are there lone pairs on the center? Are the outer atoms all the same?', items: [
+  ['[[PCl3]], trigonal pyramidal', 'p', 'The lone pair on P means that the three pulls do not cancel.'], ['[[SF6]], octahedral', 'n', 'Six identical atoms, evenly spaced, with no lone pairs.'], ['[[H2S]], bent', 'p', 'Two lone pairs bend it, so the pulls do not cancel.'], ['[[CS2]], linear', 'n', 'Two identical pulls in opposite directions.'], ['[[PF5]], trigonal bipyramidal', 'n', 'Five identical atoms arranged evenly.'], ['[[SF4]], seesaw', 'p', 'The lone pair spoils the symmetry.'], ['[[CH2Cl2]], tetrahedral', 'p', 'The outer atoms are not all the same.'], ['[[BCl3]], trigonal planar', 'n', 'Three identical atoms at 120°, with no lone pairs.'], ['[[CH2O]], trigonal planar', 'p', 'The oxygen pulls much harder than the two hydrogens.'], ['[[KrF4]], square planar', 'n', 'The two lone pairs sit opposite each other, and the four F atoms balance.']] });
+PRE.practice('p1', 'Practice: count the valence electrons', function () {
+  var k = PRE.pick([['SiCl4', '4 + 4(7)', 32, 4, 0], ['SO3^2-', '6 + 3(6) + 2', 26, 3, 2], ['PF5', '5 + 5(7)', 40, 5, 0], ['ClO3^-', '7 + 3(6) + 1', 26, 3, 1], ['PH4^+', '5 + 4(1) − 1', 8, 4, -1], ['ICl4^-', '7 + 4(7) + 1', 36, 4, 1], ['SeF4', '6 + 4(7)', 34, 4, 0], ['NOCl', '5 + 6 + 7', 18, 2, 0], ['AsCl3', '5 + 3(7)', 26, 3, 0], ['SO4^2-', '6 + 4(6) + 2', 32, 4, 2], ['H3O^+', '3(1) + 6 − 1', 8, 3, -1], ['HCN', '1 + 4 + 5', 10, 2, 0]]), a = k[2] - 2 * k[3];
+  return { ask: 'For **[[' + k[0] + ']]**, find the size of the electron pool, and what is left after every outer atom is connected with a single bond.', fields: [{ label: 'Valence electrons', unit: 'electrons', ans: k[2], dp: 0, tol: .01, slips: k[4] ? [[k[2] - k[4], 'You left out the charge. ' + (k[4] > 0 ? 'A negative ion has extra electrons, so add them.' : 'A positive ion has lost electrons, so subtract them.')], [k[2] - 2 * k[4], 'The charge went the wrong way. ' + (k[4] > 0 ? 'Negative means extra electrons.' : 'Positive means missing electrons.')]] : [], hint: 'Add up the group numbers. For groups 13 to 18, the last digit is the number of valence electrons.' }, { label: 'Left after the single bonds', unit: 'electrons', ans: a, dp: 0, tol: .01, slips: [[k[2] - k[3], 'Each bond uses 2 electrons, not 1.']] }], work: '<p class="sub">' + k[1] + ' = <strong>' + k[2] + '</strong> electrons</p><p class="sub">' + k[3] + ' bonds × 2 electrons = ' + 2 * k[3] + ' electrons</p><p class="sub">' + k[2] + ' − ' + 2 * k[3] + ' = <strong>' + a + '</strong> electrons left</p>' };
+});
+PRE.practice('p2', 'Practice: formal charge', function () {
+  var k = PRE.pick([['the oxygen in a structure where it has one single bond and three lone pairs', 'O', 6, 6, 1], ['the nitrogen in [[NH4^+]], which has four single bonds and no lone pairs', 'N', 5, 0, 4], ['the phosphorus in [[PCl3]]', 'P', 5, 2, 3], ['the sulfur in a structure where it has two lone pairs and one single bond', 'S', 6, 4, 1], ['the sulfur in a structure where it has one lone pair and three bonds', 'S', 6, 2, 3], ['the oxygen in [[H3O^+]], which has three single bonds and one lone pair', 'O', 6, 2, 3], ['the chlorine in [[ClO3^-]], drawn with three single bonds and one lone pair', 'Cl', 7, 2, 3], ['the carbon in [[CN^-]], which has one triple bond and one lone pair', 'C', 4, 2, 3], ['a nitrogen atom that has two double bonds and no lone pairs', 'N', 5, 0, 4]]), f = k[2] - k[3] - k[4], z = (f > 0 ? '+' : f < 0 ? '−' : '') + Math.abs(f);
+  return { ask: 'What is the formal charge on ' + k[0] + '?', fields: [{ label: 'Formal charge', unit: '', ans: f, dp: 0, tol: .01, text: z, slips: [[k[2] - k[3] - 2 * k[4], 'Count only half of the bonding electrons: one for each line.'], [k[2] - k[3] / 2 - k[4], 'Count the electrons in the lone pairs, not the pairs.']] }], work: '<p class="sub">valence − dots − lines = ' + k[2] + ' − ' + k[3] + ' − ' + k[4] + ' = <strong>' + z + '</strong></p>' };
+});
+PRE.quiz([
+  ['How many valence electrons go into the structure of [[SO3^2-]]?', ['22', '24', '26', '28'], 2, ['The charge of 2− means two extra electrons, not two fewer.', 'You left out the two extra electrons from the charge.', '6 + 3(6) + 2 = 26.', 'Add 2 for the charge, not 4.']],
+  ['Which atom can hold more than 8 electrons?', ['C', 'N', 'O', 'S'], 3, ['Carbon is in the second row.', 'Nitrogen is in the second row.', 'Oxygen is in the second row.', 'Sulfur is in the third row.']],
+  ['The central atom has 3 bonded atoms and 1 lone pair. What is the **shape**?', ['Tetrahedral', 'Trigonal planar', 'Trigonal pyramidal', 'Bent'], 2, ['That is the geometry of the four groups. The shape counts only the atoms.', 'That needs three groups and no lone pairs.', 'Four groups, one of them invisible.', 'A bent shape has only two bonded atoms.']],
+  ['A double bond counts as how many electron groups?', ['One', 'Two', 'Four'], 0, ['Both pairs point in the same direction.', 'The two pairs sit between the same two atoms, so they count together.', 'That is the number of electrons, not of groups.']],
+  ['Two resonance structures can be drawn for a molecule. The real molecule', ['switches between them many times a second', 'is half of one kind of molecule and half of the other', 'is one structure that is an average of the two', 'is whichever has the lower formal charge'], 2, ['It does not switch. Nothing is moving back and forth.', 'Every molecule is the same.', 'That is why its bonds have equal lengths.', 'Equivalent resonance structures have the same formal charges.']],
+  ['A molecule has four polar bonds and is nonpolar. How can that be?', ['It cannot', 'The pulls point evenly in all directions and cancel', 'The bonds are weak', 'It has no lone pairs anywhere'], 1, ['It can. [[CCl4]] is an example.', 'Polar bonds alone are not enough. The arrangement matters.', 'Strength has nothing to do with it.', 'The outer atoms can have lone pairs. What matters is the arrangement around the center.']]
+]);
+</script>

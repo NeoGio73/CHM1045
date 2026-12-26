@@ -1,0 +1,163 @@
+lab: The Atomic Spectrum of Hydrogen
+title: Energy levels and the lines of hydrogen
+dek: About 30 minutes. This is a dry lab: no chemicals, only a calculator and a graph. Learn what each equation means, practice the calculations on an imaginary atom, and see how a jump becomes a color.
+madeup: The practice here uses **atom Q**, an imaginary one-electron atom with its own energy constant. The equations are the ones in your lab manual, but the numbers are different. The hydrogen tables are still yours to fill in.
+before: **Before the lab:** make sure that you can type numbers such as 6.626 × 10<sup>−34</sup> into your calculator with its EE or EXP key. Bring a ruler for the graph.
+credit: A review for the dry lab “The Atomic Spectrum of Hydrogen” in the CHM 2045C laboratory manual. Constants: h = 6.626 × 10<sup>−34</sup> J·s and c = 2.998 × 10<sup>8</sup> m/s. Atom Q is imaginary; hydrogen’s constant is 2.18 × 10<sup>−18</sup> J.
+
+@@ why | Why we do this lab
+
+Pass electricity through hydrogen gas and it glows pink. Send that light through a prism and you do not get a rainbow. You get a few thin lines, always at the same wavelengths, with darkness between them.
+
+For almost thirty years nobody could say why. In 1885 a schoolteacher named Johann Balmer found a formula that fit the visible lines, but it was only a pattern in numbers. In 1913 Niels Bohr explained it: **an electron in an atom can have only certain energies.** Each line is an electron dropping from one allowed energy to another.
+
+In this lab you will do what Bohr did. You will calculate the energies, calculate the wavelengths, and then compare them with lines that people have actually measured.
+
+<div class="parts four"><div class="part-card"><div id="f1"></div><h3>I · Levels</h3><p>Calculate the energy of the first ten levels.</p></div><div class="part-card" style="--c:#C79B00"><div id="f2"></div><h3>II · Graph</h3><p>Plot energy against n and see the pattern.</p></div><div class="part-card" style="--c:#2F7FC1"><div id="f3"></div><h3>III · Jumps</h3><p>Turn each energy difference into a wavelength.</p></div><div class="part-card" style="--c:#1B7A40"><div id="f4"></div><h3>IV · Match</h3><p>Find which jump made each measured line.</p></div></div>
+
+@@ levels | Energy levels
+
+{{eq: E<sub>n</sub> = −2.18e-18 J // n<sup>2</sup> ;; hydrogen; n = 1, 2, 3, …}}
+
+The number **n** is the principal quantum number. It can be 1, 2, 3, and so on, but never 1.5. The energies in between do not exist for this electron. That is what **quantized** means: like the steps of a staircase, not a ramp.
+
+### Why are the energies negative?
+
+Zero is defined as the energy of an electron that has just escaped from the atom. An electron inside the atom has less energy than that, because you would have to add energy to pull it out. Less than zero is negative.
+
+- **n = 1** is the most negative, so it is the lowest and most stable. This is the **ground state**.
+- As n grows, the energy climbs toward zero and the levels crowd together.
+- Every level above n = 1 is an **excited state**.
+
+<div class="worked"><h3>Worked example: atom Q, n = 2</h3><p>For atom Q the constant is 3.00e-18 J instead of 2.18e-18 J.</p>{{da: −3.00e-18 J // 2<sup>2</sup> => −0.750e-18 J}}<p class="da-note">Square n first, then divide. Your manual asks you to leave the power as 10<sup>−18</sup> in every row, so write −0.750 × 10<sup>−18</sup> J rather than −7.50 × 10<sup>−19</sup> J. Then all ten numbers fit on one graph.</p></div>
+
+@@ graph | What the graph shows
+
+<div class="demo"><h3>Try it: from numbers to a picture</h3><div class="demo-grid"><div class="graph-box" id="gr-g"></div><div><div id="gr-c"></div><div id="gr-r"></div><p class="look" id="gr-say" role="status"></p></div></div></div>
+
+When you draw yours by hand, use **evenly spaced** values of n on the x-axis, put zero at the **top** of the energy axis, and label both axes. Plot points, not bars.
+
+@@ jump | Jumps, and the sign of ΔE
+
+When an electron changes levels, the change in its energy is always **final minus initial**.
+
+{{eq: ΔE = E<sub>final</sub> − E<sub>initial</sub>}}
+
+Putting the level equation in for both energies gives the form that you will use:
+
+{{eq: ΔE = −2.18e-18 J × ({1 // n<sub>f</sub><sup>2</sup>} − {1 // n<sub>i</sub><sup>2</sup>}) ;; hydrogen}}
+
+<div class="parts two"><div class="part-card" style="--c:#1B7A40"><h3>Falling: n<sub>f</sub> is smaller than n<sub>i</sub></h3><p>The electron <strong>loses</strong> energy. ΔE is negative. The atom <strong>gives off</strong> a photon. This is an emission line.</p></div><div class="part-card" style="--c:#003087"><h3>Rising: n<sub>f</sub> is larger than n<sub>i</sub></h3><p>The electron <strong>gains</strong> energy. ΔE is positive. The atom has to <strong>take in</strong> a photon.</p></div></div>
+
+<div class="callout warn"><h3>Correct this in your manual</h3><p>Under Equation 3, the 2023 manual says that energy is released if n<sub>f</sub> &gt; n<sub>i</sub>. The sign is turned around. Light is released when the electron <strong>falls</strong>, which is <strong>n<sub>f</sub> &lt; n<sub>i</sub></strong>.</p></div>
+
+@@ wave | From energy to wavelength
+
+The photon carries away exactly the energy that the electron lost. A photon’s energy sets its wavelength:
+
+{{eq: λ = h c // |ΔE| ;; h = 6.626e-34 J·s, c = 2.998e8 m/s}}
+
+Use the size of ΔE and drop the minus sign, because a wavelength cannot be negative. The answer comes out in meters, so convert it to nanometers.
+
+Energy is on the bottom of the fraction. So **a big jump gives a short wavelength**, and a small jump gives a long one.
+
+<div class="worked"><h3>Worked example: atom Q falls from n = 4 to n = 2</h3>
+<p class="da-label">1. Change in energy</p><p class="sub">1/2² − 1/4² = 0.2500 − 0.0625 = 0.1875</p>{{da: −3.00e-18 J | 0.1875 => −5.63e-19 J}}<p class="da-note">Negative, so light is given off.</p>
+<p class="da-label">2. Wavelength in meters</p>{{da: 6.626e-34 ~J~·~s~ | 2.998e8 m // 1 ~s~ | 1 // 5.625e-19 ~J~ => 3.53e-7 m}}
+<p class="da-label">3. Wavelength in nanometers</p>{{da: 3.53e-7 ~m~ | 1e9 nm // 1 ~m~ => 353 nm}}<p class="da-note">That is ultraviolet, just past violet. You could not see it.</p></div>
+
+<div id="p1"></div>
+
+@@ series | See the jumps
+
+<div class="demo"><h3>Try it: drop an electron in atom Q</h3><div class="demo-grid"><div class="art" id="ju-art"></div><div><div id="ju-i"></div><div id="ju-f"></div><div id="ju-r"></div><p class="look" id="ju-say" role="status"></p></div></div><div class="art" id="ju-sp" style="margin-top:12px"></div></div>
+
+Look at what happens when you keep the **final** level the same and change the starting one. The lines that share a final level form a family, called a **series**. In hydrogen, the families have names, such as Lyman, Balmer, and Paschen. In the post-lab questions, you will work out what the Balmer lines have in common.
+
+@@ match | Matching lines to jumps
+
+In Part IV you get a list of measured wavelengths and have to say which jump made each one. Here is how to do it.
+
+1. Look for a value in your table that is within about 1 nm in the short wavelengths, or within about 0.1% in the long ones. Your constant has three significant figures, so an exact match is not expected.
+2. Four of the lines will not be in your table, because they start from levels **above n = 6**. You already have the energies of levels 7 to 10.
+3. Decide which **family** a leftover line belongs to. In any one series, starting from a higher level gives a **shorter** wavelength. So look at which two known lines it falls near.
+4. Test your guess by calculating it.
+
+### Very high starting levels
+
+What happens to the wavelength as the starting level goes up to 10, 100, and 1000? Try it here with atom Q. In the post-lab questions, you will do the same for hydrogen and use your graph to explain what you see.
+
+<div class="demo"><h3>Try it: high starting levels in atom Q, ending on n = 1</h3><div class="demo-grid"><div><div id="li-c"></div></div><div id="li-r"></div></div><p class="look" id="li-say" role="status"></p></div>
+
+@@ tips | Tips for the arithmetic
+
+- **Use the EE or EXP key**, not “× 10 ^”. Typing 6.626 × 10 ^ −34 on the bottom of a fraction without parentheses is the most common way to get a wrong answer.
+- **Square n before you divide.** 3² = 9, not 6.
+- **Keep at least four digits** until the end. The difference between two close numbers loses digits fast.
+- **Check the size.** Visible light is about 400 nm to 700 nm. If you get 5.21e-7, you are still in meters.
+- **Check the trend.** Across a row of Table 2, the wavelengths should change steadily. One that jumps out of line is a mistake.
+- **Split up the table** with your partner, then trade and check five of each other’s numbers.
+
+@@ check | Check yourself
+
+<script>
+var G = PRE.G, $ = PRE.$, K = 3.00e-18, H = 6.626e-34, C = 2.998e8;
+function E(n) { return -K / (n * n); }
+function lam(i, f) { return H * C / Math.abs(E(f) - E(i)) * 1e9; }
+function rgb(l) { var r = 0, g = 0, b = 0; if (l < 380 || l > 750) return null; if (l < 440) { r = (440 - l) / 60; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; } else if (l < 510) { g = 1; b = (510 - l) / 20; } else if (l < 580) { r = (l - 510) / 70; g = 1; } else if (l < 645) { r = 1; g = (645 - l) / 65; } else r = 1; return 'rgb(' + [r, g, b].map(function (x) { return Math.round(255 * Math.pow(x, .8)); }).join(',') + ')'; }
+PRE.svg('f1', 180, 120, 'Energy levels crowding together toward the top', [0, 1, 2, 3, 4, 5].map(function (i) { var n = i + 1; return G.line(30, 108 - 92 * (1 - 1 / (n * n)), 150, 108 - 92 * (1 - 1 / (n * n)), { stroke: '#003087', 'stroke-width': 3 }); }).join(''));
+PRE.svg('f2', 180, 120, 'Points that rise steeply and then level off', G.path('M26 10 V104 H168', { fill: 'none', stroke: '#13223D', 'stroke-width': 2 }) + G.text(97, 119, 'n', { c: 'lab-s' }) + G.text(14, 56, 'energy', { c: 'lab-s', r: -90 }) + [1, 2, 3, 4, 5, 6, 7].map(function (n) { return G.circle(22 + n * 19, 92 - 74 * (1 - 1 / (n * n)), 4.5, { fill: '#C79B00', stroke: '#13223D' }); }).join(''));
+PRE.svg('f3', 180, 120, 'An electron falls between two levels and a wave leaves', G.line(20, 26, 96, 26, { stroke: '#003087', 'stroke-width': 3 }) + G.line(20, 96, 96, 96, { stroke: '#003087', 'stroke-width': 3 }) + G.arrow(58, 32, 58, 90) + G.path('M100 60 q7 -18 14 0 t14 0 t14 0 t14 0', { fill: 'none', stroke: '#2F7FC1', 'stroke-width': 3 }));
+PRE.svg('f4', 180, 120, 'Four bright lines on black', G.rect(14, 34, 152, 54, { rx: 4, fill: '#0b0f1a' }) + [[36, '#8a4bff'], [50, '#5a6bff'], [80, '#31d3ff'], [146, '#ff4040']].map(function (k) { return G.line(k[0], 38, k[0], 84, { stroke: k[1], 'stroke-width': 3 }); }).join(''));
+
+(function () {
+  function draw(n) {
+    var p = PRE.plot({ w: 460, h: 330, l: 62, x: [0, 10, 1], y: [-3.5, 0, .5], xl: 'n', yl: 'Energy (× 10⁻¹⁸ J)' }), s = p.s, i;
+    for (i = 1; i <= n; i++) s += G.circle(p.X(i), p.Y(E(i) * 1e18), 6, { fill: i === n ? '#003087' : '#C79B00', stroke: '#13223D' });
+    PRE.svg('gr-g', 460, 330, 'Energy of atom Q against n, for n = 1 to ' + n + '. The points rise steeply at first and then flatten out just below zero.', s);
+    $('gr-r').innerHTML = PRE.readouts([['Energy of level ' + n, (E(n) * 1e18).toFixed(n > 5 ? 4 : 3).replace('-', '−') + 'e-18 J'], ['Gap below it', n > 1 ? ((E(n) - E(n - 1)) * 1e18).toFixed(n > 5 ? 4 : 3) + 'e-18 J' : 'none']]);
+    $('gr-say').innerHTML = n === 1 ? 'The ground state sits far below everything else.' : n < 4 ? 'The first gaps are huge.' : n < 8 ? 'Each new gap is much smaller than the one before.' : 'The points are nearly flat now. They get closer and closer to zero but never reach it.';
+  }
+  PRE.range('gr-c', { label: 'Highest level plotted', min: 1, max: 10, step: 1, value: 4, fmt: function (v) { return 'n = ' + v; } }, draw); draw(4);
+})();
+(function () {
+  var i = 3, f = 2;
+  function y(n) { return 300 - 270 * (1 - 1 / (n * n)); }
+  function draw() {
+    var s = '', n, up = f > i, l = i === f ? 0 : lam(i, f), col = l ? rgb(l) : null;
+    for (n = 1; n <= 6; n++) s += G.line(60, y(n), 300, y(n), { stroke: n === i || n === f ? '#003087' : '#7C93B3', 'stroke-width': n === i || n === f ? 3.5 : 2 }) + (n !== 6 ? G.path('M302 ' + (n === 5 ? 39 : y(n)) + ' L314 ' + (n === 5 ? 39 : y(n)) + ' L324 ' + [0, 300, 116, 84, 58, 32][n], { fill: 'none', stroke: '#9DB0C6', 'stroke-width': 1 }) + G.text(329, [0, 305, 121, 89, 63, 37][n], n === 5 ? 'n = 5 and 6' : 'n = ' + n, { a: 'start' }) : '');
+    s += G.line(60, 28, 300, 28, { stroke: '#7C93B3', 'stroke-width': 1, 'stroke-dasharray': '3 4' }) + G.text(54, 24, '0 J', { a: 'end', c: 'lab-s' }) + G.text(62, 291, '−3.00 × 10⁻¹⁸ J', { a: 'start', c: 'lab-s' });
+    if (i !== f) s += (Math.abs(y(i) - y(f)) > 14 ? G.arrow(up ? 200 : 150, y(i) + (up ? -4 : 4), up ? 200 : 150, y(f) + (up ? 2 : -2), '#8A4B00') : '') + G.ball(up ? 200 : 150, y(i), 7, '#C77A1E') + G.path('M' + (up ? 78 : 176) + ' 200 q9 -20 18 0 t18 0 t18 0' + (up ? '' : ' t18 0 t18 0'), { fill: 'none', stroke: col || '#44546F', 'stroke-width': 3.5 }) + (up ? '' : G.arrow(268, 200, 284, 200, col || '#44546F')) + G.text(up ? 105 : 226, 232, up ? 'photon taken in' : 'photon given off', { c: 'lab-s' });
+    PRE.svg('ju-art', 420, 316, 'Energy levels of atom Q. The electron goes from n = ' + i + ' to n = ' + f + '.', s);
+    var sw = PRE.narrow() ? 380 : 720, sp = G.rect(0, 0, sw, 70, { fill: '#0b0f1a' }), X = function (w) { return 14 + (w - 60) / (800 - 60) * (sw - 28); };
+    sp += '<defs><linearGradient id="vis">' + [380, 440, 490, 510, 580, 645, 750].map(function (w) { return '<stop offset="' + (w - 380) / 370 + '" stop-color="' + rgb(w) + '"/>'; }).join('') + '</linearGradient></defs>' + G.rect(X(380), 54, X(750) - X(380), 8, { fill: 'url(#vis)' });
+    if (l >= 800) sp += '<text x="' + (sw - 12) + '" y="42" text-anchor="end" style="fill:#FFD76A;font:600 13px system-ui,sans-serif">infrared, off scale →</text>'; if (l && l < 800) sp += G.line(X(l), 26, X(l), 52, { stroke: col || '#ffffff', 'stroke-width': 4 });
+    sp += '<g style="fill:#dfe8f5;font:12px system-ui,sans-serif"><text x="' + (X(380) + 20) / 2 + '" y="20" text-anchor="middle">ultraviolet</text><text x="' + (X(560)) + '" y="' + 20 + '" text-anchor="middle">visible</text></g>';
+    PRE.svg('ju-sp', sw, 70, !l ? 'An empty spectrum' : l < 800 ? 'A line at ' + l.toFixed(0) + ' nanometers' : 'The line at ' + l.toFixed(0) + ' nanometers is off this scale, in the infrared', sp);
+    if (i === f) { $('ju-r').innerHTML = PRE.readouts([['ΔE', '0 J'], ['λ', 'none']]); $('ju-say').innerHTML = 'Same level, so there is no jump and no light. Choose two different levels.'; return; }
+    $('ju-r').innerHTML = PRE.readouts([['ΔE', PRE.sig(E(f) - E(i), 3).replace(/^-/, '−') + ' J'], ['λ', l.toFixed(l < 1000 ? 1 : 0) + ' nm']]);
+    $('ju-say').innerHTML = (up ? '<b>Rising.</b> ΔE is positive. The atom has to take in this photon. ' : '<b>Falling.</b> ΔE is negative. The atom gives off this photon. ') + (l < 380 ? 'It is ultraviolet.' : l > 750 ? 'It is infrared' + (l > 800 ? ', off the right side of the scale below.' : '.') : 'You could see it.');
+  }
+  var o = [1, 2, 3, 4, 5, 6].map(function (n) { return [n, 'n = ' + n]; });
+  PRE.choice('ju-i', { label: 'The electron starts on', value: 3, options: o }, function (v) { i = +v; draw(); }); PRE.choice('ju-f', { label: 'and ends on', value: 2, options: o }, function (v) { f = +v; draw(); }); draw(); PRE.onsize(draw);
+})();
+(function () {
+  var N = [2, 3, 4, 5, 6, 8, 10, 50, 100, 1000];
+  function draw(k) { var n = N[k]; $('li-r').innerHTML = PRE.readouts([['Jump', n + ' to 1'], ['λ', lam(n, 1).toFixed(2) + ' nm']]); $('li-say').innerHTML = n < 8 ? 'The wavelengths are still dropping by a lot.' : n < 50 ? 'Each step changes the wavelength less.' : 'The wavelength has almost stopped changing. Why?'; }
+  PRE.range('li-c', { label: 'Starting level', min: 0, max: 9, step: 1, value: 0, fmt: function (v) { return 'n = ' + N[v]; } }, draw); draw(0);
+})();
+PRE.practice('p1', 'Practice: a jump in atom Q', function () {
+  var f = PRE.pick([1, 2, 3]), i = f + PRE.pick([1, 2, 3, 4]), ei = E(i), ef = E(f), d = ef - ei, l = H * C / Math.abs(d) * 1e9, a = (1 / (f * f)).toFixed(4), b = (1 / (i * i)).toFixed(4);
+  return { ask: 'An electron in atom Q falls from **n = ' + i + '** to **n = ' + f + '**. For atom Q, E<sub>n</sub> = −3.00e-18 J ÷ n². Find ΔE and the wavelength of the light. (To type −4.5 × 10<sup>−19</sup>, enter -4.5e&#8209;19.)',
+    fields: [{ label: 'ΔE', unit: 'J', ans: d, sf: 3, slips: [[-d, 'The size is right, but the electron is falling, so ΔE is negative.'], [-K * (1 / f - 1 / i), 'Square each n before you divide.'], [-K * 2.18 / 3 * (1 / (f * f) - 1 / (i * i)), 'That uses hydrogen’s constant. Atom Q has 3.00 × 10<sup>−18</sup> J.'], [ef, 'That is the energy of the final level. Subtract the energy of the starting level.']] }, { label: 'Wavelength', unit: 'nm', ans: l, sf: 3, slips: [[l * 1e-9, 'That is in meters. Convert it to nanometers.'], [-l, 'A wavelength cannot be negative. Use the size of ΔE.'], [1 / l, 'That is upside down. ΔE goes on the bottom.']], hint: 'Divide hc by the size of ΔE to get meters, then multiply by 10<sup>9</sup>.' }],
+    work: PRE.steps([['Change in energy', '<p class="sub">1/' + f + '² − 1/' + i + '² = ' + a + ' − ' + b + ' = ' + (1 / (f * f) - 1 / (i * i)).toFixed(4) + '</p>{{da: −3.00e-18 J | ' + (1 / (f * f) - 1 / (i * i)).toFixed(4) + ' => ' + PRE.sig(d, 3).replace(/^-/, '−') + ' J}}'], ['Wavelength in meters', '{{da: 6.626e-34 ~J~·~s~ | 2.998e8 m // 1 ~s~ | 1 // ' + PRE.sig(-d, 4) + ' ~J~ => ' + PRE.sig(l * 1e-9, 3) + ' m}}'], ['In nanometers', '{{da: ' + PRE.sig(l * 1e-9, 3) + ' ~m~ | 1e9 nm // 1 ~m~ => ' + PRE.sig(l, 3) + ' nm}}']]), done: l < 380 ? 'That line is ultraviolet.' : l > 750 ? 'That line is infrared.' : 'That line is visible.' };
+});
+PRE.quiz([
+  ['Which electron has the lowest energy?', ['n = 1', 'n = 2', 'n = 10', 'One that has left the atom'], 0, ['It has the most negative energy, so it is the most stable.', 'It is higher than n = 1.', 'Its energy is close to zero, which is nearly the highest inside the atom.', 'Its energy is zero or more, which is higher than any level.']],
+  ['An electron goes from n = 5 to n = 2. What happens?', ['ΔE is positive, and light is taken in', 'ΔE is negative, and light is given off', 'ΔE is positive, and light is given off', 'Nothing, because n = 2 is not the ground state'], 1, ['The electron moves to a lower level.', 'It loses energy, and a photon carries that energy away.', 'If the electron lost energy, ΔE cannot be positive.', 'An electron can stop at any lower level on its way down.']],
+  ['Which jump gives the **shortest** wavelength?', ['3 to 2', '4 to 3', '2 to 1', '6 to 5'], 2, ['The gap is smaller than the one between 2 and 1.', 'The levels are getting close together there.', 'It is the biggest gap, so the photon has the most energy and the shortest wavelength.', 'That is the smallest gap in the list, so it has the longest wavelength.']],
+  ['You calculate λ = 5.21 × 10<sup>−7</sup> m. In nanometers that is', ['5.21 nm', '52.1 nm', '521 nm', '5210 nm'], 2, ['Multiply by 10<sup>9</sup>.', 'Multiply by 10<sup>9</sup> nm per meter, not 10<sup>8</sup>.', '5.21 × 10<sup>−7</sup> m × (10<sup>9</sup> nm ÷ 1 m) = 521 nm.', 'That is ten times too large.']],
+  ['Why is there darkness between the lines of a hydrogen spectrum?', ['The spectroscope cannot see those colors', 'No pair of levels has a difference that matches those colors', 'The electron moves too fast', 'Those colors are absorbed by the glass'], 1, ['It would show them if they were there.', 'Only certain differences exist, so only certain colors do.', 'Speed is not the reason.', 'Glass lets visible light through.']],
+  ['In one series, all the lines share the same', ['starting level', 'final level', 'color', 'wavelength'], 1, ['The starting levels are all different.', 'In atom Q, for example, 3 to 2, 4 to 2, and 5 to 2 belong to one series.', 'Each line has its own color, and many are not visible.', 'Every line has its own wavelength.']]
+]);
+</script>

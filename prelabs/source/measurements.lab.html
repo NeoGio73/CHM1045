@@ -1,0 +1,214 @@
+lab: Measurements
+title: How sure are you of that last digit?
+dek: About 25 minutes. Learn to read a graduated cylinder, a buret, and a pipet, and to turn a mass and a volume into a density you can defend. Practice each calculation, then check yourself. Have a calculator ready.
+madeup: Every reading, mass, and temperature on this page is **made up for practice**. None of them is an answer for the lab.
+before: **Before the lab:** copy the data tables from your lab manual into your notebook, and bring your notebook, calculator, and goggles. The tables save you time only if they are ready when you walk in.
+credit: A review for the lab “Measurements” in the CHM 2045C laboratory manual. The density of water is calculated from the equation of G. S. Kell (1975), as tabulated in the CRC Handbook of Chemistry and Physics.
+
+@@ why | Why we do this lab
+
+Almost every number you report this semester will start as a mass or a volume. If you learn to misread a buret now, every titration later in the course will be wrong, no matter how good your math is. So this lab is about one skill: **reading an instrument as well as it can be read, and no better.**
+
+You will do two things.
+
+<div class="parts two"><div class="part-card"><div id="f-p1"></div><h3>Part I · Read the scales</h3><p>Read two graduated cylinders and a buret whose readings are known, then three that are not.</p><p class="gives">Gives: practice reading to the right decimal place.</p></div><div class="part-card" style="--c:#F1C400"><div id="f-p2"></div><h3>Part II · Test two tools</h3><p>Measure the density of water twice: once with a buret and once with a volumetric pipet.</p><p class="gives">Gives: two densities to compare with the true value.</p></div></div>
+
+Why water? Because its density is already known to six digits. When you know the right answer in advance, the difference between your result and the true value tells you about **you and your tools**, not about the water.
+
+@@ rule | The 10% rule
+
+The marks on a piece of glassware give you the digits you are certain of. You then estimate one more digit by eye. How fine should the estimate be? Your manual uses the **10% rule**: the uncertainty is one tenth of the smallest division.
+
+{{eq: uncertainty = smallest division // 10}}
+
+To find the smallest division, take two numbered marks, find the difference between them, and divide by the number of spaces between them. Count the **spaces**, not the lines.
+
+<div class="table-wrap"><table class="data stack"><caption>The rule on three cylinders</caption><thead><tr><th scope="col">Instrument</th><th scope="col">Numbered every</th><th scope="col">Spaces between numbers</th><th scope="col">Smallest division</th><th scope="col">Uncertainty</th><th scope="col">A good reading</th></tr></thead><tbody>
+<tr><th scope="row">Small cylinder</th><td>1 mL</td><td>5</td><td>0.2 mL</td><td>± 0.02 mL</td><td>6.54 mL</td></tr>
+<tr><th scope="row">50 mL cylinder</th><td>10 mL</td><td>10</td><td>1 mL</td><td>± 0.1 mL</td><td>32.6 mL</td></tr>
+<tr><th scope="row">25 mL cylinder</th><td>5 mL</td><td>10</td><td>0.5 mL</td><td>± 0.05 mL</td><td>17.35 mL</td></tr></tbody></table></div>
+
+The last digit of your reading must sit in the same decimal place as the uncertainty. **32.6 ± 0.1 mL** makes sense. 32.62 ± 0.1 mL claims a digit you cannot see, and 32 ± 0.1 mL throws one away.
+
+<div class="callout"><h3>When the liquid is exactly on a line</h3><p>Write the zero. A buret at exactly the 18.3 line reads <strong>18.30 mL</strong>, not 18.3 mL. The zero says you looked at the hundredths place and found nothing extra.</p></div>
+
+@@ read | Read the meniscus
+
+Water climbs the glass at its edges, so its surface curves. The curve is called the **meniscus**. For water, read the **bottom** of the curve.
+
+<div class="demo"><h3>Try it: move your eye</h3><div class="demo-grid"><div class="art" id="eye-art"></div><div><p class="soft">The liquid never moves. Only your eye does. Watch what happens to the reading.</p><div id="eye-c"></div><p class="look" id="eye-say" role="status"></p></div></div></div>
+
+This error is called **parallax**. It pushes every reading the same way, so repeating the measurement does not help. Bending your knees does. A dark card held just behind the meniscus makes its lower edge easier to see.
+
+<div class="practice" id="rd"><h3>Practice: read the glassware</h3><div class="sim"><div class="sim-art" id="rd-art"></div><div><div id="rd-c"></div><p class="ask" id="rd-ask"></p><form id="rd-f" novalidate autocomplete="off"><div class="entry-row"><label for="rd-d">Smallest division</label><input type="text" id="rd-d" aria-describedby="rd-dm"><span class="unit">mL</span><p class="msg-inline" id="rd-dm"></p></div><div class="entry-row"><label for="rd-u">Uncertainty, by the 10% rule</label><input type="text" id="rd-u" aria-describedby="rd-um"><span class="unit">mL</span><p class="msg-inline" id="rd-um"></p></div><div class="entry-row"><label for="rd-v">Reading</label><input type="text" id="rd-v" aria-describedby="rd-vm"><span class="unit">mL</span><p class="msg-inline" id="rd-vm"></p></div><div class="buttons"><button class="main" type="submit">Check</button><button type="button" id="rd-show">Show me</button><button type="button" id="rd-new">Another level</button></div></form><p class="say" id="rd-say" role="status"></p></div></div></div>
+
+@@ tools | The buret and the volumetric pipet
+
+These two measure volume in different ways, and the lab asks you to find out which one you use better.
+
+<div class="figbox figs"><div id="f-buret"></div><div id="f-pipet"></div></div>
+
+**The buret** delivers any volume you like. Its zero is at the **top**, and the numbers grow downward, because it measures how much has come **out**. You find the volume from two readings.
+
+{{eq: volume delivered = final reading − initial reading}}
+
+You do not have to start at 0.00 mL. Trying to is a waste of time, and it can make you guess. Start anywhere below the top line, and read where you are.
+
+**The volumetric pipet** delivers one volume only, such as 10.00 mL, when it is filled to the single line on its stem. It is marked **TD**, “to deliver.” It was calibrated with the last drop still in the tip, so let it drain on its own, and **do not blow out that last drop**.
+
+- **Fill with a bulb, never your mouth.** Keep the tip under the liquid while you draw it up. If the tip comes out, air rushes in and liquid shoots into the bulb.
+- **Clear the buret tip.** Run a little water through the stopcock first. An air bubble in the tip counts as liquid delivered when it leaves, but it has no mass.
+- **Read both numbers to 0.01 mL.** Your manual is strict about this: a buret reading without two decimal places is not valid data.
+
+@@ mass | Mass by difference
+
+You cannot set water on a balance by itself. You weigh the empty flask with its stopper, add the water, and weigh again. The flask cancels out.
+
+{{eq: mass of water = mass of flask, stopper, and water − mass of flask and stopper}}
+
+- Use the **same flask and the same stopper** both times, and the same balance. If you swap stoppers, the difference is no longer only water.
+- Start with a **dry** flask. If drops are left inside and some of them evaporate between the two weighings, the mass of water comes out too low.
+- Stopper it as soon as the water is in. Water evaporates while you walk to the balance.
+- Write down **every digit** the balance shows, zeros included. 78.4320 g and 78.432 g are not the same measurement.
+
+@@ density | Density, and the right answer to compare with
+
+Density tells you how much mass is packed into each milliliter.
+
+{{eq: density = mass // volume ;; for water, in g/mL}}
+
+Warm water takes up slightly more room than cool water, so its density is slightly lower. That is why someone will measure the water temperature on lab day, and why you look up the density **at that temperature**.
+
+<div class="demo"><h3>Try it: warm the water</h3><div class="demo-grid"><div class="graph-box" id="kw-g"></div><div><div id="kw-c"></div><div id="kw-r"></div><p class="soft">Notice how small the change is. From 15 °C to 30 °C the density drops by less than 0.4%. You need good technique to see any difference at all.</p></div></div></div>
+
+### Percent error
+
+Percent error tells you how far your value is from the correct one, compared with the size of the correct one.
+
+{{eq: % error = {|correct value − your value|} // correct value × 100%}}
+
+Your manual sets a target of 1%. If you are above it, talk with your instructor about repeating that part.
+
+<div class="worked"><h3>Worked example: water from a buret</h3><p>A stoppered flask has a mass of 81.2046 g. A student delivers water from a buret that reads 1.27 mL at the start and 16.52 mL at the end. The stoppered flask then has a mass of 96.3725 g. The water is at 24.0 °C, where its density is 0.99730 g/mL.</p>
+<p class="da-label">1. Volume of water, by difference</p><p class="sub">16.52 mL − 1.27 mL = <span class="ans">15.25 mL</span></p>
+<p class="da-label">2. Mass of water, by difference</p><p class="sub">96.3725 g − 81.2046 g = <span class="ans">15.1679 g</span></p>
+<p class="da-label">3. Density</p>{{da: 15.1679 g // 15.25 mL => 0.9946 g/mL}}<p class="da-note">Four significant figures, limited by the volume.</p>
+<p class="da-label">4. Percent error</p>{{da: 0.99730 ~g/mL~ − 0.9946 ~g/mL~ // 0.99730 ~g/mL~ | 100% => 0.27%}}<p class="da-note">Well under the 1% target.</p></div>
+
+<div id="p1"></div>
+
+@@ error | What kind of error was it?
+
+Your density will not match the table exactly. The lab report asks you to explain why, and “human error” is not an explanation. Name what happened, and say which way it pushed the result.
+
+<div class="parts"><div class="part-card" style="--c:#003087"><h3>Systematic error</h3><p>Pushes every result the <strong>same way</strong>. Repeating does not remove it. You fix the cause.</p><p>Example: reading every meniscus from above.</p></div><div class="part-card" style="--c:#F1C400"><h3>Random error</h3><p>Scatters results <strong>both ways</strong>. You can never remove it, but averaging several trials shrinks it.</p><p>Example: estimating the last digit.</p></div><div class="part-card" style="--c:#AB2A1C"><h3>Gross error</h3><p>A mistake, such as spilling the water. Do not explain it. <strong>Do that trial again.</strong> It does not count in your report.</p></div></div>
+
+### Sort each one
+
+<div id="s1"></div>
+
+@@ bench | At the bench
+
+- **Wear your goggles** the whole time, even though this lab uses only water. Other groups and earlier classes have left chemicals on the same benches.
+- **Label the two flasks** before you weigh anything.
+- **Do Part I first.** If your readings of the known levels do not match, ask before going on. The problem is easier to fix now than after ten measurements.
+- **Broken glass** goes in the glass bin, never the trash can. Tell your instructor.
+- **Water on the balance pan** ruins the reading and can damage the balance. Dry the outside of the flask first.
+- **Temperature counts too.** Find the smallest division on the thermometer and apply the 10% rule to it.
+
+@@ check | Check yourself
+
+<script>
+var G = PRE.G, $ = PRE.$;
+PRE.svg('f-p1', 260, 150, 'Two graduated cylinders and a buret', G.cylinder(50, 140, 22, 105, .55) + G.cylinder(125, 140, 34, 118, .4) + G.stand(190, 141, 134, 60) + G.clamp(190, 213, 52) + G.buret(220, 124, 116, .72));
+PRE.svg('f-p2', 260, 150, 'A flask on an analytical balance beside a buret and a pipet', G.balance(70, 141, 118, '96.3725 g') + G.flask(70, 104, 50, 62, .25) + G.path('M62.5 34 H77.5 L75.5 47 H64.5 Z', { fill: '#5B6B82' }) + G.stand(158, 141, 134, 50) + G.clamp(158, 177, 52) + G.buret(184, 124, 116, .5) + G.pipet(234, 136, 128));
+PRE.svg('f-buret', 340, 300, 'A buret with zero at the top and 50 at the bottom', (function () {
+  var B = 'M148 18 V234 L161 250 V276 L163 290 H167 L169 276 V250 L182 234 V18', s = G.liquid('M149.5 66 V233 L162 249 H168 L180.5 233 V66 Z') + G.surface(165, 66, 15.5, 3) + G.shade(B + ' Z'), i;
+  for (i = 0; i <= 10; i++) s += G.line(166, 34 + i * 19, 180, 34 + i * 19, { stroke: '#3c5474', 'stroke-width': 1.4 }) + G.text(142, 38 + i * 19, i * 5, { a: 'end', c: 'lab-s' });
+  s += G.text(142, 18, 'mL', { a: 'end', c: 'lab-s' }) + G.edge(B) + G.ell(165, 18, 17, 3.4, { fill: '#fff', stroke: '#6A84A3', 'stroke-width': 1.5 }) + G.rect(156, 254, 18, 15, { rx: 3, fill: 'url(#g-metal)', stroke: '#6A84A3', 'stroke-width': 1.2 }) + G.rect(142, 257, 46, 9, { rx: 4, fill: '#003087' });
+  s += G.text(205, 40, '0 is at the top', { a: 'start', c: 'lab-b' }) + G.text(205, 60, 'numbers grow downward', { a: 'start' }) + G.arrow(196, 78, 196, 200) + G.text(205, 144, 'liquid leaves,', { a: 'start' }) + G.text(205, 162, 'reading goes up', { a: 'start' }) + G.text(205, 268, 'stopcock', { a: 'start' });
+  return '<g transform="translate(-86 0)">' + s + '</g>';
+})());
+PRE.svg('f-pipet', 340, 300, 'A volumetric pipet with one line near the top of its stem', '<g transform="translate(110 292) scale(1.5 1.0)">' + G.pipet(0, 0, 276) + '</g>' + G.text(142, 60, 'fill to this one line', { a: 'start', c: 'lab-b' }) + G.text(142, 160, 'delivers 10.00 mL', { a: 'start' }) + G.text(142, 268, 'the last drop stays', { a: 'start' }) + G.text(142, 286, 'in the tip', { a: 'start' }));
+
+/* move your eye */
+(function () {
+  function draw(k) {
+    var s = '', num = '', y0 = 150, i, read = 25 + k * 0.84;
+    for (i = -3; i <= 3; i++) s += G.line(150, y0 - i * 34, 186, y0 - i * 34, { stroke: '#3c5474', 'stroke-width': 2 }); for (i = -3; i <= 3; i++) num += G.text(196, y0 - i * 34 + 5, 25 + i, { a: 'start', c: 'lab-t halo' });
+    s = G.liquid('M69 ' + (y0 - 9) + ' Q128 ' + (y0 + 9) + ' 187 ' + (y0 - 9) + ' V292 H69 Z') + G.shade('M68 14 H188 V292 H68 Z') + s + G.path('M69 ' + (y0 - 9) + ' Q128 ' + (y0 + 9) + ' 187 ' + (y0 - 9), { fill: 'none', stroke: '#2F7FC1', 'stroke-width': 3 }) + G.edge('M68 14 V292 M188 14 V292', 2.6) + G.text(196, 24, 'mL', { a: 'start', c: 'lab-s' });
+    var ey = y0 - k * 100;
+    s += G.line(330, ey, 128, y0, { stroke: '#8A4B00', 'stroke-width': 2, 'stroke-dasharray': '6 4' });
+    s += '<g transform="translate(338 ' + ey + ')">' + G.path('M-14 0 Q0 -13 14 0 Q0 13 -14 0Z', { fill: '#fff', stroke: '#13223D', 'stroke-width': 2 }) + G.circle(-3, 0, 5, { fill: '#003087' }) + '</g>' + num;
+    PRE.svg('eye-art', 370, 300, 'A cylinder with its meniscus at 25.0. The eye is ' + (Math.abs(k) < .06 ? 'level with it' : k > 0 ? 'above it' : 'below it') + '.', s);
+    $('eye-say').innerHTML = Math.abs(k) < 0.06 ? '<b class="good">Eye level.</b> You read 25.0 mL. That is right.' : (k > 0 ? 'Your eye is <b>above</b> the liquid. The bottom of the curve lines up with a <b>higher</b> mark, and you read ' : 'Your eye is <b>below</b> the liquid. The bottom of the curve lines up with a <b>lower</b> mark, and you read ') + PRE.fx(read, 1) + ' mL.';
+  }
+  PRE.range('eye-c', { label: 'Height of your eye', min: -1, max: 1, step: .05, value: .8, fmt: function (v) { return Math.abs(v) < .06 ? 'level' : v > 0 ? 'above' : 'below'; } }, draw); draw(.8);
+})();
+
+/* read the glassware */
+(function () {
+  var T = { small: { n: 'small graduated cylinder', maj: 1, sp: 5, d: .2, dp: 2, lo: 2, hi: 9 }, big: { n: '50 mL graduated cylinder', maj: 10, sp: 10, d: 1, dp: 1, lo: 12, hi: 46 }, buret: { n: 'buret', maj: 1, sp: 10, d: .1, dp: 2, lo: 3, hi: 46, down: true } }, cur = 'big', V;
+  function fresh() {
+    var t = T[cur], u = t.d / 10, v; do { v = Math.round(PRE.rand(t.lo, t.hi) / u) * u; } while (Math.abs(v / t.maj - Math.round(v / t.maj)) < .04);
+    V = +v.toFixed(t.dp); PRE.read_ = { V: V, t: t };
+    var px = cur === 'small' ? 92 : cur === 'big' ? 170 : 170, per = px / t.maj, mid = 160, s = '', a = Math.floor(V / t.d - 40), b = a + 80, i, y, m, sgn = t.down ? 1 : -1;
+    s += G.liquid('M69 ' + (mid - 12) + ' Q135 ' + (mid + 12) + ' 201 ' + (mid - 12) + ' V320 H69 Z') + G.shade('M68 0 H202 V320 H68 Z');
+    for (i = a; i <= b; i++) { if (i < 0) continue; y = mid + sgn * (i * t.d - V) * per; if (y < 6 || y > 314) continue; m = i % t.sp === 0; s += G.line(m ? 140 : t.sp === 10 && i % 5 === 0 ? 158 : 168, y, 199, y, { stroke: '#1d2f4d', 'stroke-width': m ? 2.4 : 1.5 }); if (m && y > 14 && y < 304) s += '<text x="210" y="' + (y + 6) + '" class="lab-t" style="font-size:18px;font-weight:700">' + Math.round(i * t.d) + '</text>'; }
+    s += G.path('M70 ' + (mid - 12) + ' Q135 ' + (mid + 12) + ' 200 ' + (mid - 12), { fill: 'none', stroke: '#2F7FC1', 'stroke-width': 3 }) + G.edge('M68 0 V320 M202 0 V320', 2.6) + G.text(262, 306, 'mL', { a: 'end', c: 'lab-t' });
+    PRE.svg('rd-art', 270, 320, 'Close-up of a ' + t.n + '. Numbered every ' + t.maj + ' mL with ' + t.sp + ' spaces between numbers' + (t.down ? ', numbers growing downward' : '') + '. The bottom of the meniscus is ' + PRE.fx((V - Math.floor(V / t.maj) * t.maj) / t.d, 1) + ' spaces past the ' + Math.floor(V / t.maj) * t.maj + ' mark.', s);
+    $('rd-ask').innerHTML = 'This is a close-up of a <b>' + t.n + '</b>.' + (t.down ? ' Its numbers grow downward.' : ''); $('rd-say').innerHTML = '';
+    ['d', 'u', 'v'].forEach(function (k) { $('rd-' + k).value = ''; mark(k, null, ''); });
+  }
+  function mark(k, ok, m) { var i = $('rd-' + k), p = $('rd-' + k + 'm'); i.removeAttribute('data-state'); i.removeAttribute('aria-invalid'); p.removeAttribute('data-kind'); p.innerHTML = m; if (ok !== null) { i.setAttribute('data-state', ok ? 'right' : 'wrong'); if (ok) p.setAttribute('data-kind', 'ok'); else i.setAttribute('aria-invalid', 'true'); } }
+  function dec(s) { s = String(s).trim(); var i = s.indexOf('.'); return i < 0 ? 0 : s.length - i - 1; }
+  PRE.choice('rd-c', { label: 'Instrument', value: 'big', options: [['small', 'Small cylinder'], ['big', '50 mL cylinder'], ['buret', 'Buret']] }, function (v) { cur = v; fresh(); });
+  $('rd-f').addEventListener('submit', function (e) {
+    e.preventDefault(); var t = T[cur], d = PRE.read($('rd-d').value), u = PRE.read($('rd-u').value), raw = $('rd-v').value, v = PRE.read(raw), n = 0, ok;
+    if (!isNaN(d)) { ok = Math.abs(d - t.d) < 1e-6; n += ok; mark('d', ok, ok ? 'Right.' : 'Count the spaces between two numbers, then divide ' + t.maj + ' mL by that count.'); }
+    if (!isNaN(u)) { ok = Math.abs(u - t.d / 10) < 1e-6; n += ok; mark('u', ok, ok ? 'Right.' : 'Take one tenth of the smallest division.'); }
+    if (!isNaN(v)) {
+      var near = Math.abs(v - V) <= t.d * .21 + 1e-9, dp = dec(raw), m = 'Right. ' + PRE.fx(V, t.dp) + ' mL, give or take 0.' + (t.dp === 2 ? '0' : '') + (t.d === .2 ? '2' : '1') + ' mL.';
+      if (!near) { var wrongWay = Math.floor(V / t.maj) * t.maj * 2 + t.maj - V; m = t.down && Math.abs(v - wrongWay) < t.d * .4 ? 'You read it upward. On a buret the numbers grow downward.' : t.d === .2 && Math.abs(v - (Math.floor(V) + (V % 1) / .2 * .1)) < .03 ? 'Each small space here is 0.2 mL, not 0.1 mL.' : 'Find the numbered mark the liquid has just passed, count the small spaces from there, then estimate the last digit.'; }
+      else if (dp !== t.dp) { near = false; m = dp < t.dp ? 'That is the right place, but report it to ' + (t.dp === 2 ? 'the hundredths' : 'the tenths') + ' place.' : 'That is the right place, but it has more digits than this scale can give.'; }
+      n += near; mark('v', near, m);
+    }
+    $('rd-say').innerHTML = n === 3 ? '<b class="right">All correct.</b> Try another level or a different instrument.' : isNaN(d) && isNaN(u) && isNaN(v) ? 'Fill in the boxes, then check.' : '';
+  });
+  PRE.on('rd-show', function () { var t = T[cur], lo = Math.floor(V / t.d + 1e-9) * t.d; $('rd-say').innerHTML = 'The numbers are ' + t.maj + ' mL apart with ' + t.sp + ' spaces, so the smallest division is ' + t.d + ' mL and the uncertainty is ' + PRE.fx(t.d / 10, t.dp) + ' mL. The liquid is between ' + PRE.fx(lo, 1) + ' mL and ' + PRE.fx(lo + t.d, 1) + ' mL. The best estimate is <b>' + PRE.fx(V, t.dp) + ' mL</b>.'; });
+  PRE.on('rd-new', fresh); fresh();
+})();
+
+/* density of water, Kell 1975, g/mL */
+function rho(t) { return (999.83952 + 16.945176 * t - 7.9870401e-3 * t * t - 46.170461e-6 * Math.pow(t, 3) + 105.56302e-9 * Math.pow(t, 4) - 280.54253e-12 * Math.pow(t, 5)) / (1 + 16.879850e-3 * t) / 1000; }
+(function () {
+  function draw(t) {
+    var p = PRE.plot({ w: 460, h: 320, l: 72, x: [0, 40, 10], y: [.990, 1.001, .002], xl: 'Temperature (°C)', yl: 'Density (g/mL)', yf: function (v) { return v.toFixed(3); } });
+    PRE.svg('kw-g', 460, 320, 'Graph of the density of water. It is highest near 4 degrees Celsius and falls faster as the water warms. At ' + t + ' degrees Celsius it is ' + rho(t).toFixed(5) + ' grams per milliliter.', p.s + p.curve(rho, 0, 40, 60) + G.line(p.X(t), p.B, p.X(t), p.Y(rho(t)), { 'class': 'guide-line' }) + G.circle(p.X(t), p.Y(rho(t)), 6, { fill: '#003087' }));
+    $('kw-r').innerHTML = PRE.readouts([['Density at ' + t.toFixed(1) + ' °C', rho(t).toFixed(5) + ' g/mL'], ['Mass of 10.00 mL', (rho(t) * 10).toFixed(3) + ' g']]);
+  }
+  PRE.range('kw-c', { label: 'Temperature', min: 0, max: 40, step: .5, value: 20, fmt: function (v) { return v.toFixed(1) + ' °C'; } }, draw); draw(20);
+})();
+PRE.practice('p1', 'Practice: density and percent error', function () {
+  var t = PRE.pick([19, 20, 21, 22, 23, 25]), pip = Math.random() < .4, d0 = +rho(t).toFixed(5), i = PRE.rand(.3, 4), v = pip ? 10 : PRE.rand(11, 19), f = i + v, m0 = PRE.rand(70, 92), off = PRE.pick([-1, 1]) * PRE.rand(.002, .013);
+  i = +i.toFixed(2); f = +f.toFixed(2); v = pip ? 10 : +(f - i).toFixed(2); m0 = +m0.toFixed(4); var m1 = +(m0 + v * d0 * (1 + off)).toFixed(4), m = +(m1 - m0).toFixed(4), d = m / v, dr = d.toFixed(d < 1 ? 4 : 3), e = Math.abs(d0 - dr) / d0 * 100;
+  return {
+    ask: 'A student tests a ' + (pip ? '**10.00 mL volumetric pipet**' : '**buret**') + ' with water at ' + t + ' °C.<span class="given">Flask and stopper: ' + m0.toFixed(4) + ' g<br>Flask, stopper, and water: ' + m1.toFixed(4) + ' g<br>' + (pip ? 'Volume delivered: 10.00 mL' : 'Buret: ' + i.toFixed(2) + ' mL at the start, ' + f.toFixed(2) + ' mL at the end') + '<br>Density of water at ' + t + ' °C: ' + d0.toFixed(5) + ' g/mL</span>',
+    fields: [{ label: 'Mass of water', unit: 'g', ans: m, dp: 4, tol: .0006, slips: [[m1, 'That is the flask and the water together. Subtract the empty flask and stopper.']] }].concat(pip ? [] : [{ label: 'Volume of water', unit: 'mL', ans: v, dp: 2, tol: .006, slips: [[f, 'That is the final reading. Subtract the initial reading.'], [i + f, 'Subtract the two readings. Do not add them.']] }]).concat([{ label: 'Density of water', unit: 'g/mL', ans: d, sf: 4, tol: .0011, slips: [[m / f, 'Divide by the volume delivered, not by the final reading.']] }, { label: 'Percent error', unit: '%', ans: e, sf: 2, tol: .06, slips: [[e / 100, 'Multiply by 100 to turn the fraction into a percent.']], hint: 'Subtract your density from ' + d0.toFixed(5) + ' g/mL, divide by ' + d0.toFixed(5) + ' g/mL, and multiply by 100%.' }]),
+    work: PRE.steps([['Mass of water', '<p class="sub">' + m1.toFixed(4) + ' g − ' + m0.toFixed(4) + ' g = ' + m.toFixed(4) + ' g</p>']].concat(pip ? [] : [['Volume of water', '<p class="sub">' + f.toFixed(2) + ' mL − ' + i.toFixed(2) + ' mL = ' + v.toFixed(2) + ' mL</p>']]).concat([['Density', '{{da: ' + m.toFixed(4) + ' g // ' + v.toFixed(2) + ' mL => ' + dr + ' g/mL}}'], ['Percent error', '{{da: ' + (d < d0 ? d0.toFixed(5) + ' ~g/mL~ − ' + dr + ' ~g/mL~' : dr + ' ~g/mL~ − ' + d0.toFixed(5) + ' ~g/mL~') + ' // ' + d0.toFixed(5) + ' ~g/mL~ | 100% => ' + PRE.sig(e, 2) + '%}}']])),
+    done: e < 1 ? 'This student is under the 1% target.' : 'This student is above the 1% target and should repeat the measurement.'
+  };
+});
+PRE.sort('s1', { groups: [['s', 'Systematic'], ['r', 'Random'], ['g', 'Gross']], show: 5, nudge: 'Ask: does it push every result the same way, scatter results both ways, or is it a mistake to redo?', items: [
+  ['Every buret reading is taken with the eye above the meniscus.', 's', 'It pushes every reading the same way.'], ['A ruler has lost 2 mm at its zero end, and every length is measured from that end.', 's', 'Every length comes out 2 mm too long.'], ['A kitchen timer runs 2 s slow in every minute.', 's', 'Every time is off in the same direction.'],
+  ['The hundredths digit of a buret reading is estimated by eye.', 'r', 'The estimate is sometimes a little high and sometimes a little low.'], ['Air currents make the last digit of the balance flicker.', 'r', 'It wanders both ways around the true value.'], ['Five people time the same falling ball with a stopwatch.', 'r', 'Some stop a little early and others a little late.'],
+  ['Some water splashes out of the flask on the way to the balance.', 'g', 'That is a spill. Do the trial over.'], ['The student writes 61.52 g when the balance says 65.12 g.', 'g', 'Copying a number wrong is a mistake. If you catch it, correct it or repeat the trial.']] });
+PRE.quiz([
+  ['A large cylinder is numbered every 20 mL, with 10 spaces between numbers. To what place should you read it?', ['To the nearest 0.2 mL', 'To the nearest 2 mL', 'To the nearest 1 mL', 'To the nearest 20 mL'], 0, ['Each space is 20 mL ÷ 10 = 2 mL, and one tenth of that is 0.2 mL.', 'That is the smallest division. You can estimate one tenth of it.', 'Work out the smallest division first: 20 mL ÷ 10 spaces.', 'That is the distance between numbers. The small marks let you do much better.']],
+  ['A buret reads exactly on the line for 24.6. What do you write?', ['24.6 mL', '24.60 mL', '24.600 mL', '25 mL'], 1, ['That hides the fact that you checked the hundredths place.', 'The zero is a real, measured digit.', 'A buret cannot be read to the thousandths place.', 'You would throw away two digits that you can see.']],
+  ['A buret goes from 3.18 mL to 17.44 mL. How much came out?', ['20.62 mL', '17.44 mL', '14.26 mL', '14.3 mL'], 2, ['Subtract the readings rather than adding them.', 'That is the final reading. The buret did not start at zero.', '17.44 mL − 3.18 mL = 14.26 mL.', 'Both readings have two decimal places, so the difference does too.']],
+  ['A little water stays in the tip of the volumetric pipet. What do you do?', ['Blow it out with the bulb', 'Leave it there', 'Rinse it into the flask', 'Refill and start over'], 1, ['The pipet would then deliver more than 10.00 mL.', 'The pipet was calibrated with that drop still inside.', 'That adds water that should not be counted.', 'Nothing went wrong. The drop belongs there.']],
+  ['An air bubble in the buret tip comes out while you deliver the water. How does that change the density you calculate?', ['It comes out too high', 'It comes out too low', 'It does not change'], 1, ['The bubble makes the buret reading too large. Think about where volume sits in the density equation.', 'The buret counts the bubble as volume delivered, but the bubble adds almost no mass. A volume that is too large makes the density too small.', 'The buret counts the bubble as liquid, so the volume is wrong.']],
+  ['Two students find 0.9921 g/mL and 0.9923 g/mL. The correct value is 0.9978 g/mL. Their results are', ['accurate and precise', 'accurate, but not precise', 'precise, but not accurate', 'neither'], 2, ['They agree with each other, but both are about 0.6% low.', 'Look at how close they are to each other and to the correct value.', 'They agree closely and miss in the same direction. That points to a systematic error.', 'They agree to within 0.0002 g/mL, so they are precise.']]
+]);
+</script>

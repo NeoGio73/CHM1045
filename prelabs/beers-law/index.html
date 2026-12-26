@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beer-Lambert Law: Prelab Review</title>
+<link rel="icon" href="data:,">
+<style>
+    /* Same layout as the other prelab reviews, in the school colors of the lecture slides. */
+    :root {
+      --paper: #ffffff;
+      --wash: #F3F6FA;
+      --ink: #13223D;
+      --ink-soft: #44546F;
+      --ink-faint: #5A6A84;
+      --rule: #C9DAEC;
+      --rule-strong: #7C93B3;
+      --enamel: #003087;
+      --enamel-deep: #001B4E;
+      --enamel-wash: #EAF3FB;
+      --good: #1b7a40;
+      --good-wash: #edf7f0;
+      --flag: #ab2a1c;
+      --flag-wash: #fdf1ee;
+      --grid-minor: #dcebe2;
+      --grid-major: #D3DFEC;
+      --guide: #8A4B00;
+      --pink: #d8277f;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .sheet { max-width: 1040px; margin: 0 auto; padding: 0 20px 64px; }
+
+    a { color: var(--enamel-deep); }
+    a:hover { color: var(--enamel); }
+
+    /* ---- Masthead ---- */
+
+    .masthead { padding: 28px 20px 26px; background: var(--wash); border-bottom: 1px solid var(--rule); }
+    .masthead-inner { max-width: 1000px; margin: 0 auto; }
+    .eyebrow { margin: 0 0 4px; color: var(--ink-faint); font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-size: 2.1rem; font-weight: 600; line-height: 1.15; }
+    .dek { margin: 8px 0 0; max-width: 66ch; color: var(--ink-soft); }
+
+    /* ---- Contents ---- */
+
+    .contents { margin: 26px 0 0; padding: 14px 18px; border: 1px solid var(--rule); border-radius: 10px; }
+    .contents p { margin: 0 0 6px; font-weight: 600; }
+    .contents ol { margin: 0; padding-left: 1.5em; columns: 2; column-gap: 32px; font-size: 0.96rem; }
+    .contents li { margin-bottom: 3px; break-inside: avoid; }
+
+    /* ---- Sections ---- */
+
+    section { margin-top: 46px; }
+    h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.25; }
+    .step {
+      display: inline-flex; flex: none; align-items: center; justify-content: center;
+      width: 1.75rem; height: 1.75rem; border-radius: 50%;
+      background: var(--enamel); color: #fff; font-family: var(--sans); font-size: 0.92rem; font-weight: 650;
+    }
+    h3 { margin: 22px 0 6px; font-family: var(--serif); font-size: 1.18rem; font-weight: 600; }
+    p { margin: 0 0 12px; }
+    .prose { max-width: 70ch; }
+    .soft { color: var(--ink-soft); }
+    .math { font-variant-numeric: tabular-nums; }
+    sub, sup { font-size: 0.72em; line-height: 0; }
+    .callout { max-width: 70ch; margin-top: 16px; padding: 14px 18px 4px; border-radius: 8px; background: var(--enamel-wash); border: 1px solid #BBD9F3; }
+    .callout h3 { margin-top: 0; }
+    .callout.warn { background: var(--flag-wash); border-color: #efc9c1; }
+    .made-up { max-width: 72ch; padding: 8px 12px; border-left: 3px solid var(--enamel); background: var(--enamel-wash); border-radius: 0 6px 6px 0; font-size: 0.95rem; }
+    .worked { max-width: 72ch; margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--enamel); background: var(--enamel-wash); border-radius: 0 6px 6px 0; }
+    .worked h3 { margin-top: 0; }
+    .worked ol { margin: 6px 0 4px; padding-left: 1.3em; }
+    .worked li { margin-bottom: 6px; }
+    /* Dimensional analysis: each factor in parentheses, fractions stacked, cancelled units struck through. */
+    .da-label { margin: 12px 0 2px; font-weight: 600; font-size: 0.95rem; }
+    .da-label:first-of-type { margin-top: 6px; }
+    .da-note { margin: 0 0 4px; color: var(--ink-soft); font-size: 0.92rem; }
+    .da { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 8px; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+    .pf {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 3px 10px; border-left: 1.6px solid var(--ink-soft); border-right: 1.6px solid var(--ink-soft);
+      border-radius: 14px / 50%; line-height: 1.35; white-space: nowrap;
+    }
+    .pf .t { padding: 0 3px 3px; border-bottom: 1.5px solid currentColor; }
+    .pf .b { padding: 3px 3px 0; }
+    .x { text-decoration: line-through; text-decoration-color: var(--flag); text-decoration-thickness: 1.6px; }
+    .op { color: var(--ink-soft); font-size: 1.05rem; }
+    .res { display: inline-flex; align-items: center; gap: 8px; }
+    .ans { padding: 3px 9px; border-radius: 6px; background: var(--good-wash); border: 1px solid #bfe0c9; font-weight: 700; white-space: nowrap; }
+    .sub { margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+    .tips, .steps { max-width: 72ch; margin: 0 0 12px; padding-left: 1.3em; }
+    .tips li, .steps li { margin-bottom: 9px; }
+
+    .equation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; max-width: 46rem; margin: 8px 0 14px 1rem; }
+    .eq { font-family: var(--serif); font-size: 1.18rem; }
+    .eq-note { color: var(--ink-soft); font-size: 0.9rem; }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 0.25em; line-height: 1.25; }
+    .frac > span:first-child { padding: 0 0.35em 0.12em; border-bottom: 1.5px solid currentColor; }
+    .frac > span:last-child { padding: 0.12em 0.35em 0; }
+    .rxn { max-width: 46rem; margin: 8px 0 14px 1rem; font-family: var(--serif); font-size: 1.12rem; line-height: 1.5; }
+    .rxn small { display: block; font-family: var(--sans); font-size: 0.86rem; color: var(--ink-soft); }
+
+    /* ---- Figures ---- */
+
+    .figure { margin: 16px 0 0; max-width: 560px; }
+    .figure svg { display: block; width: 100%; height: auto; }
+    .figure figcaption, .fig-caption { margin-top: 6px; color: var(--ink-soft); font-size: 0.9rem; }
+    .svg-label { font-family: var(--sans); font-size: 15px; fill: var(--ink); }
+    .svg-small { font-family: var(--sans); font-size: 13px; fill: var(--ink-soft); }
+    .svg-bold { font-family: var(--sans); font-size: 15px; font-weight: 700; fill: var(--enamel-deep); }
+    .svg-chem { font-family: var(--serif); font-size: 18px; fill: var(--ink); }
+    .leader { stroke: var(--rule-strong); stroke-width: 1.2; fill: none; }
+
+    .parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 980px; margin: 16px 0 6px; }
+    .part-card { margin: 0; padding: 12px 14px 10px; border: 1px solid var(--rule); border-top: 4px solid var(--c, var(--enamel)); border-radius: 10px; }
+    .part-card svg { display: block; width: 100%; max-width: 260px; height: auto; margin: 4px auto 6px; }
+    .part-card h3 { margin: 0; font-size: 1.05rem; }
+    .part-card p { margin: 4px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+    .part-card .gives { margin-top: 6px; color: var(--ink); font-weight: 600; }
+
+    /* The chain of steps in a calculation, which wraps on a phone. */
+    .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 980px; margin: 12px 0 16px; padding: 0; list-style: none; }
+    .chain .node { padding: 8px 12px; border: 1.5px solid var(--enamel); border-radius: 8px; background: #fff; font-weight: 600; line-height: 1.3; text-align: center; }
+    .chain .node small { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.82rem; }
+    .chain .arrow { display: flex; flex-direction: column; align-items: center; color: var(--guide); font-size: 0.82rem; font-weight: 600; line-height: 1.2; text-align: center; min-width: 5.2rem; }
+    .chain .arrow::after { content: "→"; font-size: 1.4rem; line-height: 1; }
+    .chain .node.result { background: var(--good-wash); border-color: var(--good); }
+
+    /* ---- Interactive boxes ---- */
+
+    .demo { max-width: 980px; margin-top: 18px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 10px; }
+    .demo h3 { margin-top: 0; }
+    .demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 26px; align-items: start; }
+    .practice { max-width: 880px; margin-top: 18px; padding: 16px 18px 14px; border: 1.5px solid var(--enamel); border-radius: 10px; }
+    .practice h3 { margin-top: 0; }
+    .practice .ask { margin: 0 0 12px; max-width: 72ch; }
+    .practice .ask .given { display: block; margin: 6px 0 0; padding-left: 1rem; font-variant-numeric: tabular-nums; }
+    .entry-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 9px; }
+    .entry-row label { flex: 0 0 15rem; font-size: 0.95rem; line-height: 1.35; }
+    .msg-inline { flex: 1 1 100%; margin: -2px 0 0; padding-left: 15.6rem; font-size: 0.9rem; color: var(--flag); }
+    .msg-inline:empty { display: none; }
+    .msg-inline[data-kind="ok"] { color: var(--good); }
+    input[type="text"] { width: 9rem; padding: 7px 9px; border: 1px solid var(--rule-strong); border-radius: 4px; background: #fff; color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; }
+    input[data-state="right"] { border-color: var(--good); background: var(--good-wash); }
+    input[data-state="wrong"] { border-color: var(--flag); background: var(--flag-wash); }
+    .unit { color: var(--ink-soft); white-space: nowrap; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .buttons button, .seg button {
+      padding: 7px 13px; border: 1.5px solid var(--rule-strong); border-radius: 6px; background: #fff;
+      color: var(--ink); font: inherit; font-size: 0.95rem; cursor: pointer;
+    }
+    .buttons button:hover, .seg button:hover { border-color: var(--enamel); background: var(--enamel-wash); }
+    .buttons button.main { border-color: var(--enamel); background: var(--enamel); color: #fff; font-weight: 600; }
+    .buttons button.main:hover { background: var(--enamel-deep); }
+    .buttons button:disabled { opacity: 0.45; cursor: default; }
+    .seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+    .seg button[aria-pressed="true"] { border-color: var(--enamel); background: var(--enamel); color: #fff; font-weight: 600; }
+    .say { min-height: 1.5em; margin: 10px 0 0; font-size: 0.96rem; max-width: 72ch; }
+    .say b.right { color: var(--good); }
+    .say b.wrong { color: var(--flag); }
+    .shown { max-width: 72ch; margin: 12px 0 0; padding: 10px 14px 4px; border: 1px solid var(--rule); border-radius: 8px; background: var(--wash); }
+    .shown[hidden] { display: none; }
+    .shown p { margin-bottom: 8px; }
+    button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #1460E0; outline-offset: 2px; }
+
+    /* ---- Part 6: the titration ---- */
+
+    .sim { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 18px 26px; align-items: start; }
+    .sim-art svg { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; background: #fbfcfd; }
+    .readouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+    .readout { padding: 6px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--wash); }
+    .readout span { display: block; color: var(--ink-soft); font-size: 0.8rem; line-height: 1.3; }
+    .readout b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+    .look { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--enamel-wash); font-size: 0.95rem; }
+    .graph-box { margin: 14px 0 0; }
+    .graph-box svg { display: block; width: 100%; height: auto; }
+    .plot-paper { fill: #fff; }
+    .grid-minor { stroke: var(--grid-minor); stroke-width: 1; }
+    .grid-major { stroke: var(--grid-major); stroke-width: 1; }
+    .plot-frame { fill: none; stroke: #7C93B3; stroke-width: 1.25; }
+    .curve { fill: none; stroke: var(--enamel); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .tick-label { font-size: 13px; fill: var(--ink-soft); font-variant-numeric: tabular-nums; font-family: var(--sans); }
+    .axis-title { font-size: 14px; fill: var(--ink); font-family: var(--sans); }
+    .guide-line { stroke: var(--guide); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .mark-name { font-size: 13px; font-weight: 700; font-family: var(--sans); paint-order: stroke; stroke: #fdfefc; stroke-width: 4px; stroke-linejoin: round; }
+
+    /* ---- Tables ---- */
+
+    .table-wrap { max-width: 100%; overflow-x: auto; }
+    .data { border-collapse: collapse; margin: 10px 0 8px; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    .data th, .data td { padding: 6px 10px; border: 1px solid var(--rule); text-align: right; }
+    .data thead th { background: var(--wash); font-size: 0.86rem; text-align: center; vertical-align: bottom; line-height: 1.3; }
+    .data tbody th { text-align: left; font-weight: 600; }
+    .data td.out { color: var(--ink-faint); text-decoration: line-through; }
+    .data button { padding: 3px 8px; border: 1.5px solid var(--rule-strong); border-radius: 5px; background: #fff; font: inherit; font-size: 0.85rem; cursor: pointer; }
+    .data button[aria-pressed="true"] { border-color: var(--flag); background: var(--flag-wash); color: var(--flag); }
+
+    /* ---- Indicator swatches ---- */
+
+    .swatches { display: flex; flex-wrap: wrap; gap: 16px 28px; margin: 12px 0 6px; }
+    .swatch-row { min-width: 260px; }
+    .swatch-row b { display: block; margin-bottom: 4px; }
+    .ramp { display: flex; height: 26px; border-radius: 5px; overflow: hidden; border: 1px solid var(--rule); }
+    .ramp span { flex: 1; }
+    .ramp-scale { display: flex; justify-content: space-between; color: var(--ink-soft); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+
+    /* ---- Self-check ---- */
+
+    .quiz { display: grid; gap: 14px; max-width: 800px; margin: 0; padding: 0; list-style: none; counter-reset: q; }
+    .q { padding: 14px 16px 12px; border: 1px solid var(--rule); border-radius: 8px; counter-increment: q; }
+    .q-text { margin: 0 0 10px; font-weight: 600; }
+    .q-text::before { content: counter(q) ". "; color: var(--ink-faint); }
+    .options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .options button {
+      padding: 7px 12px; border: 1.5px solid var(--rule-strong); border-radius: 6px; background: #fff;
+      color: var(--ink); font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer;
+    }
+    .options button:hover { border-color: var(--enamel); background: var(--enamel-wash); }
+    .options button[data-state="right"] { border-color: var(--good); background: var(--good-wash); color: var(--good); font-weight: 600; }
+    .options button[data-state="wrong"] { border-color: var(--flag); background: var(--flag-wash); color: var(--flag); }
+    .feedback { margin: 10px 0 0; font-size: 0.95rem; }
+    .feedback:empty { display: none; }
+    .feedback b.right { color: var(--good); }
+    .feedback b.wrong { color: var(--flag); }
+    .score { margin: 16px 0 0; font-weight: 600; }
+    .score .done { color: var(--good); }
+
+    /* ---- Footer ---- */
+
+    .next { margin-top: 40px; padding: 18px 20px; border-radius: 10px; background: var(--wash); }
+    .next p { margin: 0; max-width: 70ch; }
+    .credit { margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.84rem; color: var(--ink-faint); max-width: 90ch; }
+
+    /* ---- Narrow screens ---- */
+
+    @media (max-width: 860px) {
+      .parts { grid-template-columns: minmax(0, 1fr); }
+      .part-card svg { max-width: 220px; }
+      .sim, .demo-grid, .buret-practice { grid-template-columns: minmax(0, 1fr); }
+      .sim-art, .buret-practice > figure { max-width: 270px; }
+      .contents ol { columns: 1; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .sheet { padding: 0 16px 48px; }
+      .masthead { padding: 22px 16px 20px; }
+      h1 { font-size: 1.7rem; }
+      .equation, .rxn { margin-left: 0; }
+      .practice, .demo { padding: 14px 12px 12px; }
+      .entry-row label { flex-basis: 100%; }
+      .msg-inline { padding-left: 0; }
+      .readouts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .chain { flex-direction: column; align-items: stretch; }
+      .chain .arrow { flex-direction: row; gap: 8px; justify-content: center; }
+      .chain .arrow::after { content: "↓"; }
+      .data th, .data td { padding: 5px 6px; }
+      .data { font-size: 0.88rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+    }
+    @media print {
+      .buttons, .contents, .seg { display: none !important; }
+      .masthead { background: none; }
+      .practice, .q, figure, .demo, .part-card, tr, .worked { break-inside: avoid; }
+    }
+  
+    /* ---- Added for the Seminole prelabs ---- */
+    .masthead { border-top: 8px solid var(--enamel); border-bottom: 4px solid #F1C400; }
+    .eyebrow { color: var(--ink-soft); }
+    .sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .skip { position: absolute; left: 12px; top: -70px; z-index: 9; padding: 8px 14px; background: #fff; border: 2px solid var(--enamel); border-radius: 8px; }
+    .skip:focus { top: 12px; }
+    .da, .equation { position: relative; }
+    .vis { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .worked p { margin: 4px 0 6px; }
+    .figbox { margin: 14px 0 6px; max-width: 760px; }
+    .figbox svg, .art svg { display: block; width: 100%; height: auto; }
+    .art svg { border: 1px solid var(--rule); border-radius: 8px; background: #fbfcfe; }
+    .figbox p.cap, .cap { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.9rem; max-width: 70ch; }
+    .ctl { margin: 0 0 12px; }
+    .ctl label { display: flex; justify-content: space-between; gap: 12px; font-size: 0.95rem; font-weight: 600; }
+    .ctl output { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--enamel); white-space: nowrap; }
+    .ctl input[type=range] { width: 100%; height: 28px; accent-color: var(--enamel); }
+    .seg-label { margin: 0 0 5px; font-size: 0.95rem; font-weight: 600; }
+    select { padding: 7px 9px; border: 1px solid var(--rule-strong); border-radius: 4px; background: #fff; color: var(--ink); font: inherit; max-width: 100%; }
+    .data td.l, .data th.l { text-align: left; }
+    .data caption { text-align: left; font-weight: 600; padding: 0 0 6px; }
+    .data tr[data-on="1"] th, .data tr[data-on="1"] td { background: #FFF6CC; }
+    .sortlist { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; max-width: 900px; }
+    .sortlist li { padding: 10px 14px; border: 1px solid var(--rule); border-radius: 8px; }
+    .sortlist .what { display: block; margin-bottom: 7px; font-weight: 600; }
+    .sortlist .fb { margin: 7px 0 0; font-size: 0.94rem; }
+    .sortlist .fb:empty { display: none; }
+    .fb b.right, .good { color: var(--good); } .fb b.wrong, .badtext { color: var(--flag); }
+    .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .opts button { padding: 6px 12px; border: 1.5px solid var(--rule-strong); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 0.93rem; cursor: pointer; }
+    .opts button:hover { border-color: var(--enamel); background: var(--enamel-wash); }
+    .opts button[data-state="right"] { border-color: var(--good); background: var(--good-wash); color: var(--good); font-weight: 600; }
+    .opts button[data-state="wrong"] { border-color: var(--flag); background: var(--flag-wash); color: var(--flag); }
+    button:disabled { cursor: default; }
+    .options button:focus-visible, select:focus-visible, .opts button:focus-visible { outline: 3px solid #1460E0; outline-offset: 2px; }
+    .next { margin-top: 40px; padding: 14px 18px 4px; border: 1px solid #E0C24A; border-left: 6px solid #F1C400; border-radius: 8px; background: #FFFBEA; max-width: 800px; }
+    .credit { margin-top: 26px; color: var(--ink-soft); font-size: 0.88rem; max-width: 80ch; }
+    .part-card p { color: var(--ink); }
+    .parts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .parts.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .readouts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lab-t { font-family: var(--sans); font-size: 14px; fill: var(--ink); }
+    .lab-s { font-family: var(--sans); font-size: 12px; fill: var(--ink-soft); }
+    .lab-b { font-family: var(--sans); font-size: 14px; font-weight: 700; fill: var(--enamel-deep); }
+    .demo, .practice, .figbox, .callout, .parts { margin-bottom: 18px; } .table-wrap { margin-bottom: 14px; } .art + .demo-grid { margin-top: 14px; } .demo > :last-child, .demo-grid > * > :last-child { margin-bottom: 0; }
+    .look + .soft, .look + p { margin-top: 10px; }
+    @media (max-width: 760px) {
+      .demo-grid, .sim, .parts, .parts.two, .parts.four { grid-template-columns: minmax(0, 1fr); }
+      .contents ol { columns: 1; }
+      .entry-row label { flex-basis: 100%; } .msg-inline { padding-left: 0; }
+      .equation, .rxn { margin-left: 0; }
+      .sim-art, .art { max-width: 420px; }
+    }
+    @media (max-width: 460px) { body { font-size: 16px; } .demo, .practice { padding: 12px; } .da { font-size: 0.92rem; gap: 6px 5px; } .vis { gap: 6px 5px; } .pf { padding: 3px 6px; } .readouts { gap: 6px; } .readout { padding: 5px 7px; } .data th, .data td { padding: 5px 7px; } }
+    @media print { .buttons, .seg, .ctl input, .skip { display: none; } section { break-inside: auto; } }
+
+    /* ---- One width for every box, one label style for every kind of box ---- */
+    .prose, .tips, .steps { max-width: 46rem; }
+    .made-up, .callout, .worked, .practice, .demo, .parts, .quiz, .sortlist, .next, .shown, .figbox { max-width: none; }
+    section { margin-top: 54px; scroll-margin-top: 12px; }
+    h2 { margin-bottom: 14px; font-size: 1.55rem; }
+    h3 { margin-top: 28px; }
+    .masthead { padding: 26px 20px 28px; background: linear-gradient(180deg, #EAF1FA, #F6F9FD); }
+    .eyebrow { display: flex; flex-wrap: wrap; gap: 4px 14px; letter-spacing: 0.05em; }
+    .eyebrow .course { color: var(--enamel); }
+    .dek { max-width: 46rem; }
+    .contents { padding: 16px 20px; background: #fff; }
+    .contents a { text-decoration-color: #9DB7D8; text-underline-offset: 3px; }
+    .made-up { margin: 24px 0 0; padding: 11px 16px; border-left-width: 4px; }
+    .worked, .callout, .demo, .practice { margin: 20px 0 22px; padding: 18px 20px; border-radius: 10px; }
+    .worked { border: 1px solid #C5DCF2; border-left: 4px solid var(--enamel); background: #F4F9FE; }
+    .callout { padding-bottom: 8px; }
+    .callout p, .worked > p { max-width: 50rem; }
+    .demo { border-color: #B9CDE4; background: #fff; box-shadow: 0 1px 3px rgba(0, 27, 78, .07); }
+    .practice { border: 1.5px solid var(--enamel); box-shadow: 0 1px 3px rgba(0, 27, 78, .09); }
+    .worked > h3, .demo > h3, .practice > h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 12px; font-size: 1.16rem; }
+    .tag { padding: 3px 9px 3px; border-radius: 5px; background: var(--enamel); color: #fff; font: 700 0.72rem/1.35 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+    .demo > h3 .tag { background: #FFE680; color: #13223D; }
+    .worked > h3 .tag { background: #D5E6F7; color: var(--enamel-deep); }
+    .equation, .rxn { width: fit-content; max-width: 100%; margin: 14px 0 18px; padding: 10px 18px; border-radius: 8px; background: var(--wash); border: 1px solid #DDE7F2; }
+    .worked .equation, .worked .rxn, .shown .equation, .shown .rxn { margin: 8px 0 10px; padding: 0; background: none; border: 0; }
+    .equation + .equation, .rxn + .rxn, .rxn + .equation { margin-top: -8px; }
+    .worked .rxn + .rxn { margin-top: 0; }
+    .part-card { display: flex; flex-direction: column; padding: 14px 16px 14px; background: #fff; box-shadow: 0 1px 3px rgba(0, 27, 78, .06); }
+    .part-card > div:first-child { margin: 0 0 8px; }
+    .part-card .gives { margin-top: auto; padding-top: 8px; }
+    .part-card p + .gives { border: 0; }
+    .part-card svg { max-width: 250px; margin: 0 auto; }
+    .parts.two .part-card svg { max-width: 330px; }
+    .parts { margin: 20px 0 22px; gap: 16px; }
+    .parts.four { gap: 14px; }
+    .data { width: 100%; margin: 6px 0 4px; }
+    .data th, .data td { padding: 8px 12px; }
+    .data thead th { background: #EAF1FA; color: var(--enamel-deep); }
+    .data thead th.l { text-align: left; }
+    .data caption { padding-bottom: 8px; font-size: 1rem; }
+    .table-wrap { margin: 16px 0 20px; }
+    .demo .table-wrap { margin: 12px 0 6px; }
+    .art svg { background: linear-gradient(180deg, #FBFDFF, #F1F6FB); }
+    .look { margin-top: 12px; padding: 10px 14px; border-left: 3px solid #6CACE4; border-radius: 0 8px 8px 0; }
+    .readouts { margin: 0; } .readouts + .look { margin-top: 12px; }
+    .readout { padding: 8px 12px; } .readout span { font-size: 0.84rem; }
+    .buttons { margin-top: 14px; }
+    .sortlist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .sortlist li { padding: 12px 14px; background: #fff; }
+    .quiz { gap: 14px; }
+    .q { padding: 16px 18px 14px; background: #fff; }
+    .options button, .opts button { line-height: 1.4; }
+    .say:empty { display: none; min-height: 0; } .practice .say { margin-top: 12px; }
+    .practice form .buttons { margin-top: 16px; }
+    .practice .ask .given { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: var(--wash); width: fit-content; }
+    .entry-row label { flex-basis: 17rem; } .msg-inline { padding-left: 17.6rem; }
+    .figbox { margin: 20px 0 22px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 10px; background: linear-gradient(180deg, #FBFDFF, #F4F8FC); }
+    .figbox svg { max-width: 760px; margin: 0 auto; }
+    .next { margin-top: 34px; padding: 16px 20px 6px; }
+    .credit { max-width: none; }
+    .credit a { white-space: nowrap; }
+    .ball { filter: none; }
+    @media (max-width: 860px) { .parts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sortlist { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) { .entry-row label { flex-basis: 100%; } .msg-inline { padding-left: 0; } .parts.four, .parts.two { grid-template-columns: minmax(0, 1fr); } .art, .sim-art { max-width: 460px; } }
+    @media (max-width: 460px) { .worked, .callout, .demo, .practice, .figbox { padding: 14px 12px; } .equation, .rxn { padding: 9px 12px; } .data th, .data td { padding: 6px 7px; } .part-card { padding: 14px; } .figbox { padding: 10px 8px; } }
+    .halo { paint-order: stroke; stroke: #F8FBFE; stroke-width: 5px; stroke-linejoin: round; }
+    .demo-grid.wide { grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); } .demo-grid.wide .look { margin-top: 0; }
+    @media (max-width: 860px) { .demo-grid.wide { grid-template-columns: minmax(0, 1fr); } }
+
+    /* ---- After the design review ---- */
+    .sheet { max-width: 960px; } .masthead-inner { max-width: 920px; }
+    .prose, .tips, .steps, .dek { max-width: 48rem; }
+    .next { padding: 16px 20px; } .next p { max-width: none; }
+    .worked > :last-child, .callout > :last-child, .shown > :last-child { margin-bottom: 0; }
+    .callout, .shown { padding-bottom: 16px; } .shown { padding: 14px 18px; background: #F4F9FE; }
+    .nb { white-space: nowrap; } .bigp { font-size: 2.1em; font-weight: 300; line-height: 1; vertical-align: middle; }
+    .q-text strong, .data tbody th strong { font-weight: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .data td, .data thead th { text-align: left; }
+    .data tr[data-on="ok"] th, .data tr[data-on="ok"] td { background: var(--good-wash); }
+    .data tr[data-out] th, .data tr[data-out] td { color: #5F6E86; background: #F1F4F8; text-decoration: line-through; } .data tr[data-out] td:nth-child(2) { text-decoration: none; }
+    .data td.hit { background: #FBE3DF; font-weight: 700; }
+    .data tr.total th, .data tr.total td { border-top: 2px solid var(--enamel); font-weight: 700; }
+    .ctl input[type=range] { display: block; margin: 0; } .readouts + .ctl, div > .readouts, .ctl + div .readouts { margin-bottom: 12px; }
+    .demo .look { min-height: 3.6em; } .demo-grid > .look { margin-top: 0; }
+    .look + .opts, .look + .seg, .look + div { margin-top: 14px; }
+    .small-label { margin: 16px 0 6px; font-size: 0.95rem; font-weight: 600; } .small-label + .buttons, .small-label + .opts { margin-top: 0; }
+    .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .figs.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .figs svg { max-width: 380px; }
+    .chain { max-width: none; margin: 20px 0 22px; justify-content: space-between; } .chain .arrow { min-width: 0; } .chain .arrow::after { font-size: 1.5rem; }
+    .equ { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 14px; } .equ label { display: inline-flex; gap: 7px; align-items: center; font-size: 1.08rem; }
+    @media (max-width: 760px) { .figs { grid-template-columns: minmax(0, 1fr); } .figs.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) {
+      .tick-label { font-size: 16px; } .axis-title { font-size: 17px; }
+      .demo .look { min-height: 6.2em; }
+      .options { display: grid; } .opts { display: grid; grid-template-columns: 1fr 1fr; }
+      .chain { flex-direction: column; align-items: stretch; } .chain .arrow { text-align: center; }
+      table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display: block; } table.stack thead { display: none; } table.stack caption { display: block; }
+      table.stack tr { margin-bottom: 12px; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; } table.stack tbody th { border: 0; background: #EAF1FA; }
+      table.stack td { display: flex; justify-content: space-between; gap: 14px; border: 0; border-top: 1px solid #E4ECF5; } table.stack td::before { content: attr(data-l); color: var(--ink-soft); }
+    }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the review</a>
+<header class="masthead"><div class="masthead-inner">
+<p class="eyebrow"><span class="course">General Chemistry I · CHM 2045C</span><span>Prelab review: Beer-Lambert Law</span></p>
+<h1>Measuring color to count molecules</h1>
+<p class="dek">About 30 minutes. See why a darker drink means more dye, pick the best wavelength, make a set of standards, and use a straight line to find an unknown concentration. Practice each calculation, then check yourself.</p>
+</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-shine"><stop offset="0" stop-color="#3F6188" stop-opacity=".26"/><stop offset=".07" stop-color="#fff" stop-opacity=".05"/><stop offset=".13" stop-color="#fff" stop-opacity=".75"/><stop offset=".21" stop-color="#fff" stop-opacity=".1"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#3F6188" stop-opacity=".24"/></linearGradient>
+<linearGradient id="g-liq"><stop offset="0" stop-color="#0B2A55" stop-opacity=".2"/><stop offset=".22" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0B2A55" stop-opacity=".22"/></linearGradient>
+<linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F6FA"/><stop offset=".5" stop-color="#D3DCE8"/><stop offset="1" stop-color="#AEBBCC"/></linearGradient>
+<linearGradient id="g-rod"><stop offset="0" stop-color="#77869B"/><stop offset=".35" stop-color="#E2E9F1"/><stop offset="1" stop-color="#6A798F"/></linearGradient>
+<linearGradient id="g-dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D9BB0"/><stop offset="1" stop-color="#5B6B82"/></linearGradient>
+<linearGradient id="g-shineV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F6188" stop-opacity=".28"/><stop offset=".12" stop-color="#fff" stop-opacity=".2"/><stop offset=".24" stop-color="#fff" stop-opacity=".8"/><stop offset=".38" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#3F6188" stop-opacity=".3"/></linearGradient>
+<radialGradient id="g-glow" cx=".5" cy=".72" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="g-ball" cx=".34" cy=".3" r=".78"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".3" stop-color="#fff" stop-opacity=".18"/><stop offset=".62" stop-color="#000" stop-opacity=".02"/><stop offset="1" stop-color="#001030" stop-opacity=".42"/></radialGradient>
+<radialGradient id="g-floor"><stop offset="0" stop-color="#0B2A55" stop-opacity=".2"/><stop offset="1" stop-color="#0B2A55" stop-opacity="0"/></radialGradient>
+</defs></svg>
+<div class="sheet"><main id="main" tabindex="-1">
+<p class="made-up">The dye on this page, <strong>dye Q</strong>, is made up, and so are all of its numbers. The dye in your lab is a different color and absorbs at a different wavelength, which you will find yourself.</p>
+<nav class="contents" aria-label="In this review"><p>In this review</p><ol><li><a href="#why">Why we do this lab</a></li><li><a href="#light">Transmittance and absorbance</a></li><li><a href="#law">Beer’s law</a></li><li><a href="#color">Color, and the wavelength to use</a></li><li><a href="#dil">Making the standards</a></li><li><a href="#line">The calibration line</a></li><li><a href="#undo">Do not forget the last step</a></li><li><a href="#bench">At the bench</a></li><li><a href="#check">Check yourself</a></li></ol></nav>
+<section id="why" aria-labelledby="why-t"><h2 id="why-t"><span class="step" aria-hidden="true">1</span>Why we do this lab</h2>
+<p class="prose">Hold a sports drink up to the light. You can tell that it holds dye, and you can tell that a half-diluted glass holds less. But how much dye? You cannot count molecules by looking, and you cannot weigh them either: a bottle holds only a few milligrams.</p>
+<p class="prose">An instrument can turn “how dark” into a number. That number, the <strong>absorbance</strong>, goes up in step with the concentration. So the plan is simple.</p>
+<div class="parts"><div class="part-card"><div id="f1"></div><h3>1 · Make standards</h3><p>Dilute a dye solution of known concentration to make two more.</p><p class="gives">Gives: three known concentrations.</p></div><div class="part-card" style="--c:#C79B00"><div id="f2"></div><h3>2 · Measure and plot</h3><p>Read the absorbance of each standard. Plot absorbance against concentration.</p><p class="gives">Gives: a straight line.</p></div><div class="part-card" style="--c:#2F7FC1"><div id="f3"></div><h3>3 · Read the unknown</h3><p>Measure the diluted sports drink and use the line backward.</p><p class="gives">Gives: the dye concentration in the drink.</p></div></div>
+<p class="prose">Hospitals measure cholesterol this way, and water plants measure chlorine and phosphate this way. You will use it again later this semester to find the nickel in a compound that you make.</p>
+</section>
+<section id="light" aria-labelledby="light-t"><h2 id="light-t"><span class="step" aria-hidden="true">2</span>Transmittance and absorbance</h2>
+<p class="prose">Send light with intensity I<sub>0</sub> into a colored solution, and a weaker beam, I<sub>t</sub>, comes out. The fraction that gets through is the <strong>transmittance</strong>. The <strong>absorbance</strong> is a logarithm of it.</p>
+<div class="equation"><span class="sr">%T equals It over I0 times 100%.</span><span class="eq" aria-hidden="true">%T = <span class="frac"><span>I<sub>t</sub></span><span>I<sub>0</sub></span></span> × 100%</span></div>
+<div class="equation"><span class="sr">A equals 2 minus log(%T).</span><span class="eq" aria-hidden="true">A = 2 − log(%T)</span><span class="eq-note">absorbance has no unit</span></div>
+<div class="demo"><h3><span class="tag">Try it</span> <span>Add dye to the beam</span></h3><div class="demo-grid"><div><div class="art" id="li-art"></div></div><div><div id="li-c"></div><div id="li-r"></div><p class="look" id="li-say" role="status"></p></div></div></div>
+<p class="prose">Why bother with a logarithm? Because %T does not fall in a straight line. The first bit of dye takes out a lot of light, and the next bit can only take out a share of what is left. <strong>Absorbance</strong> goes up by the same step each time, and that is what makes the graph a straight line.</p>
+<div class="table-wrap"><table class="data"><caption>Useful pairs to remember</caption><thead><tr><th scope="col">%T</th><th scope="col">A</th><th scope="col" class="l">What it means</th></tr></thead><tbody><tr><th scope="row">100%</th><td>0</td><td class="l">all the light gets through</td></tr><tr><th scope="row">50%</th><td>0.301</td><td class="l">half gets through</td></tr><tr><th scope="row">10%</th><td>1.000</td><td class="l">one tenth gets through</td></tr><tr><th scope="row">1%</th><td>2.000</td><td class="l">one hundredth gets through</td></tr></tbody></table></div>
+</section>
+<section id="law" aria-labelledby="law-t"><h2 id="law-t"><span class="step" aria-hidden="true">3</span>Beer’s law</h2>
+<div class="equation"><span class="sr">A equals ε b c.</span><span class="eq" aria-hidden="true">A = ε b c</span></div>
+<ul class="tips"><li><strong>A</strong> is the absorbance, with no unit.</li><li><strong>ε</strong> (epsilon) is the molar absorptivity. It says how strongly this substance absorbs at this wavelength.</li><li><strong>b</strong> is the path length: how many centimeters of solution the light crosses. A cuvette is 1 cm.</li><li><strong>c</strong> is the concentration, in moles per liter (M).</li></ul>
+<p class="prose">In this lab ε and b never change: the same dye, the same wavelength, the same size of cuvette. So A depends only on c, and a graph of A against c is a straight line that starts at zero. Its slope is ε × b. You never need to know ε and b separately.</p>
+</section>
+<section id="color" aria-labelledby="color-t"><h2 id="color-t"><span class="step" aria-hidden="true">4</span>Color, and the wavelength to use</h2>
+<p class="prose">White light holds every color. A solution looks colored because it <strong>takes some of them out</strong>. What you see is what is left, which is close to the <strong>complementary</strong> color, the one opposite on the color wheel.</p>
+<div class="demo"><h3><span class="tag">Try it</span> <span>Take out one color</span></h3><div class="demo-grid"><div class="art" id="wh-art"></div><div><div id="wh-c"></div><p class="look" id="wh-say" role="status"></p><p class="soft">This is for clear, colored solutions. An opaque object, like a painted wall, simply shows the color it reflects.</p></div></div></div>
+<h3>Choosing λ<sub>max</sub></h3>
+<p class="prose">Every dye absorbs some wavelengths more than others. The one it absorbs most is called <strong>λ<sub>max</sub></strong>, “lambda max.” That is the wavelength to use. Slide along the spectrum of dye Q and watch the line that you would get at each wavelength.</p>
+<div class="demo"><h3><span class="tag">Try it</span> <span>Find the best wavelength</span></h3><div id="sp-c"></div><div class="demo-grid"><div class="graph-box" id="sp-g"></div><div class="graph-box" id="sp-l"></div></div><p class="look" id="sp-say" role="status"></p></div>
+<p class="prose">At λ<sub>max</sub> the line is steepest, so a small change in concentration makes the biggest change in absorbance. The top of the peak is also flat, so if the wavelength is off by 1 nm or 2 nm, it hardly matters.</p>
+</section>
+<section id="dil" aria-labelledby="dil-t"><h2 id="dil-t"><span class="step" aria-hidden="true">5</span>Making the standards</h2>
+<p class="prose">A <strong>standard</strong> is a solution whose concentration you know. You make standards by diluting a <strong>stock</strong> solution. The number of moles of dye you pipet does not change when you add water. It only spreads out through a larger volume.</p>
+<div class="equation"><span class="sr">C1 times V1 equals C2 times V2.</span><span class="eq" aria-hidden="true">C<sub>1</sub> × V<sub>1</sub> = C<sub>2</sub> × V<sub>2</sub></span><span class="eq-note">1 = before, 2 = after</span></div>
+<p class="prose">Solved for the new concentration, it is the old one times a fraction that is less than 1:</p>
+<div class="equation"><span class="sr">C2 equals C1 times V1 over V2.</span><span class="eq" aria-hidden="true">C<sub>2</sub> = C<sub>1</sub> × <span class="frac"><span>V<sub>1</sub></span><span>V<sub>2</sub></span></span></span></div>
+<div class="worked"><h3><span class="tag">Worked example</span> <span>A dilution</span></h3><p>A student pipets 25.00 mL of <span class="nb">6.40 × 10<sup>−5</sup></span> M dye Q into a 250.0 mL volumetric flask and fills it to the line. What is the new concentration?</p><div class="da"><span class="sr">6.40 times 10 to the minus 5 M times the fraction 25.00 mL over 250.0 mL equals 6.40 times 10 to the minus 6 M. Units that cancel: mL.</span><span class="vis" aria-hidden="true"><span class="pf"><span><span class="nb">6.40 × 10<sup>−5</sup></span> M</span></span><span class="op">×</span><span class="pf"><span class="t">25.00 <span class="x">mL</span></span><span class="b">250.0 <span class="x">mL</span></span></span><span class="res"><span class="op">=</span><span class="ans"><span class="nb">6.40 × 10<sup>−6</sup></span> M</span></span></span></div><p class="da-note">V<sub>2</sub> is the <strong>total</strong> volume, 250.0 mL. It is not the volume of water added.</p></div>
+<div id="p1"></div>
+<h3>Filling a volumetric flask</h3>
+<div class="figbox figs four"><div id="fv0"></div><div id="fv1"></div><div id="fv2"></div><div id="fv3"></div></div>
+<ol class="steps"><li>Pipet the stock solution into the flask. Let the pipet drain by itself.</li><li>Fill the flask about half full with deionized water, and swirl.</li><li>Add water until it is just below the line. Then switch to a <strong>dropper</strong>.</li><li>Bring the bottom of the meniscus exactly to the line, one drop at a time, at eye level.</li><li>Cap it and turn it upside down many times. Unmixed dye sinks to the bottom, and the first cuvette you fill will be wrong.</li></ol>
+<p class="prose">If you go over the line, you cannot fix it by taking some out, because dye would leave with the water. Pour it into the waste container and start again.</p>
+</section>
+<section id="line" aria-labelledby="line-t"><h2 id="line-t"><span class="step" aria-hidden="true">6</span>The calibration line</h2>
+<p class="prose">Plot the absorbance of each standard on the y-axis and its concentration on the x-axis. The computer fits the best straight line and gives you its equation:</p>
+<div class="equation"><span class="sr">A equals slope times c + intercept.</span><span class="eq" aria-hidden="true">A = slope × c + intercept</span><span class="eq-note">the same as y = mx + b</span></div>
+<p class="prose">The intercept should be close to zero, because no dye should mean no absorbance. To find an unknown, solve for c:</p>
+<div class="equation"><span class="sr">c equals A minus intercept over slope.</span><span class="eq" aria-hidden="true">c = <span class="frac"><span>A − intercept</span><span>slope</span></span></span></div>
+<div class="demo"><h3><span class="tag">Try it</span> <span>Build a line and use it</span></h3><div class="demo-grid"><div class="graph-box" id="ca-g"></div><div><p class="soft">Measure the three standards of dye Q, fit the line, then measure the unknown.</p><div class="buttons"><button type="button" class="main" id="ca-n">Measure the next solution</button><button type="button" id="ca-x">Start over</button></div><div class="table-wrap" id="ca-t"></div><p class="look" id="ca-say" role="status"></p></div></div></div>
+<p class="prose">Always read an unknown <strong>between</strong> your standards. Beyond the last standard, you are only guessing that the line keeps going straight.</p>
+</section>
+<section id="undo" aria-labelledby="undo-t"><h2 id="undo-t"><span class="step" aria-hidden="true">7</span>Do not forget the last step</h2>
+<p class="prose">The solution in your cuvette is not the sports drink. It is the drink <strong>after you diluted it</strong>. The line gives you the concentration in the cuvette, and you have to undo the dilution to get the concentration in the bottle.</p>
+<div class="worked"><h3><span class="tag">Worked example</span> <span>From absorbance to the bottle</span></h3><p>5.00 mL of a drink is diluted to 50.00 mL. The diluted drink has an absorbance of 0.348. The calibration line is A = (<span class="nb">2.05 × 10<sup>4</sup></span> M<sup>−1</sup>) c + 0.004.</p><p class="da-label">1. Concentration in the cuvette</p><div class="da"><span class="sr">the fraction 0.348 minus 0.004 over 2.05 times 10 to the 4 M minus 1 equals 1.68 times 10 to the minus 5 M.</span><span class="vis" aria-hidden="true"><span class="pf"><span class="t">0.348 − 0.004</span><span class="b"><span class="nb">2.05 × 10<sup>4</sup></span> M<sup>−1</sup></span></span><span class="res"><span class="op">=</span><span class="ans"><span class="nb">1.68 × 10<sup>−5</sup></span> M</span></span></span></div><p class="da-label">2. Undo the dilution</p><div class="da"><span class="sr">1.68 times 10 to the minus 5 M times the fraction 50.00 mL over 5.00 mL equals 1.68 times 10 to the minus 4 M in the drink. Units that cancel: mL.</span><span class="vis" aria-hidden="true"><span class="pf"><span><span class="nb">1.68 × 10<sup>−5</sup></span> M</span></span><span class="op">×</span><span class="pf"><span class="t">50.00 <span class="x">mL</span></span><span class="b">5.00 <span class="x">mL</span></span></span><span class="res"><span class="op">=</span><span class="ans"><span class="nb">1.68 × 10<sup>−4</sup></span> M in the drink</span></span></span></div><p class="da-note">The bottle must be <strong>more</strong> concentrated than the cuvette, so the larger volume goes on top.</p></div>
+<div id="p2"></div>
+</section>
+<section id="bench" aria-labelledby="bench-t"><h2 id="bench-t"><span class="step" aria-hidden="true">8</span>At the bench</h2>
+<ul class="tips"><li><strong>Hold a cuvette by its frosted sides.</strong> Fingerprints on the clear sides scatter light, and the instrument counts that as absorbance.</li><li><strong>Face the clear sides toward the beam</strong>, the same way every time.</li><li><strong>Calibrate with water first</strong>, as your instructor shows you. A post-lab question asks why, so think about what the water and the cuvette do to the light.</li><li><strong>Fill the cuvette about three quarters full</strong>, and tap out any bubbles.</li><li><strong>Follow the order in your manual.</strong> Solution 1 is read first, because it is already in the cuvette. Rinse the cuvette twice with small portions of the next solution before you fill it.</li><li><strong>Keep some stock.</strong> You need it as Solution 1, so do not pour it out.</li><li><strong>Dyes stain.</strong> Wear gloves if they are offered, and wipe up spills right away.</li></ul>
+</section>
+<section id="check" aria-labelledby="check-t"><h2 id="check-t"><span class="step" aria-hidden="true">9</span>Check yourself</h2>
+
+<p class="prose">Pick an answer to see whether it is right and why. Nothing is recorded.</p><ol class="quiz" id="quiz"></ol><p class="score" id="score" role="status"></p>
+</section>
+<div class="next"><p><strong>Before the lab:</strong> set up a data table for four solutions with a column for concentration and a column for absorbance. Finish the PhET simulation plot in your manual (380 nm to 780 nm, every 10 nm). It takes a while, so do not leave it for the last minute.</p></div>
+<p class="credit">A review for the lab “Beer-Lambert Law” in the CHM 2045C laboratory manual. Color ranges are approximate; the eye sees no sharp edges between them. Nothing on this page is graded or recorded. Prof. John Picione, General Chemistry I.</p>
+</main></div>
+<script>
+/* Turns the short notation used in the lab pages into HTML. Runs at build time and in the page.
+   [[SO4^2-]]                                   a formula or equation
+   {{da: 18.62 ~mL~ | 1 L // 1000 ~mL~ => 0.01862 L}}   dimensional analysis; ~unit~ is struck out
+   {{eq: density = mass // volume ;; note}}     an equation with a stacked fraction
+   1.5e-3                                       (inside da and eq) a power of ten */
+(function (root) {
+  'use strict';
+  function chem(s) {
+    return s.replace(/<->/g, '⇌').replace(/->/g, '→')
+      .replace(/\^([0-9]*[+-]|\{[^}]*\})/g, function (m, c) { return '<sup>' + c.replace(/[{}]/g, '').replace(/-/g, '−') + '</sup>'; })
+      .replace(/([A-Za-z)\]])(\d+)/g, '$1<sub>$2</sub>')
+      .replace(/ \* ?/g, ' · ');
+  }
+  function chemWords(s) { return s.replace(/<->/g, ' in equilibrium with ').replace(/->/g, ' yields ').replace(/\^([0-9]*)([+-])/g, function (m, n, c) { return ' ' + (n ? n + ' ' : '') + (c === '+' ? 'plus' : 'minus') + ' '; }).replace(/\^\{([^}]*)\}/g, ' $1 ').replace(/ \* ?/g, ' dot '); }
+  function num(s) {
+    return s.replace(/(\d)e(-?)(\d+)/g, function (m, a, b, c) { return a + ' × 10<sup>' + (b ? '−' : '') + c + '</sup>'; }).replace(/(^|[\s(=])-(?=[\d.])/g, '$1−');
+  }
+  function words(s) {
+    return s.replace(/~/g, '').replace(/\[\[(.+?)\]\]/g, function (m, c) { return chemWords(c); }).replace(/<sup>(.*?)<\/sup>/g, ' to the $1 ').replace(/<[^>]+>/g, '')
+      .replace(/(\d)e(-?)(\d+)/g, function (m, a, b, c) { return a + ' times 10 to the ' + (b ? 'minus ' : '') + c; }).replace(/−/g, 'minus ').replace(/(^|\s)-(?=\d)/g, '$1minus ').replace(/×/g, 'times').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function inline(s) { return num(s).replace(/~(.+?)~/g, '<span class="x">$1</span>').replace(/\[\[(.+?)\]\]/g, function (m, c) { return chem(c); }); }
+  function da(src) {
+    var p = src.split('=>'), f = p[0].split('|').map(function (x) { return x.trim(); }), res = (p[1] || '').trim(), gone = [];
+    src.replace(/~(.+?)~/g, function (m, u) { var w = words(u); if (gone.indexOf(w) < 0) gone.push(w); });
+    var vis = f.map(function (x) {
+      var q = x.split('//');
+      return q.length > 1 ? '<span class="pf"><span class="t">' + inline(q[0].trim()) + '</span><span class="b">' + inline(q[1].trim()) + '</span></span>' : '<span class="pf"><span>' + inline(x) + '</span></span>';
+    }).join('<span class="op">×</span>');
+    var say = f.map(function (x) { var q = x.split('//'); return q.length > 1 ? 'the fraction ' + words(q[0]) + ' over ' + words(q[1]) : words(x); }).join(' times ');
+    if (res) { vis += '<span class="res"><span class="op">=</span><span class="ans">' + inline(res) + '</span></span>'; say += ' equals ' + words(res); }
+    return '<div class="da"><span class="sr">' + say + '.' + (gone.length ? ' Units that cancel: ' + gone.join(', ') + '.' : '') + '</span><span class="vis" aria-hidden="true">' + vis + '</span></div>';
+  }
+  function frac(s) { // splits "a // b" pieces; a piece runs between = + − × signs with spaces round them
+    var held = []; s = s.replace(/\{([^{}]*)\}/g, function (m, c) { held.push(c); return '\u0001' + (held.length - 1) + '\u0002'; }); // {a − b} stays together
+    return s.split(/( = | \+ | − | × | ≈ )/).map(function (x) {
+      x = x.replace(/\u0001(\d+)\u0002/g, function (m, i) { return held[i]; }); var q = x.split('//'), o = '', c = '';
+      if (q.length > 1) { if (/^\s*\(/.test(q[0]) && q[0].indexOf(')') < 0) { o = '<span class="bigp">(</span>'; q[0] = q[0].replace('(', ''); } if (/\)\s*$/.test(q[1]) && q[1].indexOf('(') < 0) { c = '<span class="bigp">)</span>'; q[1] = q[1].replace(/\)\s*$/, ''); } }
+      return q.length > 1 ? o + '<span class="frac"><span>' + inline(q[0].trim()) + '</span><span>' + inline(q[1].trim()) + '</span></span>' + c : inline(x);
+    }).join('');
+  }
+  function eq(src) {
+    var p = src.split(';;');
+    return '<div class="equation"><span class="sr">' + words(p[0].replace(/[{}]/g, '').replace(/\/\//g, ' over ').replace(/=/g, ' equals ')) + '.</span><span class="eq" aria-hidden="true">' + frac(p[0].trim()) + '</span>' + (p[1] ? '<span class="eq-note">' + inline(p[1].trim()) + '</span>' : '') + '</div>';
+  }
+  function expand(s) {
+    return s.replace(/\{\{da:([\s\S]+?)\}\}/g, function (m, x) { return da(x.trim()); }).replace(/\{\{eq:([\s\S]+?)\}\}(?!\})/g, function (m, x) { return eq(x.trim()); })
+      .replace(/\{\{rxn:([\s\S]+?)\}\}/g, function (m, x) { var p = x.split(';;'); return '<p class="rxn">' + chem(p[0].trim()) + (p[1] ? '<small>' + inline(p[1].trim()) + '</small>' : '') + '</p>'; })
+      .replace(/\[\[(.+?)\]\]/g, function (m, c) { return chem(c); })
+      .replace(/(\d\.\d+)e(-?)(\d+)/g, function (m, a, b, c) { return a + ' × 10<sup>' + (b ? '−' : '') + c + '</sup>'; })
+      .replace(/<[^>]*>|[₀-₉]+|[⁰¹²³⁴-⁹⁺⁻]+/g, function (m) { if (m.charAt(0) === '<') return m; var t = m.replace(/./g, function (c) { var i = '₀₁₂₃₄₅₆₇₈₉'.indexOf(c), j = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻'.indexOf(c); return i >= 0 ? i : '0123456789+−'.charAt(j); }); return /[₀-₉]/.test(m) ? '<sub>' + t + '</sub>' : '<sup>' + t + '</sup>'; })
+      .replace(/([−-]?\d[\d.]*) × (10<sup>[^<]*<\/sup>)(?: (?=(?:J|M|m|mol|g|L|s)\b))?/g, function (m, a, b) { return '<span class="nb">' + a + ' × ' + b + '</span>' + (/ $/.test(m) ? '\u00a0' : ''); })
+      .replace(/(\d%?) (?=(?:mL|L|g|mol|mmol|M|nm|mm|cm|m|J|K|°C|mmHg|atm|minutes|min|mg|kg)\b)/g, '$1\u00a0').replace(/ ± /g, '\u00a0±\u00a0');
+  }
+  var api = { chem: chem, num: num, words: words, inline: inline, da: da, eq: eq, expand: expand };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MK = api;
+})(typeof window !== 'undefined' ? window : this);
+
+/* Shared pieces for the prelab pages: controls, practice problems, sorting, quizzes, graphs and glassware drawings. */
+var PRE = (function () {
+  'use strict';
+  var P = { practices: [], quizzes: [], sorts: [] };
+  var $ = P.$ = function (id) { return typeof id === 'string' ? document.getElementById(id) : id; };
+  P.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  P.html = function (s) { return MK.expand(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); };
+  P.rand = function (a, b) { return a + Math.random() * (b - a); };
+  P.pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  P.shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  P.fx = function (v, d) { return (v * (1 + 1e-12)).toFixed(d).replace('-', '−'); };
+  // n significant figures, as text the notation understands (1.23e-4 for very small or large numbers)
+  P.sig = function (v, n) {
+    if (v === 0) return '0'; v *= 1 + 1e-12;
+    var e = Number(Math.abs(v).toExponential(n - 1).split('e')[1]), s;
+    if (e < -3 || e >= Math.max(n, 5)) { s = v.toExponential(n - 1).split('e'); return s[0] + 'e' + Number(s[1]); }
+    return v.toPrecision(n).indexOf('e') >= 0 ? String(Math.round(v)) : v.toPrecision(n);
+  };
+  P.show = function (v, n) { return MK.num(P.sig(v, n)).replace(/^-/, '−'); };
+  P.read = function (raw) {
+    var s = String(raw).trim().replace(/,/g, '').replace(/[−–]/g, '-').replace(/\s*[x×*]\s*10\s*\^?\s*/i, 'e');
+    var m = s.match(/^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i); return m ? Number(m[0]) : NaN;
+  };
+  function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+  P.el = el;
+
+  /* ---- Controls ---- */
+  P.range = function (host, o, cb) {
+    var id = host + '-r', box = $(host); box.className = 'ctl';
+    box.innerHTML = '<label for="' + id + '"><span>' + P.html(o.label) + '</span><output id="' + id + 'o" for="' + id + '"></output></label><input type="range" id="' + id + '" min="' + o.min + '" max="' + o.max + '" step="' + o.step + '" value="' + o.value + '">';
+    var r = $(id), show = function () { var t = o.fmt ? o.fmt(+r.value) : r.value; $(id + 'o').innerHTML = MK.num(String(t)); r.setAttribute('aria-valuetext', MK.words(String(t))); };
+    r.addEventListener('input', function () { show(); cb(+r.value); }); show();
+    return { get value() { return +r.value; }, set: function (v) { r.value = v; show(); cb(+r.value); }, el: r };
+  };
+  P.choice = function (host, o, cb) {
+    var box = $(host), cur = o.value;
+    box.innerHTML = '<p class="seg-label" id="' + host + '-l">' + P.html(o.label) + '</p><div class="seg" role="group" aria-labelledby="' + host + '-l">' + o.options.map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (String(x[0]) === String(cur)) + '">' + P.html(x[1]) + '</button>'; }).join('') + '</div>';
+    box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cur = b.dataset.v; box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); cb(cur); });
+    return { get value() { return cur; } };
+  };
+  P.on = function (id, f) { $(id).addEventListener('click', f); };
+
+  /* ---- Practice: ask, boxes to fill in, worked answer, new numbers ----
+     make() returns {ask, fields:[{label, unit, ans, sf|dp, tol, slips:[[value, message]]}], work} */
+  P.practice = function (host, title, make) {
+    var box = $(host), S; box.className = 'practice';
+    box.innerHTML = '<h3><span class="tag">Practice</span> <span>' + P.html(title.replace(/^Practice: (.)/, function (m, x) { return x.toUpperCase(); })) + '</span></h3><div class="ask" id="' + host + '-a"></div><form id="' + host + '-f" novalidate autocomplete="off"></form><p class="say" id="' + host + '-s" role="status"></p><div class="shown" id="' + host + '-w" hidden></div>';
+    function shown(f) { return f.text || (f.dp != null ? P.fx(f.ans, f.dp) : P.show(f.ans, f.sf || 3)); }
+    function fresh() {
+      S = make(); P.practices[ix].S = S; $(host + '-a').innerHTML = P.html(S.ask); $(host + '-w').hidden = true; $(host + '-s').innerHTML = '';
+      $(host + '-f').innerHTML = S.fields.map(function (f, i) {
+        var id = host + '-i' + i;
+        if (f.opts) return '<div class="entry-row"><label for="' + id + '">' + P.html(f.label) + '</label><select id="' + id + '"><option value="">Choose</option>' + f.opts.map(function (o) { return '<option value="' + o + '">' + o + '</option>'; }).join('') + '</select><p class="msg-inline" id="' + id + 'm"></p></div>';
+        return '<div class="entry-row"><label for="' + id + '">' + P.html(f.label) + '</label><input type="text" id="' + id + '" inputmode="text" spellcheck="false" aria-describedby="' + id + 'u ' + id + 'm"><span class="unit" id="' + id + 'u">' + P.html(f.unit || '') + '</span><p class="msg-inline" id="' + id + 'm"></p></div>';
+      }).join('') + '<div class="buttons"><button class="main" type="submit">Check</button><button type="button" data-a="work">Show the work</button><button type="button" data-a="new">New numbers</button></div>';
+    }
+    function check() {
+      var right = 0, empty = 0;
+      S.fields.forEach(function (f, i) {
+        var inp = $(host + '-i' + i), msg = $(host + '-i' + i + 'm'), v, ok, m = '';
+        inp.removeAttribute('data-state'); inp.removeAttribute('aria-invalid'); msg.textContent = ''; msg.removeAttribute('data-kind');
+        if (String(inp.value).trim() === '') { empty++; return; }
+        if (f.opts) { ok = inp.value === f.ans; m = ok ? '' : (f.hint || 'Not that one.'); }
+        else {
+          v = P.read(inp.value);
+          if (isNaN(v)) { msg.textContent = 'Enter a number, such as 0.0250 or 2.5e-2.'; empty++; return; }
+          var tol = f.tol != null ? f.tol : f.dp != null ? 0.51 * Math.pow(10, -f.dp) : Math.abs(f.ans) * 0.01;
+          ok = Math.abs(v - f.ans) <= tol + 1e-12;
+          if (!ok) {
+            (f.slips || []).some(function (s) { if (isFinite(s[0]) && Math.abs(s[0] - f.ans) > tol && Math.abs(v - s[0]) <= Math.max(tol, Math.abs(s[0]) * 0.006)) { m = s[1]; return true; } return false; });
+            if (!m && f.ans && Math.abs(v + f.ans) <= tol) m = 'The number is right. Check the sign.';
+            if (!m && f.ans && v / f.ans > 0) { var g = Math.log10(v / f.ans); if (Math.abs(g - Math.round(g)) < 0.004 && Math.round(g) !== 0) m = 'The digits are right, but the decimal point is in the wrong place. Check the units.'; }
+            if (!m && Math.abs(v - f.ans) <= 3 * tol) m = 'Close. Keep extra digits until the last step.';
+            if (!m) m = f.hint || 'Not yet. Try the setup again.';
+          }
+        }
+        inp.setAttribute('data-state', ok ? 'right' : 'wrong');
+        if (ok) { right++; msg.setAttribute('data-kind', 'ok'); msg.innerHTML = f.opts ? 'Right.' : 'Right: ' + shown(f) + (f.unit ? '&nbsp;' + P.html(f.unit) : '') + '.'; } else { inp.setAttribute('aria-invalid', 'true'); msg.innerHTML = P.html(m); }
+      });
+      $(host + '-s').innerHTML = right === S.fields.length ? '<b class="right">All correct.</b> ' + (S.done ? P.html(S.done) : 'Try it again with new numbers.') : empty === S.fields.length ? 'Fill in the boxes, then check.' : right + ' of ' + S.fields.length + ' right so far.';
+    }
+    var ix = P.practices.push({ host: host }) - 1;
+    $(host + '-f').addEventListener('submit', function (e) { e.preventDefault(); check(); });
+    $(host + '-f').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-a]'); if (!b) return;
+      if (b.dataset.a === 'new') { fresh(); var n = $(host + '-i0'); if (n) n.focus(); }
+      else { var w = $(host + '-w'); w.innerHTML = '<p><strong>The work</strong></p>' + P.html(S.work); w.hidden = false; }
+    });
+    fresh();
+  };
+  P.steps = function (list) { return list.map(function (x) { return '<p class="da-label">' + x[0] + '</p>' + (x[1] || '').replace(/<p class="sub">((?:(?!<\/p>)[\s\S])*) = ((?:(?!<\/p>| = |<strong|<span)[\s\S])+)<\/p>/g, '<p class="sub">$1 = <span class="ans">$2</span></p>'); }).join(''); };
+  // true on a phone; f runs again when the page crosses that width
+  var small = window.matchMedia('(max-width: 620px)');
+  P.narrow = function () { return small.matches; };
+  P.onsize = function (f) { if (small.addEventListener) small.addEventListener('change', f); };
+
+  /* ---- Sort each item into a group: items [text, answer, why] ---- */
+  P.sort = function (host, o) {
+    var box = $(host), items; P.sorts.push({ host: host, o: o });
+    function draw() {
+      items = P.shuffle(o.items).slice(0, o.show || o.items.length);
+      box.innerHTML = '<ul class="sortlist">' + items.map(function (it, i) { return '<li><span class="what" id="' + host + '-q' + i + '">' + P.html(it[0]) + '</span><div class="opts" role="group" aria-labelledby="' + host + '-q' + i + '" data-i="' + i + '">' + o.groups.map(function (g) { return '<button type="button" data-g="' + g[0] + '">' + P.html(g[1]) + '</button>'; }).join('') + '</div><p class="fb" role="status"></p></li>'; }).join('') + '</ul>' + (o.show && o.show < o.items.length ? '<div class="buttons"><button type="button" data-more="1">New set</button></div>' : '');
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; if (b.dataset.more) { draw(); return; }
+      var grp = b.parentNode, it = items[grp.dataset.i], ok = b.dataset.g === it[1];
+      b.setAttribute('data-state', ok ? 'right' : 'wrong');
+      if (ok) grp.querySelectorAll('button').forEach(function (x) { x.disabled = x !== b; });
+      grp.nextSibling.innerHTML = ok ? '<b class="right">Right.</b> ' + P.html(it[2]) : '<b class="wrong">Not quite.</b> ' + P.html(o.nudge || 'Try another.');
+    });
+    draw();
+  };
+
+  /* ---- Quiz: [question, [options], index of the answer, [why for each]] ---- */
+  P.quiz = function (list) {
+    var done = 0, first = 0; P.quizzes = list;
+    list.forEach(function (Q, k) {
+      var li = el('li', 'q'), tried = false; li.innerHTML = '<p class="q-text" id="q' + k + '">' + P.html(Q[0]) + '</p><div class="options" role="group" aria-labelledby="q' + k + '"></div><p class="feedback" role="status"></p>';
+      var opt = li.querySelector('.options'), fb = li.querySelector('.feedback');
+      P.shuffle(Q[1].map(function (t, i) { return i; })).forEach(function (i) {
+        var b = el('button', '', P.html(Q[1][i])); b.type = 'button'; b.dataset.i = i;
+        b.addEventListener('click', function () {
+          var ok = i === Q[2]; b.setAttribute('data-state', ok ? 'right' : 'wrong'); fb.innerHTML = '<b class="' + (ok ? 'right">Right.' : 'wrong">Not quite.') + '</b> ' + P.html(Q[3][i]);
+          if (ok) { opt.querySelectorAll('button').forEach(function (x) { x.disabled = x !== b; }); done++; if (!tried) first++; if (done === list.length) $('score').textContent = 'Done. You got ' + first + ' of ' + list.length + ' on the first try.'; }
+          tried = true;
+        }); opt.appendChild(b);
+      });
+      $('quiz').appendChild(li);
+    });
+  };
+
+  /* ---- Drawing ---- */
+  P.svg = function (host, w, h, alt, inner) { $(host).innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + alt.replace(/"/g, '&quot;') + '">' + inner + '</svg>'; };
+  var G = P.G = {}, GL = '#5b7391', WA = '#d5e9f8';
+  function a(o) { return Object.keys(o).map(function (k) { return ' ' + k + '="' + o[k] + '"'; }).join(''); }
+  G.path = function (d, o) { return '<path d="' + d + '"' + a(o || {}) + '/>'; };
+  G.rect = function (x, y, w, h, o) { return '<rect x="' + x + '" y="' + y + '" width="' + Math.max(0, w) + '" height="' + Math.max(0, h) + '"' + a(o || {}) + '/>'; };
+  G.line = function (x1, y1, x2, y2, o) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + a(o || { stroke: GL, 'stroke-width': 2 }) + '/>'; };
+  G.circle = function (x, y, r, o) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"' + a(o || {}) + '/>'; };
+  // Text that may hold ^{..} and _{..}
+  G.text = function (x, y, t, o) {
+    o = o || {}; var cls = o.c || 'lab-t', back = 0; t = String(t).replace(/_\{([^}]*)\}|\^\{([^}]*)\}/g, function (m, s, p) { return '\u0001' + (s != null ? 's' : 'p') + (s != null ? s : p) + '\u0002'; });
+    var out = t.split(/(\u0001[\s\S]*?\u0002)/).map(function (z) { var d = 0; if (z.charAt(0) === '\u0001') { d = z.charAt(1) === 's' ? 4 : -5; z = '<tspan dy="' + (d - back) + '" font-size="75%">' + z.slice(2, -1) + '</tspan>'; } else if (z && back) z = '<tspan dy="' + (-back) + '">' + z + '</tspan>'; if (z) back = d; return z; }).join('');
+    return '<text x="' + x + '" y="' + y + '" class="' + cls + '" text-anchor="' + (o.a || 'middle') + '"' + (o.f ? ' style="fill:' + o.f + '"' : '') + (o.r ? ' transform="rotate(' + o.r + ' ' + x + ' ' + y + ')"' : '') + '>' + out + '</text>';
+  };
+  G.arrow = function (x1, y1, x2, y2, col) { var t = Math.atan2(y2 - y1, x2 - x1), c = col || '#8A4B00', p = function (d) { return (x2 - 9 * Math.cos(t + d)).toFixed(1) + ' ' + (y2 - 9 * Math.sin(t + d)).toFixed(1); }; return G.line(x1, y1, x2, y2, { stroke: c, 'stroke-width': 2.2 }) + G.path('M' + p(0.5) + ' L' + x2 + ' ' + y2 + ' L' + p(-0.5), { fill: 'none', stroke: c, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }); };
+  var glass = { fill: 'rgba(255,255,255,.35)', stroke: GL, 'stroke-width': 2.2, 'stroke-linejoin': 'round' };
+  // Glassware. x is the center, y the base, f the filled fraction. The gradients (g-...) are defined once in the page.
+  var ED = '#6A84A3', n1 = function (v) { return Math.round(v * 10) / 10; };
+  G.ell = function (x, y, rx, ry, o) { return '<ellipse cx="' + n1(x) + '" cy="' + n1(y) + '" rx="' + n1(Math.max(0, rx)) + '" ry="' + n1(Math.max(0, ry)) + '"' + a(o || {}) + '/>'; };
+  G.shade = function (d, id) { return G.path(d, { fill: 'url(#g-' + (id || 'shine') + ')' }); };
+  G.liquid = function (d, col) { return G.path(d, { fill: col || WA }) + G.shade(d, 'liq'); };
+  G.surface = function (x, y, rx, ry, col) { return G.ell(x, y, rx, ry, { fill: col || WA }) + G.ell(x, y, rx, ry, { fill: '#fff', opacity: .42 }) + G.ell(x, y, rx, ry, { fill: 'none', stroke: '#2B4E78', 'stroke-opacity': .38, 'stroke-width': 1 }); };
+  G.ball = function (x, y, r, col) { return G.circle(n1(x), n1(y), n1(r), { fill: col }) + G.circle(n1(x), n1(y), n1(r), { fill: 'url(#g-ball)' }); };
+  G.floor = function (x, y, w) { return G.ell(x, y, w / 2, Math.max(3, w * .045), { fill: 'url(#g-floor)' }); };
+  var edge = function (w) { return { fill: 'none', stroke: ED, 'stroke-width': w || 1.7, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }; };
+  function rim(x, y, rx, ry) { return G.ell(x, y, rx, ry, { fill: '#fff', 'fill-opacity': .35, stroke: ED, 'stroke-width': 1.5 }); }
+  // a straight-sided vessel with a slightly curved floor
+  function wall(x, y, w, top, ry, c) { var l = n1(x - w / 2), r = n1(x + w / 2); return 'M' + l + ' ' + n1(top) + ' V' + n1(y - ry - c) + ' Q' + l + ' ' + n1(y - ry * .3) + ' ' + n1(x - w / 2 + c * 1.6) + ' ' + n1(y - ry * .25) + ' Q' + n1(x) + ' ' + n1(y + ry * .55) + ' ' + n1(x + w / 2 - c * 1.6) + ' ' + n1(y - ry * .25) + ' Q' + r + ' ' + n1(y - ry * .3) + ' ' + r + ' ' + n1(y - ry - c) + ' V' + n1(top); }
+  G.beaker = function (x, y, w, h, f, col) {
+    var ry = Math.max(2.5, w * .055), t = y - h + ry, s = G.floor(x, y, w * 1.25), yl = y - h * f, k;
+    if (f) s += G.liquid(wall(x, y - 1.5, w - 4, yl, ry, Math.min(6, w * .08)) + ' Z', col) + G.surface(x, yl, w / 2 - 2, ry * .85, col);
+    s += G.shade(wall(x, y, w, t, ry, Math.min(7, w * .09)) + ' Z');
+    for (k = .2; k < .82; k += .15) s += G.line(n1(x + w / 2 - w * .2), n1(y - h * k), n1(x + w / 2 - w * .06), n1(y - h * k), { stroke: '#4C6B90', 'stroke-width': 1.2, opacity: .75 });
+    return s + G.path(wall(x, y, w, t, ry, Math.min(7, w * .09)), edge()) + rim(x, t, w / 2, ry) + G.path('M' + n1(x - w / 2) + ' ' + n1(t) + ' q-' + n1(w * .07) + ' -1 -' + n1(w * .08) + ' -' + n1(ry * 1.1), edge());
+  };
+  G.flask = function (x, y, w, h, f, col) {
+    var n = w * .15, sh = h * .68, half = function (t) { return w / 2 - (w / 2 - n) * t; }, t = Math.min(f, .98), ry = w * .05, yl = y - sh * t, s = G.floor(x, y, w * 1.2), d;
+    d = 'M' + n1(x - n) + ' ' + n1(y - h + 2) + ' V' + n1(y - sh) + ' L' + n1(x - w / 2 + 1) + ' ' + n1(y - 8) + ' Q' + n1(x - w / 2 - 2) + ' ' + n1(y) + ' ' + n1(x - w / 2 + 8) + ' ' + n1(y) + ' Q' + x + ' ' + n1(y + ry * .5) + ' ' + n1(x + w / 2 - 8) + ' ' + n1(y) + ' Q' + n1(x + w / 2 + 2) + ' ' + n1(y) + ' ' + n1(x + w / 2 - 1) + ' ' + n1(y - 8) + ' L' + n1(x + n) + ' ' + n1(y - sh) + ' V' + n1(y - h + 2);
+    if (f) s += G.liquid('M' + n1(x - half(t) + 2) + ' ' + n1(yl) + ' L' + n1(x - w / 2 + 3) + ' ' + n1(y - 8) + ' Q' + n1(x - w / 2 + 1) + ' ' + n1(y - 1.5) + ' ' + n1(x - w / 2 + 9) + ' ' + n1(y - 1.5) + ' H' + n1(x + w / 2 - 9) + ' Q' + n1(x + w / 2 - 1) + ' ' + n1(y - 1.5) + ' ' + n1(x + w / 2 - 3) + ' ' + n1(y - 8) + ' L' + n1(x + half(t) - 2) + ' ' + n1(yl) + ' Z', col) + G.surface(x, yl, half(t) - 2, Math.max(1.5, half(t) * .11), col);
+    return s + G.shade(d + ' Z') + G.path(d, edge()) + G.ell(x, y - h + 2, n + 2.5, Math.max(1.8, n * .3), { fill: '#fff', 'fill-opacity': .6, stroke: ED, 'stroke-width': 1.6 });
+  };
+  G.round = function (x, y, r, f, col, neck) {
+    var n = r * .3, nh = neck || r * .9, s = '', yl = y - 2 * r * f, dx, ny = y - r - Math.sqrt(r * r - n * n), d = 'M' + n1(x - n) + ' ' + n1(ny - nh) + ' V' + n1(ny) + ' A' + r + ' ' + r + ' 0 1 0 ' + n1(x + n) + ' ' + n1(ny) + ' V' + n1(ny - nh);
+    if (f) { var R = r - 1.5; dx = Math.sqrt(Math.max(0, R * R - Math.pow(y - r - yl, 2))); s = G.liquid('M' + n1(x - dx) + ' ' + n1(yl) + ' A' + R + ' ' + R + ' 0 ' + (f > .5 ? 1 : 0) + ' 0 ' + n1(x + dx) + ' ' + n1(yl) + ' Z', col) + G.surface(x, yl, dx, dx * .13, col); }
+    return s + G.shade(d + ' Z') + G.path('M' + n1(x - r * .72) + ' ' + n1(y - r * 1.18) + ' q' + n1(r * .08) + ' -' + n1(r * .34) + ' ' + n1(r * .36) + ' -' + n1(r * .5), { fill: 'none', stroke: '#fff', 'stroke-width': Math.max(2, r * .09), 'stroke-linecap': 'round', opacity: .85 }) + G.path(d, edge()) + G.ell(x, ny - nh, n + 1.5, Math.max(1.6, n * .28), { fill: '#fff', 'fill-opacity': .6, stroke: ED, 'stroke-width': 1.5 });
+  };
+  G.vol = function (x, y, r, f, col) { var n = r * .3, t = y - (f >= 1 ? 2.9 : 2.5) * r; return G.floor(x, y, r * 2) + (f > .93 ? G.liquid('M' + n1(x - n + 1) + ' ' + n1(t) + ' V' + n1(y - 1.85 * r) + ' H' + n1(x + n - 1) + ' V' + n1(t) + ' Q' + x + ' ' + n1(t + 3) + ' ' + n1(x - n + 1) + ' ' + n1(t) + ' Z', col) : '') + G.round(x, y, r, Math.min(f, .93), col, r * 2) + G.line(x - r * .42, y - 2.9 * r, x + r * .42, y - 2.9 * r, { stroke: '#AB2A1C', 'stroke-width': 1.8 }); };
+  G.cylinder = function (x, y, w, h, f, col) {
+    var ry = Math.max(1.8, w * .09), b = y - 8, t = y - h, yl = b - (h - 14) * f, s = G.floor(x, y, w * 2.2), i;
+    s += G.path('M' + n1(x - w * .62) + ' ' + b + ' H' + n1(x + w * .62) + ' L' + n1(x + w * .88) + ' ' + n1(y - 2) + ' Q' + x + ' ' + n1(y + 3) + ' ' + n1(x - w * .88) + ' ' + n1(y - 2) + ' Z', { fill: 'url(#g-metal)', stroke: ED, 'stroke-width': 1.4, 'stroke-linejoin': 'round' });
+    if (f) s += G.liquid('M' + n1(x - w / 2 + 1.5) + ' ' + n1(yl) + ' V' + b + ' H' + n1(x + w / 2 - 1.5) + ' V' + n1(yl) + ' Z', col) + G.surface(x, yl, w / 2 - 1.5, ry, col);
+    s += G.shade('M' + n1(x - w / 2) + ' ' + t + ' V' + b + ' H' + n1(x + w / 2) + ' V' + t + ' Z');
+    for (i = 1; i < 10; i++) s += G.line(n1(x + w / 2 - (i % 5 ? w * .3 : w * .48)), n1(b - (h - 14) * i / 10), n1(x + w / 2 - 2), n1(b - (h - 14) * i / 10), { stroke: '#3F5F86', 'stroke-width': 1.1 });
+    return s + G.path('M' + n1(x - w / 2) + ' ' + t + ' V' + b + ' H' + n1(x + w / 2) + ' V' + t, edge()) + rim(x, t, w / 2, ry) + G.path('M' + n1(x - w / 2) + ' ' + t + ' q-3 0 -5 -3', edge());
+  };
+  G.buret = function (x, y, h, f, col) {
+    var s = '', w = 14, b = y - 34, t = y - h, yl = b - (b - t) * f, i, d = 'M' + (x - w / 2) + ' ' + t + ' V' + b + ' L' + (x - 2.6) + ' ' + (b + 9) + ' V' + (y - 5) + ' L' + (x - 1) + ' ' + y + ' H' + (x + 1) + ' L' + (x + 2.6) + ' ' + (y - 5) + ' V' + (b + 9) + ' L' + (x + w / 2) + ' ' + b + ' V' + t;
+    if (f) s += G.liquid('M' + (x - w / 2 + 1) + ' ' + n1(yl) + ' V' + b + ' L' + (x - 1.8) + ' ' + (b + 9) + ' H' + (x + 1.8) + ' L' + (x + w / 2 - 1) + ' ' + b + ' V' + n1(yl) + ' Z', col) + G.surface(x, yl, w / 2 - 1, 1.6, col);
+    s += G.shade(d + ' Z');
+    for (i = 0; i <= 20; i++) s += G.line(x + (i % 4 ? 2.5 : 0), n1(t + 10 + (b - t - 14) * i / 20), x + 6, n1(t + 10 + (b - t - 14) * i / 20), { stroke: '#3F5F86', 'stroke-width': .9 });
+    return s + G.path(d, edge(1.5)) + rim(x, t, w / 2, 1.8) + G.rect(x - 6, b + 12, 12, 9, { rx: 2, fill: 'url(#g-metal)', stroke: ED, 'stroke-width': 1 }) + G.rect(x - 14, b + 14, 28, 5, { rx: 2.5, fill: '#003087' });
+  };
+  G.pipet = function (x, y, h, col) {
+    var m = y - h * .5, d = 'M' + (x - 2.5) + ' ' + (y - h) + ' V' + (m - 26) + ' C' + (x - 3) + ' ' + (m - 19) + ' ' + (x - 9) + ' ' + (m - 20) + ' ' + (x - 9) + ' ' + (m - 11) + ' V' + (m + 11) + ' C' + (x - 9) + ' ' + (m + 20) + ' ' + (x - 3) + ' ' + (m + 19) + ' ' + (x - 2.5) + ' ' + (m + 26) + ' V' + (y - 8) + ' L' + (x - .8) + ' ' + y + ' H' + (x + .8) + ' L' + (x + 2.5) + ' ' + (y - 8) + ' V' + (m + 26) + ' C' + (x + 3) + ' ' + (m + 19) + ' ' + (x + 9) + ' ' + (m + 20) + ' ' + (x + 9) + ' ' + (m + 11) + ' V' + (m - 11) + ' C' + (x + 9) + ' ' + (m - 20) + ' ' + (x + 3) + ' ' + (m - 19) + ' ' + (x + 2.5) + ' ' + (m - 26) + ' V' + (y - h) + ' Z';
+    return G.liquid(d, col) + G.shade(d) + G.path(d, edge(1.4)) + G.line(x - 7, y - h * .86, x + 7, y - h * .86, { stroke: '#AB2A1C', 'stroke-width': 1.8 });
+  };
+  G.tube = function (x, y, w, h, f, col, solid) {
+    var l = x - w / 2, r = w / 2, ry = Math.max(1.6, w * .09), yl = y - h * f, d = 'M' + n1(l) + ' ' + (y - h) + ' V' + n1(y - r) + ' a' + r + ' ' + r + ' 0 0 0 ' + w + ' 0 V' + (y - h), s = '';
+    if (f) s += G.liquid('M' + n1(l + 1.5) + ' ' + n1(yl) + ' V' + n1(y - r) + ' a' + (r - 1.5) + ' ' + (r - 1.5) + ' 0 0 0 ' + (w - 3) + ' 0 V' + n1(yl) + ' Z', col) + G.surface(x, yl, r - 1.5, ry, col);
+    if (solid) s += G.path('M' + n1(l + 2) + ' ' + n1(y - r - 3) + ' v3 a' + (r - 2) + ' ' + (r - 2) + ' 0 0 0 ' + (w - 4) + ' 0 v-3 q-' + n1(w * .22) + ' -5 -' + n1((w - 4) / 2) + ' -1.5 q-' + n1(w * .24) + ' -3 -' + n1((w - 4) / 2) + ' 1.5 Z', { fill: solid, stroke: '#7C93B3', 'stroke-width': .9 });
+    return s + G.shade(d + ' Z') + G.path(d, edge()) + G.ell(x, y - h, r + 2, ry, { fill: '#fff', 'fill-opacity': .5, stroke: ED, 'stroke-width': 1.5 });
+  };
+  G.funnel = function (x, y, w, h, f, col) {
+    var c = h * .6, d = 'M' + n1(x - w / 2) + ' ' + n1(y - h) + ' L' + (x - 4) + ' ' + n1(y - h + c) + ' V' + (y - 3) + ' l8 -4 V' + n1(y - h + c) + ' L' + n1(x + w / 2) + ' ' + n1(y - h), s = '', yl = y - h + c * (1 - f);
+    if (f) s = G.liquid('M' + n1(x - w / 2 * f) + ' ' + n1(yl) + ' L' + x + ' ' + n1(y - h + c - 2) + ' L' + n1(x + w / 2 * f) + ' ' + n1(yl) + ' Z', col) + G.surface(x, yl, w / 2 * f, w * f * .045, col);
+    return s + G.shade(d + ' Z') + G.path(d, edge()) + rim(x, y - h, w / 2, w * .045);
+  };
+  G.hotplate = function (x, y, w) { return G.floor(x, y, w * 1.15) + G.rect(x - w / 2, y - 21, w, 20, { rx: 5, fill: 'url(#g-metal)', stroke: ED, 'stroke-width': 1.4 }) + G.rect(x - w / 2 + 5, y - 26, w - 10, 7, { rx: 2.5, fill: 'url(#g-dark)' }) + G.circle(x + w / 2 - 15, y - 11, 5.5, { fill: '#003087' }) + G.line(x + w / 2 - 15, y - 11, x + w / 2 - 15, y - 15.5, { stroke: '#fff', 'stroke-width': 1.4 }) + G.circle(x - w / 2 + 13, y - 11, 2.6, { fill: '#E4572E' }); };
+  G.balance = function (x, y, w, t) { return G.floor(x, y, w * 1.15) + G.rect(x - w / 2, y - 27, w, 26, { rx: 5, fill: 'url(#g-metal)', stroke: ED, 'stroke-width': 1.4 }) + G.rect(x - 7, y - 32, 14, 6, { fill: '#9AA8BA' }) + G.rect(x - w * .36, y - 37, w * .72, 6, { rx: 2.5, fill: 'url(#g-rod)', stroke: ED, 'stroke-width': .8 }) + G.rect(x - w * .27, y - 22, w * .54, 16, { rx: 2.5, fill: '#1B2A22' }) + '<text x="' + x + '" y="' + (y - 10) + '" text-anchor="middle" style="font:600 11.5px ui-monospace,Consolas,monospace;fill:#8DF0A8">' + t + '</text>'; };
+  G.stand = function (x, y, h, w) { w = w || 110; return G.floor(x - 14 + w / 2, y, w * 1.1) + G.rect(x - 4, y - h, 6, h - 4, { rx: 2, fill: 'url(#g-rod)' }) + G.rect(x - 14, y - 8, w, 8, { rx: 3, fill: 'url(#g-dark)' }); };
+  G.clamp = function (x1, x2, y) { return G.rect(Math.min(x1, x2), y - 2.5, Math.abs(x2 - x1), 5, { rx: 2, fill: 'url(#g-dark)' }) + G.rect(x1 - 6, y - 6, 11, 12, { rx: 2, fill: '#5B6B82' }); };
+  G.edge = function (d, w) { return G.path(d, edge(w)); };
+  G.thermometer = function (x, top, bottom, f) { var h = bottom - top - 16; return G.rect(x - 5.5, top, 11, bottom - top - 4, { rx: 5.5, fill: '#fff' }) + G.rect(x - 1.8, bottom - 10 - h * f, 3.6, h * f, { fill: '#D2321F' }) + G.rect(x - 5.5, top, 11, bottom - top - 4, { rx: 5.5, fill: 'url(#g-shine)', stroke: ED, 'stroke-width': 1.3 }) + G.ball(x, bottom - 6, 7, '#D2321F'); };
+  G.flame = function (x, y, w, h, col, core) { var o = function (k, u) { return 'M' + x + ' ' + y + ' C' + n1(x - w * k) + ' ' + n1(y - h * .2 * u) + ' ' + n1(x - w * .42 * k) + ' ' + n1(y - h * .56 * u) + ' ' + x + ' ' + n1(y - h * u) + ' C' + n1(x + w * .42 * k) + ' ' + n1(y - h * .56 * u) + ' ' + n1(x + w * k) + ' ' + n1(y - h * .2 * u) + ' ' + x + ' ' + y + 'Z'; }; return G.path(o(.82, 1.1), { fill: col, opacity: .16 }) + G.path(o(.66, 1), { fill: col, opacity: .88 }) + G.path(o(.66, 1), { fill: 'url(#g-glow)' }) + G.path(o(.3, .46), { fill: core || '#9CC9F2', opacity: .9 }); };
+  G.burner = function (x, y, h) { return G.floor(x, y, 84) + G.path('M' + (x - 34) + ' ' + y + ' Q' + (x - 30) + ' ' + (y - 9) + ' ' + (x - 9) + ' ' + (y - 13) + ' H' + (x + 9) + ' Q' + (x + 30) + ' ' + (y - 9) + ' ' + (x + 34) + ' ' + y + ' Z', { fill: 'url(#g-dark)' }) + G.rect(x - 8, y - h, 16, h - 12, { rx: 2, fill: 'url(#g-rod)' }) + G.rect(x - 11, y - h * .55, 22, 11, { rx: 2, fill: 'url(#g-dark)' }); };
+  G.powder = function (d, col) { return G.path(d, { fill: col, stroke: '#7C93B3', 'stroke-width': 1, 'stroke-linejoin': 'round' }); };
+  // A graph: P.plot({w,h,x:[min,max,step],y:[min,max,step],xl,yl}) gives {s, X, Y}
+  P.plot = function (o) {
+    var L = o.l || 56, R = o.w - 14, T = 14, B = o.h - 46, X = function (v) { return L + (v - o.x[0]) / (o.x[1] - o.x[0]) * (R - L); }, Y = function (v) { return B - (v - o.y[0]) / (o.y[1] - o.y[0]) * (B - T); }, s = G.rect(L, T, R - L, B - T, { 'class': 'plot-paper' }), v, k, f = function (z, st) { var d = Math.max(0, -Math.floor(Math.log10(st) + 1e-9)); return P.fx(z, d); };
+    for (k = 0; (v = o.x[0] + k * o.x[2]) <= o.x[1] + 1e-9; k++) s += G.line(X(v), T, X(v), B, { 'class': 'grid-major' }) + '<text x="' + X(v) + '" y="' + (B + 18) + '" text-anchor="middle" class="tick-label">' + (o.xf ? o.xf(v) : f(v, o.x[2])) + '</text>';
+    for (k = 0; (v = o.y[0] + k * o.y[2]) <= o.y[1] + 1e-9; k++) s += G.line(L, Y(v), R, Y(v), { 'class': 'grid-major' }) + '<text x="' + (L - 7) + '" y="' + (Y(v) + 4) + '" text-anchor="end" class="tick-label">' + (o.yf ? o.yf(v) : f(v, o.y[2])) + '</text>';
+    s += G.rect(L, T, R - L, B - T, { 'class': 'plot-frame' }) + '<text x="' + (L + R) / 2 + '" y="' + (o.h - 8) + '" text-anchor="middle" class="axis-title">' + o.xl + '</text><text transform="translate(15 ' + (T + B) / 2 + ') rotate(-90)" text-anchor="middle" class="axis-title">' + o.yl + '</text>';
+    return { s: s, X: X, Y: Y, L: L, R: R, T: T, B: B, curve: function (fn, a, b, n, attr) { var d = '', i, x; for (i = 0; i <= n; i++) { x = a + (b - a) * i / n; d += (i ? ' L' : 'M') + X(x).toFixed(1) + ' ' + Y(fn(x)).toFixed(1); } return G.path(d, attr || { 'class': 'curve' }); } };
+  };
+  P.readouts = function (list) { return '<div class="readouts' + (list.length === 2 || list.length === 4 ? ' two' : '') + '">' + list.map(function (x) { return '<div class="readout"><span>' + P.html(x[0]) + '</span><b>' + MK.num(String(x[1])) + '</b></div>'; }).join('') + '</div>'; };
+  // tables marked "stack" turn each row into a card on a phone
+  P.stack = function () { document.querySelectorAll('table.stack').forEach(function (t) { var h = [].map.call(t.querySelectorAll('thead th'), function (x) { return x.textContent; }); t.querySelectorAll('tbody tr').forEach(function (r) { [].forEach.call(r.children, function (c, i) { c.setAttribute('data-l', h[i]); }); }); }); };
+  document.addEventListener('DOMContentLoaded', P.stack); if (document.readyState !== 'loading') P.stack();
+  return P;
+})();
+
+var G = PRE.G, $ = PRE.$, LM = 614;
+function eps(l) { return 2.1e4 * (Math.exp(-Math.pow((l - LM) / 30, 2)) + .32 * Math.exp(-Math.pow((l - 566) / 26, 2)) + .06 * Math.exp(-Math.pow((l - 410) / 30, 2))); }
+function rgb(l) { var r = 0, g = 0, b = 0, f; if (l < 440) { r = (440 - l) / 60; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; } else if (l < 510) { g = 1; b = (510 - l) / 20; } else if (l < 580) { r = (l - 510) / 70; g = 1; } else if (l < 645) { r = 1; g = (645 - l) / 65; } else r = 1; f = l < 420 ? .4 + .6 * (l - 380) / 40 : l > 680 ? .4 + .6 * (720 - l) / 40 : 1; return 'rgb(' + [r, g, b].map(function (x) { return Math.round(255 * Math.pow(Math.max(0, x) * Math.max(.3, f), .8)); }).join(',') + ')'; }
+PRE.svg('f1', 240, 140, 'Three volumetric flasks from dark blue to pale blue', [['#1d5fc4', 45], ['#6CA3E4', 120], ['#BBD9F3', 195]].map(function (k) { return G.vol(k[1], 134, 26, 1, k[0]); }).join(''));
+PRE.svg('f2', 240, 140, 'Three points on a straight line', (function () { var s = G.path('M40 14 V116 H226', { fill: 'none', stroke: '#13223D', 'stroke-width': 2 }) + G.line(40, 116, 218, 26, { stroke: '#003087', 'stroke-width': 2.5 }); [[74, 99], [112, 80], [202, 34]].forEach(function (p) { s += G.circle(p[0], p[1], 5.5, { fill: '#C79B00', stroke: '#13223D' }); }); return s + G.text(130, 134, 'concentration', { c: 'lab-s' }) + G.text(28, 66, 'absorbance', { c: 'lab-s', r: -90 }); })());
+PRE.svg('f3', 240, 140, 'A line used backward: from the absorbance across to the line, then down to the concentration', G.path('M40 14 V116 H226', { fill: 'none', stroke: '#13223D', 'stroke-width': 2 }) + G.line(40, 116, 218, 26, { stroke: '#003087', 'stroke-width': 2.5 }) + G.arrow(42, 66, 138, 66) + G.arrow(139, 66, 139, 114) + G.circle(139, 66, 4.5, { fill: '#C79B00', stroke: '#13223D' }) + G.text(130, 134, 'concentration', { c: 'lab-s' }) + G.text(28, 66, 'absorbance', { c: 'lab-s', r: -90 }));
+
+/* light through dye */
+PRE.range('li-c', { label: 'Units of dye in the beam', min: 0, max: 5, step: .5, value: 2 }, light); light(2);
+function light(n) {
+  var A = .301 * n, T = Math.pow(10, -A), i, s = '';
+  s += G.floor(210, 163, 110) + G.rect(20, 74, 62, 52, { rx: 7, fill: '#13223D' }) + G.rect(74, 84, 8, 32, { rx: 2, fill: '#FFD76A' }) + G.text(50, 105, 'lamp', { c: 'lab-t', f: '#fff' });
+  s += G.rect(80, 92, 90, 16, { fill: '#F1A300' }) + G.rect(250, 92, 88, 16, { fill: '#F1A300', opacity: Math.max(.03, T) }) + '<defs><linearGradient id="beam"><stop offset="0" stop-color="#F1A300"/><stop offset="1" stop-color="#F1A300" stop-opacity="' + Math.max(.03, T).toFixed(3) + '"/></linearGradient></defs>' + G.rect(170, 92, 80, 16, { fill: 'url(#beam)', opacity: .85 });
+  s += G.path('M172 58 H248 V154 q0 5 -5 5 H177 q-5 0 -5 -5 Z', { fill: 'rgba(29,95,196,' + (.04 + n * .14).toFixed(2) + ')' }) + G.shade('M170 38 H250 V161 H170 Z') + G.edge('M170 38 V155 q0 6 6 6 H244 q6 0 6 -6 V38', 2.2) + G.line(171, 58, 249, 58, { stroke: '#2B4E78', 'stroke-width': 1.2, opacity: .6 });
+  for (i = 0; i < n * 8; i++) s += G.ball(179 + (i * .618034 % 1) * 62, 66 + (i * .754878 % 1) * 86, 3.6, '#1A4FB0');
+  s += G.text(125, 82, 'I_{0} = 100%', { c: 'lab-b' }) + G.text(295, 82, 'I_{t} = ' + (T * 100).toFixed(T < .1 ? 1 : 0) + '%', { c: 'lab-b' }) + G.rect(338, 70, 18, 60, { rx: 4, fill: 'url(#g-dark)' }) + G.text(210, 180, 'cuvette', { c: 'lab-s' }) + G.text(347, 148, 'detector', { c: 'lab-s' });
+  PRE.svg('li-art', 390, 192, 'Orange light enters a cuvette holding ' + n + ' units of blue dye. ' + (T * 100).toFixed(1) + ' percent of it comes out.', s);
+  $('li-r').innerHTML = PRE.readouts([['Transmittance', (T * 100).toFixed(1) + '%'], ['Absorbance', A.toFixed(3)]]);
+  $('li-say').innerHTML = 'Each unit of this dye cuts the light in <b>half</b> and adds <b>0.301</b> to the absorbance.';
+}
+
+/* the color wheel */
+(function () {
+  var W = [['violet', '#7B3FA0', '400–450 nm', 'yellow'], ['blue', '#2A5BD7', '450–480 nm', 'orange'], ['green', '#2E9E4F', '480–560 nm', 'red'], ['yellow', '#F2D21B', '560–600 nm', 'violet'], ['orange', '#F28C1B', '600–640 nm', 'blue'], ['red', '#D8322A', '640–700 nm', 'green']], see = {}; W.forEach(function (w) { see[w[0]] = w; });
+  function draw(k) {
+    var s = '', c = 130;
+    W.forEach(function (w, i) { var a = (i * 60 - 120) * Math.PI / 180, b = a + Math.PI / 3, R = 104, on = w[0] === k, op = w[0] === see[k][3], mx = c + 70 * Math.cos(a + Math.PI / 6), my = c + 70 * Math.sin(a + Math.PI / 6); s += G.path('M' + c + ' ' + c + ' L' + (c + R * Math.cos(a)) + ' ' + (c + R * Math.sin(a)) + ' A' + R + ' ' + R + ' 0 0 1 ' + (c + R * Math.cos(b)) + ' ' + (c + R * Math.sin(b)) + ' Z', { fill: w[1], stroke: '#fff', 'stroke-width': 2, opacity: on ? .28 : 1 }) + '<text x="' + mx + '" y="' + (my + 5) + '" text-anchor="middle" style="font:700 14px system-ui,sans-serif;fill:' + (w[0] === 'yellow' || w[0] === 'orange' || on ? '#13223D' : '#fff') + '">' + (on ? 'gone' : w[0]) + '</text>'; });
+    s += G.beaker(330, 200, 100, 120, .7, see[see[k][3]][1]) + G.text(330, 226, 'you see ' + see[k][3], { c: 'lab-b' });
+    PRE.svg('wh-art', 420, 260, 'A color wheel with ' + k + ' removed. The solution looks ' + see[k][3] + '.', s);
+    $('wh-say').innerHTML = 'A solution that absorbs mostly <b>' + k + '</b> light (about ' + see[k][2] + ') looks <b>' + see[k][3] + '</b>.';
+  }
+  PRE.choice('wh-c', { label: 'The solution absorbs mostly', value: 'violet', options: W.map(function (w) { return [w[0], w[0].charAt(0).toUpperCase() + w[0].slice(1)]; }) }, draw); draw('violet');
+})();
+
+/* spectrum */
+(function () {
+  function draw(l) {
+    var c0 = 5e-5, p = PRE.plot({ w: 460, h: 290, x: [400, 700, 50], y: [0, 1.2, .2], xl: 'Wavelength (nm)', yl: 'Absorbance' }), s = p.s, x;
+    for (x = 400; x < 700; x += 5) s += G.rect(p.X(x), p.B + 1, p.X(x + 5) - p.X(x) + .5, 6, { fill: rgb(x + 2) });
+    s += p.curve(function (z) { return eps(z) * c0; }, 400, 700, 150) + G.line(p.X(l), p.T, p.X(l), p.B, { 'class': 'guide-line' }) + G.circle(p.X(l), p.Y(eps(l) * c0), 6, { fill: '#003087' });
+    PRE.svg('sp-g', 460, 290, 'Absorbance spectrum of dye Q from 400 to 700 nanometers, with one tall peak near 614 nanometers. At ' + l + ' nanometers the absorbance is ' + (eps(l) * c0).toFixed(3) + '.', s);
+    var q = PRE.plot({ w: 460, h: 290, x: [0, 5, 1], y: [0, 1.2, .2], xl: 'Concentration (× 10⁻⁵ M)', yl: 'Absorbance' });
+    PRE.svg('sp-l', 460, 290, 'The calibration line at ' + l + ' nanometers. It reaches ' + (eps(l) * c0).toFixed(2) + ' at the highest concentration.', q.s + q.curve(function (c) { return eps(l) * c * 1e-5; }, 0, 5, 2) + [1, 2.5, 5].map(function (c) { return G.circle(q.X(c), q.Y(eps(l) * c * 1e-5), 5.5, { fill: '#C79B00', stroke: '#13223D' }); }).join(''));
+    var f = eps(l) / eps(LM); $('sp-say').innerHTML = 'At ' + l + ' nm, ' + (f > .97 ? '<b class="good">you are at the peak.</b> The line is as steep as it gets.' : f > .5 ? 'the line is usable, but steeper ones are close by.' : f > .15 ? 'the line is shallow. Different concentrations give nearly the same reading.' : 'the line is almost flat. The instrument could not tell these solutions apart.');
+  }
+  PRE.range('sp-c', { label: 'Wavelength', min: 400, max: 700, step: 2, value: 540, fmt: function (v) { return v + ' nm'; } }, draw); draw(540);
+})();
+[['dye only', .22, '#1d5fc4'], ['half full, then swirl', .55, '#6CA3E4'], ['just below the line', .96, '#9CC2EE'], ['exactly at the line', 1, '#9CC2EE']].forEach(function (k, i) { PRE.svg('fv' + i, 180, 206, 'A volumetric flask: ' + k[0], G.vol(90, 172, 40, k[1], k[2]) + G.text(90, 198, (i + 1) + ' · ' + k[0], { c: 'lab-b' })); });
+
+/* build a line */
+(function () {
+  var C = [5e-5, 2.5e-5, 1e-5], A = [1.052, .531, .207], uA = .384, n, m, b;
+  (function () { var sx = 0, sy = 0, sxy = 0, sxx = 0; C.forEach(function (c, i) { sx += c; sy += A[i]; sxy += c * A[i]; sxx += c * c; }); m = (3 * sxy - sx * sy) / (3 * sxx - sx * sx); b = (sy - m * sx) / 3; })();
+  function draw() {
+    var p = PRE.plot({ w: 460, h: 320, x: [0, 6, 1], y: [0, 1.2, .2], xl: 'Concentration (× 10⁻⁵ M)', yl: 'Absorbance' }), s = p.s, c = (uA - b) / m;
+    if (n >= 3) s += p.curve(function (x) { return m * x * 1e-5 + b; }, 0, 5.4, 2);
+    if (n >= 4) s += G.line(p.L, p.Y(uA), p.X(c * 1e5), p.Y(uA), { 'class': 'guide-line' }) + G.line(p.X(c * 1e5), p.Y(uA), p.X(c * 1e5), p.B, { 'class': 'guide-line' }) + G.circle(p.X(c * 1e5), p.Y(uA), 6, { fill: '#D2321F' });
+    C.forEach(function (x, i) { if (i < n) s += G.circle(p.X(x * 1e5), p.Y(A[i]), 6, { fill: '#C79B00', stroke: '#13223D' }); });
+    PRE.svg('ca-g', 460, 320, 'Calibration graph with ' + Math.min(n, 3) + ' standards' + (n >= 3 ? ' and the fitted line' : '') + (n >= 4 ? '. The unknown reads across to the line and down to ' + (c * 1e5).toFixed(2) + ' times 10 to the minus 5 molar' : '') + '.', s);
+    $('ca-t').innerHTML = '<table class="data"><caption>Readings at 614 nm</caption><thead><tr><th scope="col">Solution</th><th scope="col">c (M)</th><th scope="col">A</th></tr></thead><tbody>' + C.map(function (x, i) { return '<tr><th scope="row">' + (i + 1) + '</th><td>' + PRE.show(x, 3) + '</td><td>' + (i < n ? A[i].toFixed(3) : '?') + '</td></tr>'; }).join('') + '<tr><th scope="row">Unknown</th><td>' + (n >= 4 ? PRE.show(c, 3) : '?') + '</td><td>' + (n >= 4 ? uA.toFixed(3) : '?') + '</td></tr></tbody></table>';
+    $('ca-n').disabled = n >= 4;
+    $('ca-say').innerHTML = n < 3 ? 'Dye Q was diluted to make these. Measure each one.' : n === 3 ? 'The best line is A = (' + MK.num(m.toExponential(2).replace('+', '')) + ' M<sup>−1</sup>) c ' + (b < 0 ? '− ' : '+ ') + Math.abs(b).toFixed(3) + '. Now measure the unknown.' : 'The unknown reads A = 0.384. Going across to the line and down gives <b>' + PRE.show(c, 3) + ' M</b> in the cuvette.';
+  }
+  PRE.on('ca-n', function () { n++; draw(); }); PRE.on('ca-x', function () { n = 0; draw(); }); n = 0; draw();
+})();
+PRE.practice('p1', 'Practice: a dilution', function () {
+  var c1 = +(PRE.rand(2.1, 9.6)).toFixed(2) * 1e-5, v1 = PRE.pick([5, 10, 15, 20, 25]), v2 = PRE.pick([50, 100, 200, 250].filter(function (v) { return v > v1 * 1.9; })), c2 = c1 * v1 / v2, s1 = PRE.sig(c1, 3);
+  return { ask: '**' + v1.toFixed(2) + ' mL** of a stock solution that is **' + s1 + ' M** is diluted to a total volume of **' + v2.toFixed(1) + ' mL**. What is the new concentration? To type 4.5 × 10<sup>−6</sup>, enter 4.5e&#8209;6.', fields: [{ label: 'New concentration', unit: 'M', ans: c2, sf: 3, slips: [[c1 * v2 / v1, 'The fraction is upside down. Adding water makes the solution weaker.'], [c1 * v1 / (v2 - v1), 'Use the total volume on the bottom, not the volume of water added.'], [c1 * v1 / (v1 + v2), 'The total volume is already ' + v2.toFixed(1) + ' mL. Do not add the two volumes.'], [c1 * v1, 'Now divide by the total volume.']] }], work: '{{da: ' + s1 + ' M | ' + v1.toFixed(2) + ' ~mL~ // ' + v2.toFixed(1) + ' ~mL~ => ' + PRE.sig(c2, 3) + ' M}}' };
+});
+PRE.practice('p2', 'Practice: from absorbance to the bottle', function () {
+  var m = Math.round(PRE.rand(120, 290)) * 100, b = PRE.pick([.002, .003, .005, .006]), A = +PRE.rand(.21, .74).toFixed(3), v1 = PRE.pick([5, 10, 20]), v2 = 100, c = (A - b) / m, d = c * v2 / v1, ms = PRE.sig(m, 3);
+  return { ask: '**' + v1.toFixed(2) + ' mL** of a drink is diluted to **100.0 mL**. The diluted drink has an absorbance of **' + A.toFixed(3) + '**. The calibration line is A = (' + MK.num(ms) + ' [[M^{−1}]]) c + ' + b.toFixed(3) + '.', fields: [{ label: 'Concentration in the cuvette', unit: 'M', ans: c, sf: 3, slips: [[A * m, 'Divide by the slope. Do not multiply.'], [m / (A - b), 'That is upside down. The slope goes on the bottom.'], [d, 'That is the drink in the bottle. First find the solution in the cuvette.']] }, { label: 'Concentration in the drink', unit: 'M', ans: d, sf: 3, slips: [[c * v1 / v2, 'That makes the drink weaker than the cuvette. Undo the dilution: put 100.0 mL on top.'], [c, 'That is the solution in the cuvette. Now undo the dilution.']] }],
+    work: PRE.steps([['Concentration in the cuvette', '{{da: ' + A.toFixed(3) + ' − ' + b.toFixed(3) + ' // ' + ms + ' [[M^{−1}]] => ' + PRE.sig(c, 3) + ' M}}'], ['Undo the dilution', '{{da: ' + PRE.sig(c, 3) + ' M | 100.0 ~mL~ // ' + v1.toFixed(2) + ' ~mL~ => ' + PRE.sig(d, 3) + ' M}}']]) };
+});
+PRE.quiz([
+  ['A solution lets 10% of the light through. A second solution of the same dye is twice as concentrated. How much light gets through it?', ['5%', '1%', '20%', '0%'], 1, ['%T does not fall in step with concentration. Absorbance does.', 'The absorbance doubles from 1.000 to 2.000, and A = 2.000 means 1%.', 'More dye lets less light through.', 'Some light always gets through.']],
+  ['A clear solution absorbs mostly orange light. What color does it look?', ['Orange', 'Blue', 'Black', 'Red'], 1, ['Orange is the color that has been taken out.', 'Blue is opposite orange on the color wheel.', 'It would have to absorb every color to look black.', 'Red is next to orange, not opposite it.']],
+  ['Why is the absorbance measured at λ<sub>max</sub>?', ['The solution glows there', 'The line is steepest, so small differences in concentration show up best', 'The instrument works only there', 'The dye does not absorb there'], 1, ['The dye absorbs light. It does not give it off.', 'That is what greater sensitivity means.', 'It works at any wavelength in its range.', 'It absorbs the most there.']],
+  ['You add water past the line of the volumetric flask. What now?', ['Pipet out the extra', 'Write down the new volume by estimating', 'Pour it into the waste and make it again', 'Add a little more dye'], 2, ['Dye would come out with the water, so the concentration would still be unknown.', 'The flask has only one line, so you cannot read any other volume.', 'It is the only way to get a concentration you can trust.', 'You would not know how much to add.']],
+  ['A cuvette has a fingerprint on its clear side. The absorbance reads', ['too high', 'too low', 'correct'], 0, ['The smudge blocks some light, and the instrument counts that as dye.', 'Less light reaches the detector, which looks like more dye.', 'The instrument cannot tell a smudge from dye.']],
+  ['20.00 mL of a drink is diluted to 100.0 mL. The cuvette holds 3.10 × 10<sup>−6</sup> M dye. The drink itself is', ['6.20 × 10<sup>−7</sup> M', '3.10 × 10<sup>−6</sup> M', '1.55 × 10<sup>−5</sup> M', '3.10 × 10<sup>−5</sup> M'], 2, ['The drink was stronger before you added water, not weaker.', 'That is the diluted solution.', 'The dilution factor is 100.0 mL ÷ 20.00 mL = 5, so multiply by 5.', 'The dilution factor is 100.0 mL ÷ 20.00 mL = 5, not 10.']]
+]);
+</script>
+</body>
+</html>
