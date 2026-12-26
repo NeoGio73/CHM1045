@@ -14,6 +14,7 @@ Web slides for General Chemistry I, with live labs and anonymous in-class voting
 | 8. Chemical Reactions | [Present](https://neogio73.github.io/CHM1045/lectures/ch8/) | [Read](https://neogio73.github.io/CHM1045/lectures/ch8/?view=read) |
 | 9. Chemical Reactions in Aqueous Solutions | [Present](https://neogio73.github.io/CHM1045/lectures/ch9/) | [Read](https://neogio73.github.io/CHM1045/lectures/ch9/?view=read) |
 | 10. Energy Changes in Chemical Reactions | [Present](https://neogio73.github.io/CHM1045/lectures/ch10/) | [Read](https://neogio73.github.io/CHM1045/lectures/ch10/?view=read) |
+| 11. Gases | [Present](https://neogio73.github.io/CHM1045/lectures/ch11/) | [Read](https://neogio73.github.io/CHM1045/lectures/ch11/?view=read) |
 
 Students vote at [neogio73.github.io/CHM1045/vote](https://neogio73.github.io/CHM1045/vote/).
 
@@ -40,7 +41,7 @@ Each classroom computer needs step 6 once. Or bookmark `.../lectures/ch1/#key=YO
 
 ## Editing the slides
 
-The pages are built from `source/ch1.js` through `source/ch10.js`. After an edit, run `node lectures/source/build.js`.
+The pages are built from `source/ch1.js` through `source/ch11.js`. After an edit, run `node lectures/source/build.js`.
 
 ## What a vote contains
 
@@ -52,4 +53,4 @@ Built to WCAG 2.1 Level AA. See [the accessibility page](https://neogio73.github
 
 ## Credits
 
-Follows the order and terms of Chapters 1 to 10 of Burdge and Overby, *Chemistry: Atoms First*, 5th edition (McGraw Hill). The text, examples, drawings and simulations here are original. Fonts: Open Sans and Merriweather (SIL Open Font License). QR codes: qrcode-generator by Kazuhiko Arase (MIT License). Isotope data: the mendeleev package by Lukasz Mentel (MIT License). Average atomic masses follow the table in the textbook. Spectral lines: NIST Handbook of Basic Atomic Spectroscopic Data. Electron configurations: NIST. Atomic radii, electron affinities and first ionization energies follow the textbook, with chlorine and bromine ionization energies from standard tables. Effective nuclear charges: Clementi and Raimondi (1963). Lattice energies follow the textbook; ionic radii for six neighbors are from Shannon (1976). Electronegativities follow the textbook. Gas-phase dipole moments: NIST Computational Chemistry Comparison and Benchmark Database; bond lengths: NIST diatomic data. Boiling points not given in the textbook are standard reference values (CRC Handbook). Period 2 diatomic bond lengths and energies follow the textbook. First ionization energies of rubidium, strontium, cesium and barium: NIST. Solubility guidelines, the strong acids, the activity series and the pH values of common fluids follow the textbook. Specific heats, bond enthalpies and standard enthalpies of formation follow the textbook (Table 10.2, Table 10.4 and Appendix 2); the energy contents of benzoic acid and octane are standard reference values.
+Follows the order and terms of Chapters 1 to 11 of Burdge and Overby, *Chemistry: Atoms First*, 5th edition (McGraw Hill). The text, examples, drawings and simulations here are original. Fonts: Open Sans and Merriweather (SIL Open Font License). QR codes: qrcode-generator by Kazuhiko Arase (MIT License). Isotope data: the mendeleev package by Lukasz Mentel (MIT License). Average atomic masses follow the table in the textbook. Spectral lines: NIST Handbook of Basic Atomic Spectroscopic Data. Electron configurations: NIST. Atomic radii, electron affinities and first ionization energies follow the textbook, with chlorine and bromine ionization energies from standard tables. Effective nuclear charges: Clementi and Raimondi (1963). Lattice energies follow the textbook; ionic radii for six neighbors are from Shannon (1976). Electronegativities follow the textbook. Gas-phase dipole moments: NIST Computational Chemistry Comparison and Benchmark Database; bond lengths: NIST diatomic data. Boiling points not given in the textbook are standard reference values (CRC Handbook). Period 2 diatomic bond lengths and energies follow the textbook. First ionization energies of rubidium, strontium, cesium and barium: NIST. Solubility guidelines, the strong acids, the activity series and the pH values of common fluids follow the textbook. Specific heats, bond enthalpies and standard enthalpies of formation follow the textbook (Table 10.2, Table 10.4 and Appendix 2); the energy contents of benzoic acid and octane are standard reference values. Van der Waals constants and the vapor pressure of water follow the textbook (Tables 11.5 and 11.6).

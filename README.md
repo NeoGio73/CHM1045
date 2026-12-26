@@ -37,6 +37,7 @@ Listed in roughly the order the course covers them.
 | Titration and molar mass | [Molar Mass of an Unknown Acid: Prelab Review](https://neogio73.github.io/CHM1045/molar-mass-acid-prelab/) | Prelab review |
 | Solutions and gases | [Solutions and Gases Study Guide](https://neogio73.github.io/CHM1045/solutions-and-gases-study-guide.html) | Study guide |
 | Gases | [Gases Study Guide](https://neogio73.github.io/CHM1045/gases-study-guide.html) | Study guide |
+| Kinetic molecular theory, pressure, the gas laws, ideal and real gases, partial pressures (Ch. 11) | [Gases](https://neogio73.github.io/CHM1045/lectures/ch11/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch11/?view=read) | Interactive lecture slides |
 | Pressure, the gas laws, gas mixtures, gas stoichiometry, and real gases (Ch. 11) | [Chapter 11 Practice Problems](https://neogio73.github.io/CHM1045/practice/ch11/) | Practice problems |
 | Calorimetry and Hess's law | [Calorimetry and Hess's Law Study Guide](https://neogio73.github.io/CHM1045/calorimetry-and-hess-law-study-guide.html) | Study guide |
 | Energy, the first law, enthalpy, calorimetry, Hess’s law, formation and bond enthalpies (Ch. 10) | [Energy Changes in Chemical Reactions](https://neogio73.github.io/CHM1045/lectures/ch10/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch10/?view=read) | Interactive lecture slides |
