@@ -293,3 +293,7 @@ dialog h2{font-size:4.2rem;margin-bottom:2rem}
 /* Chapter 6: atoms and bonds of the Lewis structure builder are buttons inside the drawing */
 .lab svg [role=button]{cursor:pointer;outline:none}.lab svg .hit{fill:transparent;stroke:none}.lab svg .ring{fill:none;stroke:none}
 .lab svg [role=button]:hover .ring{stroke:#7C93B3;stroke-width:4px}.lab svg [role=button]:focus-visible .ring{stroke:#000;stroke-width:7px}
+/* Chapter 7: check boxes and counters in the labs */
+.lab fieldset.row{border:0;padding:0;margin:.4rem 0}.lab .chk{display:inline-flex;align-items:center;gap:.7rem;font-weight:600;color:var(--ink);font-size:2.4rem;min-height:4.4rem}.lab .chk input{width:2.8rem;height:2.8rem;accent-color:var(--blue);margin:0}
+.lab .stp{gap:.8rem}.lab .stp .lbl{font-weight:800;min-width:3rem;font-size:2.8rem;color:var(--blue)}.lab .stp output{min-width:5rem;text-align:center;font-size:3.2rem;font-weight:800;color:var(--ink)}.lab .stp button{min-width:5.2rem;text-align:center;font-size:3rem;padding:0}
+.lab .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 2.4rem}.lab .pair input[type=range]{width:100%}
