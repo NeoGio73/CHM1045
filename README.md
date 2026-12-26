@@ -16,6 +16,7 @@ Listed in roughly the order the course covers them.
 | Light, the Bohr atom, quantum numbers, and orbitals (Ch. 3) | [Quantum Theory and the Electronic Structure of Atoms](https://neogio73.github.io/CHM1045/lectures/ch3/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch3/?view=read) | Interactive lecture slides |
 | Electron configurations, effective nuclear charge, and periodic trends (Ch. 4) | [Periodic Trends of the Elements](https://neogio73.github.io/CHM1045/lectures/ch4/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch4/?view=read) | Interactive lecture slides |
 | Ionic bonds, naming compounds, formula mass, and moles (Ch. 5) | [Ionic and Covalent Compounds](https://neogio73.github.io/CHM1045/lectures/ch5/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch5/?view=read) | Interactive lecture slides |
+| Lewis structures, polarity, formal charge, and resonance (Ch. 6) | [Representing Molecules](https://neogio73.github.io/CHM1045/lectures/ch6/), with a [reading view](https://neogio73.github.io/CHM1045/lectures/ch6/?view=read) | Interactive lecture slides |
 | Naming compounds and writing formulas | [Names & Formulas Lab](https://neogio73.github.io/CHM1045/names-formulas-lab.html) | Guided activity |
 | Naming compounds and writing formulas | [Hoth Run](https://neogio73.github.io/CHM1045/hoth-run.html) | Game |
 | Moles, molar mass, and Avogadro's number | [Moles and Molar Mass Study Guide](https://neogio73.github.io/CHM1045/mole-and-molar-mass-study-guide.html) | Study guide |

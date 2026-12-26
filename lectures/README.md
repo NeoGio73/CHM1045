@@ -9,6 +9,7 @@ Web slides for General Chemistry I, with live labs and anonymous in-class voting
 | 3. Quantum Theory and the Electronic Structure of Atoms | [Present](https://neogio73.github.io/CHM1045/lectures/ch3/) | [Read](https://neogio73.github.io/CHM1045/lectures/ch3/?view=read) |
 | 4. Periodic Trends of the Elements | [Present](https://neogio73.github.io/CHM1045/lectures/ch4/) | [Read](https://neogio73.github.io/CHM1045/lectures/ch4/?view=read) |
 | 5. Ionic and Covalent Compounds | [Present](https://neogio73.github.io/CHM1045/lectures/ch5/) | [Read](https://neogio73.github.io/CHM1045/lectures/ch5/?view=read) |
+| 6. Representing Molecules | [Present](https://neogio73.github.io/CHM1045/lectures/ch6/) | [Read](https://neogio73.github.io/CHM1045/lectures/ch6/?view=read) |
 
 Students vote at [neogio73.github.io/CHM1045/vote](https://neogio73.github.io/CHM1045/vote/).
 
@@ -35,7 +36,7 @@ Each classroom computer needs step 6 once. Or bookmark `.../lectures/ch1/#key=YO
 
 ## Editing the slides
 
-The pages are built from `source/ch1.js` through `source/ch5.js`. After an edit, run `node lectures/source/build.js`.
+The pages are built from `source/ch1.js` through `source/ch6.js`. After an edit, run `node lectures/source/build.js`.
 
 ## What a vote contains
 
@@ -47,4 +48,4 @@ Built to WCAG 2.1 Level AA. See [the accessibility page](https://neogio73.github
 
 ## Credits
 
-Follows the order and terms of Chapters 1 to 5 of Burdge and Overby, *Chemistry: Atoms First*, 5th edition (McGraw Hill). The text, examples, drawings and simulations here are original. Fonts: Open Sans and Merriweather (SIL Open Font License). QR codes: qrcode-generator by Kazuhiko Arase (MIT License). Isotope data: the mendeleev package by Lukasz Mentel (MIT License). Average atomic masses follow the table in the textbook. Spectral lines: NIST Handbook of Basic Atomic Spectroscopic Data. Electron configurations: NIST. Atomic radii, electron affinities and first ionization energies follow the textbook, with chlorine and bromine ionization energies from standard tables. Effective nuclear charges: Clementi and Raimondi (1963). Lattice energies follow the textbook; ionic radii for six neighbors are from Shannon (1976).
+Follows the order and terms of Chapters 1 to 6 of Burdge and Overby, *Chemistry: Atoms First*, 5th edition (McGraw Hill). The text, examples, drawings and simulations here are original. Fonts: Open Sans and Merriweather (SIL Open Font License). QR codes: qrcode-generator by Kazuhiko Arase (MIT License). Isotope data: the mendeleev package by Lukasz Mentel (MIT License). Average atomic masses follow the table in the textbook. Spectral lines: NIST Handbook of Basic Atomic Spectroscopic Data. Electron configurations: NIST. Atomic radii, electron affinities and first ionization energies follow the textbook, with chlorine and bromine ionization energies from standard tables. Effective nuclear charges: Clementi and Raimondi (1963). Lattice energies follow the textbook; ionic radii for six neighbors are from Shannon (1976). Electronegativities follow the textbook. Gas-phase dipole moments: NIST Computational Chemistry Comparison and Benchmark Database; bond lengths: NIST diatomic data.

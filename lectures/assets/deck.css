@@ -290,3 +290,6 @@ dialog h2{font-size:4.2rem;margin-bottom:2rem}
 .lab .ptab button{padding:.4rem 0;min-width:0;min-height:4.8rem;text-align:center;font-size:2.4rem}
 .lab select{font:inherit;font-size:2.5rem;font-weight:600;min-height:5.2rem;padding:.4rem 1rem;margin-left:.8rem;border:.2rem solid var(--blue);border-radius:.6rem;background:#fff;color:var(--ink);max-width:100%}
 .lab label:has(select){display:inline-flex;flex-wrap:wrap;align-items:center;gap:.6rem;max-width:100%}.lab label select{margin-left:0;min-width:0}
+/* Chapter 6: atoms and bonds of the Lewis structure builder are buttons inside the drawing */
+.lab svg [role=button]{cursor:pointer;outline:none}.lab svg .hit{fill:transparent;stroke:none}.lab svg .ring{fill:none;stroke:none}
+.lab svg [role=button]:hover .ring{stroke:#7C93B3;stroke-width:4px}.lab svg [role=button]:focus-visible .ring{stroke:#000;stroke-width:7px}

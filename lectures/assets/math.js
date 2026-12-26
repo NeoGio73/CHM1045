@@ -35,7 +35,7 @@
   const FORM = /(?<![A-Za-z0-9_^.\/])(\d*)((?:[A-Z][a-z]?\d*|\((?:[A-Z][a-z]?\d*)+\)\d*)+)(\^\d*[+−])?(?![a-z0-9])/g;
   // without a digit, a token counts only with two or more symbols and a two-letter one (NaCl, KBr), or as a short list (CO, KI, HF, HI),
   // so SI and OK stay words
-  const isF = f => { const a = f.match(/[A-Z][a-z]?/g); return a.every(x => names[x]) && (/[A-Za-z)]\d/.test(f) || !/[()]/.test(f) && a.length > 1 && (/[a-z]/.test(f) || /^(CO|KI|HF|HI|CN|OH)$/.test(f))); };
+  const isF = f => { const a = f.match(/[A-Z][a-z]?/g); return a.every(x => names[x]) && (/[A-Za-z)]\d/.test(f) || !/[()]/.test(f) && a.length > 1 && (/[a-z]/.test(f) || /^(CO|NO|KI|HF|HI|CN|OH)$/.test(f))); };
   const subF = s => String(s).replace(FORM, (w, k, f, q) => isF(f) ? k + f.replace(/([A-Za-z)])(\d+)/g, '$1_$2') + (q || '') : w);
   // spoken: Ca3(PO4)2 is "C A 3, open parenthesis, P O 4, close parenthesis, 2". The mark \u0001 becomes a space at the end,
   // so the unit rules below do not read "g CO2" as "grams of carbon"
